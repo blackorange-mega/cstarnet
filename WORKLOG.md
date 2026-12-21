@@ -62,3 +62,25 @@ at scale 1e-2, same `call`/`forward`/`module_at` interface as `CStarNet`. This i
 for every experiment (pFedHN, HyperRecon and similar use it).
 
 **Tests.** 31 pass.
+
+## 2026-12-21 — Session 2 (cont.): D1, E1 draft, coupling diagnostic, C2
+
+**D1.** ruff lint config and CI lint job; SPDX license string (setuptools ≥ 77); package
+metadata (keywords, classifiers). `python -m build` makes a clean sdist and wheel.
+
+**E1 draft.** `paper/paper.md` + `paper.bib` in JOSS format; author names are placeholders.
+arXiv records of all seven references checked (IDs, titles, authors). `paper/research/outline.md`
+holds the plan of the research paper.
+
+**Coupling diagnostic.** `KernelBasis.coupling()` = max_{i≠j}|P_ij| / min_i P_ii. Since
+P = G(G+μI)⁻¹ = I − μ(G+μI)⁻¹, the off-diagonal entries of P are about μ·k(z_i, z_j)/(1+μ)² when
+the kernel values are small: coupling through P scales with μ times the kernel overlap. For three
+nodes 2 apart with μ = 0.1: coupling 3.9e-19 at γ = 10 (the paper's setting), 1.7e-3 at γ = 1,
+1.3e-2 at γ = 0.5, 0.10 at γ = 0.1. So even the "strong coupling" configurations of the C1
+ablation (γ = 0.5) couple weakly; a γ around 0.1 would be needed for real mixing.
+
+**C2 (results in `examples/results/NC_CAPACITY.md`).** Rotated digits, d = 4 tasks, h = 16,
+10 seeds, n_train ∈ {10, 30, 100}. NC full beats same-width independent nets by +0.2 to +0.7
+points, but not width-matched ones (same parameter count): differences +0.0006, −0.0009, −0.0030;
+at n_train = 100 the width-matched independent nets win in 10/10 seeds. The off-diagonal penalty
+(β = 0.1) changes nothing. In this setting the NC gain is a capacity effect.
