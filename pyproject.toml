@@ -9,7 +9,7 @@ description = "C*-algebra nets in PyTorch: neural networks whose parameters are 
 readme = "README.md"
 requires-python = ">=3.9"
 license = "MIT"
-authors = [{name = "Arya Ghasedi"}]
+authors = [{name = "Aria Ghasedi"}]
 license-files = ["LICENSE"]
 dependencies = ["torch>=2.0"]
 keywords = ["C*-algebra", "neural networks", "operator algebra", "functional data", "pytorch", "hypernetwork"]

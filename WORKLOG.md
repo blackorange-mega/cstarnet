@@ -95,7 +95,7 @@ Next: a benchmark where nodes should share information (few data per node, smoot
 
 ## 2026-12-21 — Session 2 (cont.): authorship, publishing, C3 preparation
 
-**Authorship.** Author: Arya Ghasedi (Faculty of Mathematics and Computer Science, Amirkabir
+**Authorship.** Author: Aria Ghasedi (Faculty of Mathematics and Computer Science, Amirkabir
 University of Technology; Shahid Beheshti University of Medical Sciences). Repository:
 github.com/blackorange-mega/cstarnet (name checked free on 2026-12-21). Filled in LICENSE,
 CITATION.cff, pyproject.toml (authors, URLs), README (badges, install from GitHub, citing),

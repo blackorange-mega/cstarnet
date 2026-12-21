@@ -128,5 +128,5 @@ original papers above.
 
 ## License
 
-MIT © 2026 Arya Ghasedi. Faculty of Mathematics and Computer Science, Amirkabir
+MIT © 2026 Aria Ghasedi. Faculty of Mathematics and Computer Science, Amirkabir
 University of Technology; Shahid Beheshti University of Medical Sciences.
