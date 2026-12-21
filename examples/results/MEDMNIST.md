@@ -39,8 +39,10 @@ capacity-matched control. The untuned hypernetwork is the weakest coupled method
 
 ## Run 2: coupling strength (full data, 10 new seeds)
 
-Full files, full official test sets (17,778 / 8,216 / 8,827 images), seeds 100–109 (new training
-draws). C\*-net with μ = 0.1, λ = 0 and γ from 10 (no coupling) to 0.01 (`coupling()` from 0 to
+Full files (training pool 34,561 / 12,975 / 13,932 images); for each seed, n training images and
+2,000 test images per plane drawn at random from the official train and test splits; seeds 100–109
+(new draws). (Corrected on 2026-12-22: an earlier version of this page said the full test sets were
+used; the script's default draws 2,000 test images per plane.) C\*-net with μ = 0.1, λ = 0 and γ from 10 (no coupling) to 0.01 (`coupling()` from 0 to
 0.99); one extra point with μ = 1, γ = 0.1. Raw rows: `medmnist_sweep_runs.csv`.
 
 ![Coupling sweep](coupling_sweep.png)

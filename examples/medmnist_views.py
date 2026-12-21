@@ -30,69 +30,97 @@ from cstarnet import CStarNet, HyperNet, KernelBasis, MatrixAlgebraMLP
 PLANES = ("organamnist", "organcmnist", "organsmnist")
 
 
-def _read_plane(data: str, name: str):
-    """Arrays of one plane, from a folder of MedMNIST files or from one combined subset file."""
+def _read_plane(data: str, name: str, split: str):
+    """(images, labels) of one plane and split, from a folder of MedMNIST files or a subset file."""
     if data.endswith(".npz"):                       # keys like organamnist_train_images
         with np.load(data) as f:
-            return (f[f"{name}_train_images"], f[f"{name}_train_labels"].reshape(-1),
-                    f[f"{name}_test_images"], f[f"{name}_test_labels"].reshape(-1))
+            return f[f"{name}_{split}_images"], f[f"{name}_{split}_labels"].reshape(-1)
     with np.load(os.path.join(data, f"{name}.npz")) as f:
-        return (f["train_images"], f["train_labels"].reshape(-1),
-                f["test_images"], f["test_labels"].reshape(-1))
+        return f[f"{split}_images"], f[f"{split}_labels"].reshape(-1)
 
 
-def load_planes(data_dir: str, seed: int, n_train: int, n_test: int = 2000):
-    """Per plane: n_train random training images and up to n_test test images.
+def load_planes(data_dir: str, seed: int, n_train: int, n_test: int = 2000, n_val: int = 0):
+    """Per plane: n_train random training images, up to n_test random test images and,
+    if n_val > 0, n_val random images from the official validation split.
 
     ``data_dir`` is a folder holding organ{a,c,s}mnist.npz, or one .npz with keys
-    ``<plane>_{train,test}_{images,labels}`` (a fixed subset of those files).
+    ``<plane>_{train,test}_{images,labels}`` (a fixed subset of those files; no validation split).
+    Returns tensors of shape (3, n, 784) and (3, n): train, test and (if asked) validation.
+    The draws for train and test do not depend on n_val.
     """
     rng = np.random.default_rng(seed)
-    xtr, ytr, xte, yte = [], [], [], []
+    out = {"train": ([], []), "test": ([], []), "val": ([], [])}
     for name in PLANES:
-        xi, yi, xt, yt = _read_plane(data_dir, name)
+        xi, yi = _read_plane(data_dir, name, "train")
+        xt, yt = _read_plane(data_dir, name, "test")
         idx = rng.permutation(len(xi))[:n_train]
         tdx = rng.permutation(len(xt))[:n_test]
-        xtr.append(xi[idx].reshape(len(idx), -1) / 255.0)
-        ytr.append(yi[idx])
-        xte.append(xt[tdx].reshape(len(tdx), -1) / 255.0)
-        yte.append(yt[tdx])
+        for split, x, y, ix in (("train", xi, yi, idx), ("test", xt, yt, tdx)):
+            out[split][0].append(x[ix].reshape(len(ix), -1) / 255.0)
+            out[split][1].append(y[ix])
+    if n_val > 0:
+        vrng = np.random.default_rng(seed + 10_000)
+        for name in PLANES:
+            xv, yv = _read_plane(data_dir, name, "val")
+            vdx = vrng.permutation(len(xv))[:n_val]
+            out["val"][0].append(xv[vdx].reshape(len(vdx), -1) / 255.0)
+            out["val"][1].append(yv[vdx])
     f32 = lambda a: torch.tensor(np.stack(a), dtype=torch.float32)  # noqa: E731
     i64 = lambda a: torch.tensor(np.stack(a), dtype=torch.long)     # noqa: E731
-    return f32(xtr), i64(ytr), f32(xte), i64(yte)    # (3, n, 784), (3, n)
+    res = [f32(out["train"][0]), i64(out["train"][1]), f32(out["test"][0]), i64(out["test"][1])]
+    if n_val > 0:
+        res += [f32(out["val"][0]), i64(out["val"][1])]
+    return tuple(res)
 
 
 def mlp(h: int) -> nn.Module:
     return nn.Sequential(nn.Linear(784, h), nn.LeakyReLU(), nn.Linear(h, 11))
 
 
+def cnn(h: int = 16) -> nn.Module:
+    """Small CNN on 28x28: two conv blocks (h and 2h channels) and a linear head."""
+    return nn.Sequential(nn.Unflatten(1, (1, 28, 28)),
+                         nn.Conv2d(1, h, 3, padding=1), nn.LeakyReLU(), nn.MaxPool2d(2),
+                         nn.Conv2d(h, 2 * h, 3, padding=1), nn.LeakyReLU(), nn.MaxPool2d(2),
+                         nn.Flatten(), nn.Linear(2 * h * 7 * 7, 11))
+
+
 def run(method: str, seed: int, n_train: int, data_dir: str, h: int = 64, steps: int = 1500,
-        lr: float = 1e-3, mu: float = 0.1, lam: float = 0.3, gamma: float = 0.1) -> dict:
-    xtr, ytr, xte, yte = load_planes(data_dir, seed, n_train)
+        lr: float = 1e-3, mu: float = 0.1, lam: float = 0.3, gamma: float = 0.1,
+        base: str = "mlp", n_test: int = 2000, n_val: int = 0) -> dict:
+    """Train one method; return mean test accuracy over planes (and validation accuracy if n_val > 0).
+
+    ``base``: "mlp" (784 -> h -> 11) or "cnn" (``cnn(h)``; NC methods need "mlp").
+    """
+    data = load_planes(data_dir, seed, n_train, n_test=n_test, n_val=n_val)
+    xtr, ytr, xte, yte = data[:4]
     torch.manual_seed(seed)
     ce = nn.functional.cross_entropy
     nodes = torch.tensor([[0.0], [1.0], [2.0]])
+    make = {"mlp": mlp, "cnn": cnn}[base]
 
     if method in ("independent", "cstar"):
         m, l_ = (0.0, 0.0) if method == "independent" else (mu, lam)
-        net = CStarNet(mlp(h), KernelBasis(nodes.double(), gamma=gamma, mu=m), lam=l_, init="copy")
+        net = CStarNet(make(h), KernelBasis(nodes.double(), gamma=gamma, mu=m), lam=l_, init="copy")
         def logits(x):
             return net(per_node=(x,))                          # (3, n, 11)
         def step(loss_per_node):
             net.backward(loss_per_node)
     elif method == "hyper":
-        net = HyperNet(mlp(h), nodes)
+        net = HyperNet(make(h), nodes)
         def logits(x):
             return net(per_node=(x,))
         def step(loss_per_node):
             loss_per_node.sum().backward()
     elif method == "pooled":
-        net = mlp(h)
+        net = make(h)
         def logits(x):
-            return net(x)                                      # broadcasts over the plane axis
+            return net(x.reshape(-1, x.shape[-1])).reshape(x.shape[0], x.shape[1], -1)
         def step(loss_per_node):
             loss_per_node.sum().backward()
     elif method in ("nc-full", "indep-wide"):
+        if base != "mlp":
+            raise ValueError("NC methods are built on the MLP base")
         structure, width = ("full", h) if method == "nc-full" else ("diagonal", 3 * h)
         net = MatrixAlgebraMLP([784, width, 11], d=3, structure=structure)
         def logits(x):
@@ -109,13 +137,21 @@ def run(method: str, seed: int, n_train: int, data_dir: str, h: int = 64, steps:
         per_node = torch.stack([ce(out[k], ytr[k]) for k in range(3)])
         step(per_node)
         opt.step()
-    with torch.no_grad():
-        acc = (logits(xte).argmax(-1) == yte).float().mean(1)
+
+    def accuracy(x, y):
+        with torch.no_grad():
+            preds = torch.cat([logits(x[:, i:i + 1000]).argmax(-1) for i in range(0, x.shape[1], 1000)], 1)
+        return (preds == y).float().mean(1)
+
+    acc = accuracy(xte, yte)
     if isinstance(net, MatrixAlgebraMLP):
         n_params = net.parameter_count()                       # masked-out entries not counted
     else:
         n_params = sum(p.numel() for p in net.parameters())
-    return {"acc": float(acc.mean()), "acc_per_plane": acc.tolist(), "params": int(n_params)}
+    res = {"acc": float(acc.mean()), "acc_per_plane": acc.tolist(), "params": int(n_params)}
+    if n_val > 0:
+        res["val_acc"] = float(accuracy(*data[4:]).mean())
+    return res
 
 
 if __name__ == "__main__":
