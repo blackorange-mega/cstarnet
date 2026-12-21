@@ -255,3 +255,17 @@ def test_coefficients_with_strong_coupling_warns():
     with pytest.warns(UserWarning):
         CStarNet(nn.Linear(2, 1).double(), basis, storage="coefficients")
 
+
+def test_state_dict_round_trip(tmp_path):
+    nodes = torch.tensor([[0.0], [1.0], [2.0]], dtype=torch.float64)
+    torch.manual_seed(0)
+    net = CStarNet(nn.Sequential(nn.Linear(3, 4), nn.Tanh(), nn.Linear(4, 2)).double(),
+                   KernelBasis(nodes, gamma=1.0, mu=0.1), lam=0.2, init="independent")
+    torch.save(net.state_dict(), tmp_path / "net.pt")
+    other = CStarNet(nn.Sequential(nn.Linear(3, 4), nn.Tanh(), nn.Linear(4, 2)).double(),
+                     KernelBasis(nodes, gamma=1.0, mu=0.1), lam=0.2, init="independent")
+    other.load_state_dict(torch.load(tmp_path / "net.pt"))
+    x = torch.randn(5, 3, dtype=torch.float64)
+    assert torch.allclose(net(x), other(x))
+    assert torch.allclose(net.module_at(torch.tensor([0.5]))(x), other.module_at(torch.tensor([0.5]))(x))
+
