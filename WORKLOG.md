@@ -115,3 +115,14 @@ the record's: 68e3f8846a6bd62f0c9bf841c0d9eacc, b9ceb9546e10131b32923c5bbeaea2b1
 the author's computer (rng seed 20261221; 1,500 train and 1,000 test images per plane, indices
 stored in the file, `organ_small.npz`, sha256 prefix b767baa105d801a8); the full files followed.
 `medmnist_views.py` reads either form. Licence: CC BY 4.0.
+
+**C3 results (`examples/results/MEDMNIST.md`, figure `coupling_sweep.png`).**
+Run 1 (subset, 5 seeds, 7 methods): at 50 images per plane the C*-net (μ = 0.1, γ = 0.1, coupling
+0.68) beats separate models in 5/5 seeds (+3.3 ± 0.8 points) and the pooled model (+3.9); it also has
+a higher mean than the capacity-matched independent nets and the NC net. Gains shrink to +0.6 at 150
+and 500. NC again matches its capacity-matched control; the untuned hypernetwork is weakest.
+Run 2 (full data, full test sets, 10 new seeds, coupling sweep): with no coupling the C*-net equals
+separate models (|Δ| ≤ 0.0002), so the gains come from coupling. Gain grows with coupling and is
+largest with least data (+2.9 at n = 25, +2.2 at 50, +1.2 at 100); the best coupling falls as data
+grow, and near-total coupling hurts at n = 100. First positive result for the C*-net in this project:
+the interaction helps exactly in the regime it is meant for (few samples per related group).
