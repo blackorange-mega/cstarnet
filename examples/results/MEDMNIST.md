@@ -129,3 +129,28 @@ validation-chosen C\*-net is ahead of both separate (5/5) and pooled models (4/5
 The C\*-net behaves as a dial between separate and pooled models; which end, or which point in
 between, is best depends on how similar the groups are for the model at hand and on the amount of
 data, so the pooled baseline must always be reported and the coupling grid should reach close to 1.
+
+## Run 5: multi-task baselines (MLP)
+
+Same seeds and data draws as Run 3 (200–209), so all comparisons are paired. Two standard multi-task
+methods: *shared trunk* (shared hidden layer, one output layer per plane; 52,385 parameters) and
+*pooled then fine-tune* (pooled training for 750 steps, then each plane fine-tunes its own copy for
+750). Raw rows: `medmnist_multitask_mlp_runs.csv`.
+
+| n per plane | separate | pooled | shared trunk | pooled + fine-tune | C\*-net, γ chosen on validation |
+|---:|---:|---:|---:|---:|---:|
+| 25 | 0.3040 | 0.3162 | 0.2978 | **0.3356** | 0.3224 |
+| 50 | 0.3624 | 0.3371 | 0.3614 | 0.3675 | **0.3735** |
+| 100 | 0.4041 | 0.3648 | 0.4042 | 0.4008 | **0.4127** |
+
+C\*-net (validation-chosen) minus each baseline, points (wins out of 10):
+
+| n | − shared trunk | − pooled + fine-tune |
+|---:|---:|---:|
+| 25 | +2.46 ± 1.20 (10/10) | −1.32 ± 1.38 (1/10) |
+| 50 | +1.21 ± 1.60 (7/10) | +0.61 ± 1.17 (6/10) |
+| 100 | +0.86 ± 0.66 (9/10) | +1.20 ± 1.53 (8/10) |
+
+**Reading.** The C\*-net beats the shared-trunk model at every n. Pooled training followed by
+fine-tuning is the strongest baseline: it wins with 25 images per plane, and the C\*-net is ahead
+from 50 on (6/10 and 8/10 seeds).

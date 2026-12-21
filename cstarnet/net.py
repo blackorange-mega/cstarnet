@@ -155,18 +155,27 @@ class CStarNet(nn.Module):
             self._captured[name] = grad.detach() if prev is None else prev + grad.detach()
         return hook
 
-    def params_at(self, z: torch.Tensor) -> Dict[str, torch.Tensor]:
-        """Parameters theta(z) at an arbitrary point z of Z."""
+    def params_at(self, z: torch.Tensor, clamp: bool = False) -> Dict[str, torch.Tensor]:
+        """Parameters theta(z) at an arbitrary point z of Z.
+
+        Gaussian basis functions decay away from the nodes, so theta(z) shrinks towards zero
+        outside the region the nodes cover and the network degrades there. ``clamp=True``
+        clips each coordinate of z to the nodes' range first (extrapolation by the boundary).
+        """
+        if clamp:
+            nodes = self.basis.nodes
+            z = torch.as_tensor(z, dtype=nodes.dtype)
+            z = torch.minimum(torch.maximum(z, nodes.min(0).values), nodes.max(0).values)
         if self.storage == "coefficients":
             return {n: self.basis.evaluate_coefficients(c.detach(), z) for n, c in self.stored().items()}
         return {n: self.basis.evaluate(v.detach(), z) for n, v in self.stored().items()}
 
-    def module_at(self, z: torch.Tensor) -> nn.Module:
-        """A standalone copy of the base module with parameters theta(z)."""
+    def module_at(self, z: torch.Tensor, clamp: bool = False) -> nn.Module:
+        """A standalone copy of the base module with parameters theta(z) (see ``params_at``)."""
         m = copy.deepcopy(self.template)
         with torch.no_grad():
             own = dict(m.named_parameters())
-            for n, v in self.params_at(z).items():
+            for n, v in self.params_at(z, clamp=clamp).items():
                 own[n].copy_(v)
         return m
 

@@ -269,3 +269,14 @@ def test_state_dict_round_trip(tmp_path):
     assert torch.allclose(net(x), other(x))
     assert torch.allclose(net.module_at(torch.tensor([0.5]))(x), other.module_at(torch.tensor([0.5]))(x))
 
+
+def test_module_at_clamp_extrapolates_by_boundary():
+    nodes = torch.tensor([[0.0], [1.0], [2.0]], dtype=torch.float64)
+    torch.manual_seed(0)
+    net = CStarNet(nn.Linear(2, 1).double(), KernelBasis(nodes, gamma=1.0, mu=0.1), init="independent")
+    x = torch.randn(4, 2, dtype=torch.float64)
+    edge = net.module_at(torch.tensor([2.0]))(x)
+    assert torch.allclose(net.module_at(torch.tensor([7.0]), clamp=True)(x), edge)
+    far = net.params_at(torch.tensor([50.0]))
+    assert all(v.abs().max() < 1e-6 for v in far.values())      # unclamped: decays to zero
+

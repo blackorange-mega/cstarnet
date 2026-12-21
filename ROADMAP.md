@@ -20,7 +20,8 @@ Each phase ends with passing tests, a WORKLOG entry and a git tag.
 - [x] C3 Medical benchmark: multi-site / covariate-indexed task with few samples per group
       (candidate: MedMNIST subsets with z = acquisition or site descriptor), against
       one model, one model per group, hypernetwork, C*-net
-- [ ] C4 Few-shot (Sec. 5.2) on LEO embeddings, if the embeddings can be obtained
+- [x] C4 Continuous z and unseen z (noise level as a dose stand-in, OrganAMNIST)
+- [ ] C4b Few-shot (Sec. 5.2) on LEO embeddings, if the embeddings can be obtained
 - [ ] C5 Cost table: time and memory vs l (CPU and GPU)
 
 ## Phase D — Documentation and release (v1.0)
