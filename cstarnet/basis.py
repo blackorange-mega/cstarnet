@@ -131,6 +131,36 @@ class KernelBasis:
         flat = values.reshape(self.size, -1)
         return (self.weights.to(flat) @ flat).reshape(values.shape[1:])
 
+    @classmethod
+    def with_coupling(cls, nodes: torch.Tensor, coupling: float, mu: float = 0.1,
+                      weights: Optional[torch.Tensor] = None, tol: float = 1e-6) -> "KernelBasis":
+        """A basis whose kernel width gamma is chosen so that ``coupling()`` equals ``coupling``.
+
+        Coupling falls as gamma grows (narrower kernels overlap less), from 1 (gamma -> 0, all
+        nodes alike) to 0 (gamma -> inf, independent nodes), so gamma is found by bisection on
+        log gamma. Useful because a sensible gamma depends on the node spacing: the paper's
+        gamma = 10 gives coupling ~ 0 for nodes 2 apart.
+
+        Args:
+            nodes, mu, weights: as in the constructor; mu must be > 0 (mu = 0 never couples).
+            coupling: target in (0, 1).
+            tol: tolerance on the coupling.
+        """
+        if not 0.0 < coupling < 1.0:
+            raise ValueError("coupling must be in (0, 1)")
+        if mu <= 0:
+            raise ValueError("mu must be > 0 for the nodes to couple")
+        lo, hi = -8.0, 8.0                         # log10 gamma; coupling(lo) high, coupling(hi) low
+        if cls(nodes, gamma=10.0 ** lo, mu=mu, weights=weights).coupling() < coupling:
+            raise ValueError("this coupling cannot be reached with these nodes and mu")
+        for _ in range(200):
+            mid = 0.5 * (lo + hi)
+            c = cls(nodes, gamma=10.0 ** mid, mu=mu, weights=weights).coupling()
+            if abs(c - coupling) < tol:
+                break
+            lo, hi = (mid, hi) if c > coupling else (lo, mid)
+        return cls(nodes, gamma=10.0 ** mid, mu=mu, weights=weights)
+
     def coupling(self) -> float:
         """How much the projector mixes nodes: max_{i != j} |P_ij| / min_i P_ii.
 

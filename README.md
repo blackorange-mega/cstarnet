@@ -123,8 +123,9 @@ out = net(x)                                # same shape as CStarNet: (l, ...)
 | Rotated digits, NC net | Gain over same-width nets disappears against capacity-matched ones | `examples/results/NC_CAPACITY.md` |
 | Organ CT, 3 planes (MedMNIST) | With real coupling, beats separate and pooled models when data are scarce (+2.9 points at 25 images per plane) | `examples/results/MEDMNIST.md` |
 
-Check the coupling of your own node layout with `KernelBasis.coupling()`: near 0 means the nodes
-train independently.
+Check the coupling of your own node layout with `KernelBasis.coupling()` (near 0 means the nodes
+train independently), or set it directly with `KernelBasis.with_coupling(nodes, 0.7)`.
+A step-by-step guide is in [docs/tutorial.md](docs/tutorial.md).
 
 ## Project documents
 

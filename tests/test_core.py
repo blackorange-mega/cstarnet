@@ -233,3 +233,18 @@ def test_coupling_diagnostic():
     assert KernelBasis(far, gamma=10.0, mu=0.1).coupling() < 1e-12      # paper-like spacing
     assert KernelBasis(far, gamma=0.1, mu=0.1).coupling() > 0.05
     assert KernelBasis(far[:1], gamma=10.0, mu=0.1).coupling() == 0.0
+
+
+def test_with_coupling_hits_target_and_is_monotone():
+    nodes = torch.tensor([[0.0], [1.0], [2.0]], dtype=torch.float64)
+    gammas = []
+    for target in (0.05, 0.3, 0.68, 0.95):
+        b = KernelBasis.with_coupling(nodes, target, mu=0.1)
+        assert abs(b.coupling() - target) < 1e-5
+        gammas.append(b.gamma)
+    assert all(a > b for a, b in zip(gammas, gammas[1:]))       # more coupling, wider kernel
+    with pytest.raises(ValueError):
+        KernelBasis.with_coupling(nodes, 0.5, mu=0.0)
+    with pytest.raises(ValueError):
+        KernelBasis.with_coupling(nodes, 1.5)
+
