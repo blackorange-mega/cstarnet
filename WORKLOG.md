@@ -133,3 +133,14 @@ the interaction helps exactly in the regime it is meant for (few samples per rel
 **Correction.** The C3 coupling sweep used 2,000 random test images per plane per seed (the
 script's default `n_test`), not the full test sets as MEDMNIST.md and this log first said. The
 pages and the figure's method notes are corrected; the numbers do not change.
+
+**C3 Run 3 (validation-chosen coupling, MLP, 10 seeds).** +1.8 / +1.1 / +0.9 points over separate
+models at n = 25 / 50 / 100 (9/10, 8/10, 7/10 wins); over pooled +0.6 (7/10), +3.6 (10/10), +4.8
+(10/10). Smaller than the hindsight optimum (+2.5 at n = 25) because tiny validation sets pick γ noisily.
+
+**C3 Run 4 (CNN, 5 seeds).** All couplings beat separate models; more coupling, more gain. At n = 25
+the pooled CNN is best (+4.9 over separate vs +2.4 for the validation-chosen C*-net); at n = 100 the
+validation-chosen C*-net beats separate (+2.3, 5/5) and pooled (+0.5 ± 0.5, 4/5). Lesson: the C*-net is
+a dial between separate and pooled; always report pooled and extend the grid towards coupling 1.
+Next for the paper: multi-task baselines (shared trunk + heads; pooled + fine-tune) and a continuous-z
+experiment with unseen z.

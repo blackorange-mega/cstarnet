@@ -77,3 +77,55 @@ confidence intervals; n = training images per plane.
 
 **Limits.** One base network (a small MLP on 28×28 images), one dataset family, z is three
 discrete planes rather than a continuous variable, no validation-based tuning of γ.
+
+## Run 3: choosing the coupling on validation data
+
+The sweep above reports each fixed γ on the test set, which picks the best γ with hindsight. Here
+γ is chosen per seed on a validation set as small as the training set (n images per plane from the
+official validation split), among {no coupling, γ = 1, 0.3, 0.1, 0.03, 0.01} (μ = 0.1, λ = 0); ties
+go to the weaker coupling. MLP base, seeds 200–209 (new draws), 2,000 random test images per plane.
+Raw rows: `medmnist_valsel_mlp_runs.csv`; choices: `medmnist_valsel_mlp_selected.csv`.
+
+| n per plane | separate | pooled | C\*-net, γ chosen on validation | − separate (points) | − pooled (points) |
+|---:|---:|---:|---:|---:|---:|
+| 25 | 0.3040 | 0.3162 | **0.3224** | +1.83 ± 1.38 (9/10, 1 tie) | +0.62 ± 2.74 (7/10) |
+| 50 | 0.3624 | 0.3371 | **0.3735** | +1.12 ± 1.28 (8/10, 1 tie) | +3.64 ± 2.06 (10/10) |
+| 100 | 0.4041 | 0.3648 | **0.4127** | +0.86 ± 1.04 (7/10, 3 ties) | +4.79 ± 1.64 (10/10) |
+
+(ties: no coupling was chosen, so the C\*-net is the separate models.) Best fixed γ with hindsight
+on these seeds: 0.3294 (γ = 0.01), 0.3762 (γ = 0.1), 0.4192 (γ = 0.1).
+
+**Reading.** With an honest choice of γ the C\*-net still beats separate models at every n, by
+less than the hindsight optimum (+1.8 rather than +2.5 points at n = 25), because a validation set
+of 25–100 images per plane picks γ noisily. Against pooling it wins clearly from n = 50; at n = 25
+pooling is close (+0.6 ± 2.7, 7/10).
+
+## Run 4: a convolutional base network
+
+Same protocol as Run 3 with a small CNN (`cnn(16)`: two 3×3 conv blocks of 16 and 32 channels,
+max-pooling, linear head; 22,059 parameters per model), 5 seeds (200–204), n = 25 and 100,
+γ ∈ {1, 0.3, 0.1, 0.03} (coupling up to 0.94). Raw rows: `medmnist_valsel_cnn_runs.csv`; choices:
+`medmnist_valsel_cnn_selected.csv`.
+
+Mean test accuracy (5 seeds) and paired gain over separate models (points; wins out of 5):
+
+| method | n = 25 | n = 100 |
+|---|---:|---:|
+| separate | 0.3323 | 0.4845 |
+| C\*-net γ = 1 | 0.3356 (+0.33, 5/5) | 0.4876 (+0.30, 4/5) |
+| C\*-net γ = 0.3 | 0.3444 (+1.21, 5/5) | 0.4938 (+0.92, 5/5) |
+| C\*-net γ = 0.1 | 0.3585 (+2.62, 5/5) | 0.5039 (+1.93, 5/5) |
+| C\*-net γ = 0.03 | 0.3661 (+3.38, 5/5) | **0.5092** (+2.47, 5/5) |
+| C\*-net, γ chosen on validation | 0.3566 (+2.43 ± 2.14, 4/5) | 0.5075 (+2.30 ± 1.04, 5/5) |
+| pooled | **0.3817** (+4.94, 5/5) | 0.5027 (+1.81, 5/5) |
+
+Validation-chosen C\*-net − pooled: −2.51 ± 1.88 points (0/5) at n = 25; +0.49 ± 0.53 (4/5) at n = 100.
+
+**Reading.** With the CNN, every amount of coupling beats separate models at both sizes, and more
+coupling helps more within the grid. At n = 25 the pooled CNN is best: convolutional features
+(edges, textures) transfer across the three planes so well that full sharing wins when data are
+very scarce, and the grid stopped at coupling 0.94, short of pooling. At n = 100 the
+validation-chosen C\*-net is ahead of both separate (5/5) and pooled models (4/5, by a small margin).
+The C\*-net behaves as a dial between separate and pooled models; which end, or which point in
+between, is best depends on how similar the groups are for the model at hand and on the amount of
+data, so the pooled baseline must always be reported and the coupling grid should reach close to 1.
