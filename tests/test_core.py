@@ -178,3 +178,52 @@ def test_bad_arguments():
         KernelBasis(torch.zeros(3, 1), mu=-1.0)
     with pytest.raises(ValueError):
         CStarNet(small_mlp(), KernelBasis(nodes_1d(3)), init="nope")
+
+
+# ------------------------------------------------------- coefficient storage
+def test_coefficients_theta_in_V():
+    """In coefficient mode, module_at(z_k) is exactly node k's model."""
+    b = KernelBasis(nodes_1d(4), mu=0.1)
+    net = CStarNet(small_mlp(), b, init="independent", storage="coefficients")
+    x = torch.randn(6, 3)
+    for k in range(4):
+        assert torch.allclose(net.module_at(b.nodes[k])(x), net.module_at_node(k)(x), atol=1e-10)
+
+
+def test_coefficients_mu_zero_equals_independent_training():
+    torch.manual_seed(2)
+    b = KernelBasis(nodes_1d(3), mu=0.0)
+    net_v = CStarNet(small_mlp(), b, init="independent")
+    net_c = CStarNet(small_mlp(), b, init="independent", storage="coefficients")
+    with torch.no_grad():   # same starting node values
+        for n, c in net_c.stored().items():
+            c.copy_(b.ridge_solve(net_v.stored()[n]))
+    x, y = torch.randn(16, 3), torch.randn(16, 2)
+    ov = torch.optim.SGD(net_v.parameters(), lr=0.05)
+    oc = torch.optim.SGD(net_c.parameters(), lr=0.05)
+    for _ in range(10):
+        for net, opt in ((net_v, ov), (net_c, oc)):
+            opt.zero_grad()
+            net.backward(((net(x) - y) ** 2).mean(dim=(1, 2)))
+            opt.step()
+    assert torch.allclose(net_v(x), net_c(x), atol=1e-8)
+
+
+def test_coefficients_step_matches_formula():
+    b = KernelBasis(nodes_1d(4), gamma=2.0, mu=0.2)
+    net = CStarNet(small_mlp(), b, lam=0.5, init="independent", storage="coefficients")
+    x, y = torch.randn(10, 3), torch.randn(10, 2)
+    before = {n: c.detach().clone() for n, c in net.stored().items()}
+    # raw node gradients g = dL/dtheta(z_k)
+    theta = {n: v.detach().clone().requires_grad_(True) for n, v in net.stacked_params().items()}
+    from torch.func import functional_call, vmap
+    out = vmap(lambda p: functional_call(net.template, p, (x,)))(theta)
+    ((out - y) ** 2).mean(dim=(1, 2)).sum().backward()
+    net.zero_grad()
+    net.backward(((net(x) - y) ** 2).mean(dim=(1, 2)))
+    torch.optim.SGD(net.parameters(), lr=0.1).step()
+    for n, c in net.stored().items():
+        g = theta[n].grad
+        avg = b.integrate(b.project(g))
+        expected = before[n] - 0.1 * b.ridge_solve(g + 0.5 * avg.unsqueeze(0))
+        assert torch.allclose(c, expected, atol=1e-10)

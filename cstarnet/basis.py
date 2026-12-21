@@ -106,6 +106,26 @@ class KernelBasis:
         out = (self.kernel(z, self.nodes).to(c) @ c).reshape((z.shape[0],) + tuple(values.shape[1:]))
         return out[0] if single else out
 
+    def values_from_coefficients(self, coeffs: torch.Tensor) -> torch.Tensor:
+        """Node values G c of the function sum_i c_i v_i: (l, ...) -> (l, ...)."""
+        flat = coeffs.reshape(self.size, -1)
+        return (self.gram.to(flat) @ flat).reshape(coeffs.shape)
+
+    def evaluate_coefficients(self, coeffs: torch.Tensor, z: torch.Tensor) -> torch.Tensor:
+        """Evaluate sum_i c_i v_i at points z: (l, ...) -> (m, ...) or (...) for one point."""
+        z = torch.as_tensor(z, dtype=self.nodes.dtype)
+        dz = self.nodes.shape[1]
+        single = z.dim() == 0 or (z.dim() == 1 and z.numel() == dz)
+        z = z.reshape(-1, dz)
+        flat = coeffs.reshape(self.size, -1)
+        out = (self.kernel(z, self.nodes).to(flat) @ flat).reshape((z.shape[0],) + tuple(coeffs.shape[1:]))
+        return out[0] if single else out
+
+    def ridge_solve(self, values: torch.Tensor) -> torch.Tensor:
+        """(G + mu I)^{-1} applied along the node axis: (l, ...) -> (l, ...)."""
+        flat = values.reshape(self.size, -1)
+        return (self._ridge_inv.to(flat) @ flat).reshape(values.shape)
+
     def integrate(self, values: torch.Tensor) -> torch.Tensor:
         """Integral over Z w.r.t. D, by quadrature at the nodes: (l, ...) -> (...)."""
         flat = values.reshape(self.size, -1)

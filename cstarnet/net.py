@@ -61,6 +61,11 @@ class CStarNet(nn.Module):
             each node is re-initialised with reset_parameters().
         init_noise: standard deviation of Gaussian noise added to each node's
             initial values.
+        storage: "values" (default) stores each parameter by its values at the
+            nodes, i.e. the l trained models. "coefficients" stores the
+            coefficients c of theta = sum_i c_i v_i, so theta stays exactly in
+            V as in the paper; the initial values are then projected by P, and
+            each step updates c by (G + mu I)^{-1} (g + lam * integral P(g) 1).
     """
 
     def __init__(
@@ -70,12 +75,17 @@ class CStarNet(nn.Module):
         lam: float = 0.0,
         init: str = "copy",
         init_noise: float = 0.0,
+        storage: str = "values",
     ) -> None:
         super().__init__()
         if init not in ("copy", "independent"):
             raise ValueError("init must be 'copy' or 'independent'")
         if lam < 0:
             raise ValueError("lam must be non-negative")
+        if storage not in ("values", "coefficients"):
+            raise ValueError("storage must be 'values' or 'coefficients'")
+        self.storage = storage
+        self._captured: Dict[str, torch.Tensor] = {}
         self.basis = basis
         self.lam = float(lam)
         # The template is kept outside the module registry so that its own
@@ -99,6 +109,8 @@ class CStarNet(nn.Module):
             stacked = torch.stack([dict(c.named_parameters())[name].detach().clone() for c in copies])
             if init_noise > 0:
                 stacked = stacked + init_noise * torch.randn_like(stacked)
+            if storage == "coefficients":
+                stacked = basis.ridge_solve(stacked)       # c of P(theta_0)
             self.node_values[name.replace(".", _SEP)] = nn.Parameter(stacked)
 
     # ------------------------------------------------------------------ access
@@ -111,13 +123,34 @@ class CStarNet(nn.Module):
     def template(self) -> nn.Module:
         return self.__dict__["_template"]
 
-    def stacked_params(self) -> Dict[str, torch.Tensor]:
-        """Node values of every parameter, by the base module's names: (l, ...)."""
+    def stored(self) -> Dict[str, torch.Tensor]:
+        """The trained tensors (node values or coefficients), by the base module's names."""
         return {n: self.node_values[n.replace(".", _SEP)] for n in self._names}
 
+    def stacked_params(self) -> Dict[str, torch.Tensor]:
+        """Node values theta(z_k) of every parameter, by the base module's names: (l, ...)."""
+        stored = self.stored()
+        if self.storage == "values":
+            return stored
+        out = {}
+        for n, c in stored.items():
+            v = self.basis.values_from_coefficients(c)
+            if v.requires_grad:
+                v.register_hook(self._capture(n))
+            out[n] = v
+        return out
+
+    def _capture(self, name: str):
+        def hook(grad):
+            prev = self._captured.get(name)
+            self._captured[name] = grad.detach() if prev is None else prev + grad.detach()
+        return hook
+
     def params_at(self, z: torch.Tensor) -> Dict[str, torch.Tensor]:
-        """Parameters theta(z) at an arbitrary point z of Z (via P)."""
-        return {n: self.basis.evaluate(v.detach(), z) for n, v in self.stacked_params().items()}
+        """Parameters theta(z) at an arbitrary point z of Z."""
+        if self.storage == "coefficients":
+            return {n: self.basis.evaluate_coefficients(c.detach(), z) for n, c in self.stored().items()}
+        return {n: self.basis.evaluate(v.detach(), z) for n, v in self.stored().items()}
 
     def module_at(self, z: torch.Tensor) -> nn.Module:
         """A standalone copy of the base module with parameters theta(z)."""
@@ -134,7 +167,7 @@ class CStarNet(nn.Module):
         with torch.no_grad():
             own = dict(m.named_parameters())
             for n, v in self.stacked_params().items():
-                own[n].copy_(v[k])
+                own[n].copy_(v[k].detach())
         return m
 
     # ----------------------------------------------------------------- forward
@@ -175,6 +208,18 @@ class CStarNet(nn.Module):
         Call between ``loss.backward()`` and ``optimizer.step()``. The loss
         must be the sum (or mean) over nodes of the per-node losses L(theta)(z_k).
         """
+        if self.storage == "coefficients":
+            for n, c in self.stored().items():
+                g = self._captured.pop(n, None)          # dL/d theta(z_k), (l, ...)
+                if g is None or c.grad is None:
+                    continue
+                target = g
+                if self.lam > 0:
+                    avg = self.basis.integrate(self.basis.project(g))
+                    target = g + self.lam * avg.unsqueeze(0)
+                c.grad.copy_(self.basis.ridge_solve(target))
+            self._captured.clear()
+            return
         for p in self.node_values.values():
             if p.grad is None:
                 continue
