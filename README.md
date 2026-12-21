@@ -4,11 +4,15 @@ C*-algebra nets in PyTorch: neural networks whose parameters are continuous
 functions on a space Z, so that one network is a continuous family of ordinary
 networks that are trained together.
 
-This package implements the commutative C*-algebra net of
+This package implements
 
-> Y. Hashimoto, Z. Wang, T. Matsui. *C\*-algebra Net: A New Approach
-> Generalizing Neural Network Parameters to C\*-algebra.* ICML 2022,
-> PMLR 162:8523–8534. https://doi.org/10.48550/arxiv.2206.09513
+* the commutative C*-algebra net over C(Z) of
+  Y. Hashimoto, Z. Wang, T. Matsui, *C\*-algebra Net: A New Approach
+  Generalizing Neural Network Parameters to C\*-algebra*, ICML 2022,
+  PMLR 162:8523–8534 ([arXiv:2206.09513](https://arxiv.org/abs/2206.09513));
+* the noncommutative net over d×d matrices of R. Hataya, Y. Hashimoto,
+  *Noncommutative C\*-algebra Net* ([arXiv:2302.01191](https://arxiv.org/abs/2302.01191));
+* a hypernetwork baseline (weights as an MLP of z) with the same interface.
 
 It is an independent implementation, not the authors' code.
 
@@ -63,11 +67,12 @@ model_at_z = net.module_at(torch.tensor([0.3, -1.2]))   # an ordinary nn.Module 
 
 ### Design choices to know
 
-* **Parameters are stored by their values at the nodes**, i.e. the l models
-  that are actually trained. `module_at(z)` evaluates P(θ) at a new point by
-  kernel ridge regression. With `mu > 0`, P shrinks values, so
-  `module_at(z_k)` is close to but not equal to node k's model; use
-  `module_at_node(k)` for the trained node itself.
+* **Two storage modes.** `storage="values"` (default) keeps each parameter's
+  values at the nodes, i.e. the l models that are trained; `module_at(z)`
+  evaluates P(θ) by kernel ridge regression, so with `mu > 0` `module_at(z_k)`
+  is close to but not equal to node k's model (`module_at_node(k)` gives the
+  node itself). `storage="coefficients"` keeps θ = Σ c_i v_i exactly in V,
+  as in the paper; then `module_at(z_k)` is node k's model.
 * **The integral is a quadrature over the nodes** with weights `weights`
   (default 1/l). This matches the paper's choice of D uniform on small discs
   around the nodes.
@@ -82,15 +87,34 @@ model_at_z = net.module_at(torch.tensor([0.3, -1.2]))   # an ordinary nn.Module 
 small scale (MAF flow, 100 training and 900 test points, nine nodes,
 mu = 0.1, lam = 0.3). See RESULTS.md for the numbers this produced.
 
-## Roadmap
+## Noncommutative net
 
-- [x] Commutative C(Z) net with kernel-ridge projection (v0.1)
-- [ ] Few-shot experiment of Sec. 5.2 on top of LEO embeddings
-- [ ] Coefficient storage (θ kept exactly in V) as an alternative to node values
-- [ ] Noncommutative matrix-algebra net (Hataya & Hashimoto 2023)
-- [ ] Group C*-algebra layers
-- [ ] Per-node buffers, mixed precision, multi-GPU
-- [ ] Documentation site and tutorials
+```python
+from cstarnet import MatrixAlgebraMLP
+net = MatrixAlgebraMLP([64, 16, 10], d=4, structure="full")   # or "block", "diagonal"
+y, offdiag = net(x)        # x: (batch, 4, 64), sub-model j's input in x[:, j]
+loss = task_loss(y) + beta * offdiag
+```
+
+Each sub-model's output depends only on its own input; sub-models interact
+through the shared off-diagonal weights, which also give each one d times as
+many hidden units. Compare with independent models of matched width
+(`structure="diagonal"` with hidden width d·h); `examples/nc_capacity.py`
+does this.
+
+## Hypernetwork baseline
+
+```python
+from cstarnet import HyperNet
+net = HyperNet(base, nodes, hidden=(64,))   # theta(z) = theta_0 + g_phi(z)
+out = net(x)                                # same shape as CStarNet: (l, ...)
+```
+
+## Project documents
+
+[ROADMAP.md](ROADMAP.md) (phases), [WORKLOG.md](WORKLOG.md) (dated research
+log of every decision and result), [CHANGELOG.md](CHANGELOG.md),
+[CONTRIBUTING.md](CONTRIBUTING.md), [paper/](paper/) (software-paper draft).
 
 ## License
 
