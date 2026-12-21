@@ -6,3 +6,9 @@ build/
 dist/
 .cache/
 site/
+paper/arxiv/*.aux
+paper/arxiv/*.log
+paper/arxiv/*.out
+paper/arxiv/*.fls
+paper/arxiv/*.fdb_latexmk
+paper/arxiv/*.blg
