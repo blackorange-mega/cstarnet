@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it and the original C*-algebra net paper."
+title: "cstarnet: C*-algebra nets in PyTorch"
+version: 0.1.0
+date-released: 2026-12-21
+license: MIT
+authors:
+  - name: "cstarnet developers"
+references:
+  - type: conference-paper
+    title: "C*-algebra Net: A New Approach Generalizing Neural Network Parameters to C*-algebra"
+    authors:
+      - family-names: Hashimoto
+        given-names: Yuka
+      - family-names: Wang
+        given-names: Zhao
+      - family-names: Matsui
+        given-names: Tomoko
+    collection-title: "Proceedings of the 39th International Conference on Machine Learning"
+    volume: 162
+    start: 8523
+    end: 8534
+    year: 2022
+    doi: 10.48550/arXiv.2206.09513
+  - type: article
+    title: "Noncommutative C*-algebra Net: Learning Neural Networks with Powerful Product Structure in C*-algebra"
+    authors:
+      - family-names: Hataya
+        given-names: Ryuichiro
+      - family-names: Hashimoto
+        given-names: Yuka
+    year: 2023
+    doi: 10.48550/arXiv.2302.01191
