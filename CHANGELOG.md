@@ -11,7 +11,10 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
   noncommutative C*-net over d×d matrices (Hataya & Hashimoto 2023) with full, block and diagonal structure.
 - `HyperNet` baseline: θ(z) = θ_0 + g_φ(z), same interface as `CStarNet`.
 - Ablation options in the density example (`mu`, `lam`, `gamma`, `storage`, `model`).
-- Tests: 31 in total.
+- `KernelBasis.coupling()` diagnostic.
+- Experiments: C1 ablation (`examples/results/ABLATION.md`), C2 capacity study (`NC_CAPACITY.md`).
+- Lint (ruff) in CI; JOSS paper draft in `paper/`.
+- Tests: 32 in total.
 
 ## [0.1.0] — 2026-12-21
 ### Added

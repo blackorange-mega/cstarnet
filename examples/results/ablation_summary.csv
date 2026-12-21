@@ -1,0 +1,28 @@
+config,epoch,mean,std
+"P only (mu=0.1, gamma=10)",2000,3.705,0.11
+"P only (mu=0.1, gamma=10)",2500,3.716,0.108
+"P only (mu=0.1, gamma=10)",3000,3.715,0.109
+"P only, strong coupling (gamma=0.5)",2000,3.726,0.112
+"P only, strong coupling (gamma=0.5)",2500,3.754,0.141
+"P only, strong coupling (gamma=0.5)",3000,3.768,0.152
+"both, coefficient storage",2000,3.7,0.199
+"both, coefficient storage",2500,3.701,0.196
+"both, coefficient storage",3000,3.706,0.208
+"both, paper (mu=0.1, lam=0.3)",2000,3.742,0.161
+"both, paper (mu=0.1, lam=0.3)",2500,3.727,0.172
+"both, paper (mu=0.1, lam=0.3)",3000,3.742,0.17
+"both, strong coupling (gamma=0.5)",2000,3.711,0.17
+"both, strong coupling (gamma=0.5)",2500,3.719,0.158
+"both, strong coupling (gamma=0.5)",3000,3.735,0.158
+"discrete (mu=0, lam=0)",2000,3.724,0.109
+"discrete (mu=0, lam=0)",2500,3.718,0.11
+"discrete (mu=0, lam=0)",3000,3.713,0.114
+hypernetwork baseline,2000,3.784,0.091
+hypernetwork baseline,2500,3.775,0.108
+hypernetwork baseline,3000,3.809,0.093
+lambda large (lam=3),2000,3.89,0.158
+lambda large (lam=3),2500,3.901,0.134
+lambda large (lam=3),3000,3.911,0.126
+lambda only (lam=0.3),2000,3.742,0.156
+lambda only (lam=0.3),2500,3.715,0.151
+lambda only (lam=0.3),3000,3.731,0.168

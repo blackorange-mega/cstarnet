@@ -84,3 +84,11 @@ ablation (γ = 0.5) couple weakly; a γ around 0.1 would be needed for real mixi
 points, but not width-matched ones (same parameter count): differences +0.0006, −0.0009, −0.0030;
 at n_train = 100 the width-matched independent nets win in 10/10 seeds. The off-diagonal penalty
 (β = 0.1) changes nothing. In this setting the NC gain is a capacity effect.
+
+**C1 (results in `examples/results/ABLATION.md`).** 9 configurations × 5 seeds on swiss roll.
+No configuration is reliably better than the discrete ensemble. P only at γ = 10 is identical to
+discrete (+0.002 ± 0.021), as the coupling diagnostic predicts. λ = 3 is worse in 5/5 seeds
+(+0.198); the untuned hypernetwork is worse in 5/5 (+0.096). Coefficient storage matches value
+storage. Conclusion for the paper: on this benchmark the interaction terms of the C*-net neither
+help nor (at the paper's settings) hurt; the paper's Fig. 4 gain is not reproduced here.
+Next: a benchmark where nodes should share information (few data per node, smooth dependence on z).
