@@ -8,9 +8,9 @@ Each phase ends with passing tests, a WORKLOG entry and a git tag.
 - [x] Continuous integration (GitHub Actions: tests on Linux/Windows/macOS, Python 3.9–3.12)
 
 ## Phase B — Library features (v0.2)
-- [ ] B1 Coefficient storage: θ kept exactly in V = span{v_1..v_l}, as in the paper
-- [ ] B2 Noncommutative matrix-algebra net (Hataya & Hashimoto 2023): full, block-diagonal, diagonal
-- [ ] B3 Hypernetwork baseline (weights as an MLP of z) for fair comparisons
+- [x] B1 Coefficient storage: θ kept exactly in V = span{v_1..v_l}, as in the paper
+- [x] B2 Noncommutative matrix-algebra net (Hataya & Hashimoto 2023): full, block-diagonal, diagonal
+- [x] B3 Hypernetwork baseline (weights as an MLP of z) for fair comparisons
 - [ ] B4 Per-node buffers (BatchNorm), mixed precision, GPU tests
 - [ ] B5 Group C*-algebra layers (permutation-equivariant, Hataya & Hashimoto 2023 Sec. 3.3)
 

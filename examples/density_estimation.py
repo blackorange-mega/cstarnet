@@ -103,24 +103,40 @@ def paper_nodes() -> torch.Tensor:
 
 
 def run(dataset: str, method: str, seed: int, epochs: int = 3000,
-        checkpoints=(2000, 2500, 3000), n_train: int = 100) -> dict:
+        checkpoints=(2000, 2500, 3000), n_train: int = 100,
+        mu: float = None, lam: float = None, gamma: float = 10.0,
+        storage: str = "values", model: str = "cstar") -> dict:
+    """Train one configuration and return {epoch: test NLL}.
+
+    ``method`` sets the defaults ("standard", "discrete", "ours", or "custom");
+    ``mu``, ``lam``, ``gamma``, ``storage`` and ``model`` ("cstar" or "hyper")
+    override them for ablations.
+    """
+    from cstarnet import HyperNet
+
     torch.manual_seed(seed)
     x = load_data(dataset, seed=seed)
     perm = torch.randperm(len(x))
     train, test = x[perm[:n_train]], x[perm[n_train:]]
 
-    if method == "standard":
-        nodes, mu, lam = torch.zeros(1, 2), 0.0, 0.0
-    elif method == "discrete":
-        nodes, mu, lam = paper_nodes(), 0.0, 0.0
-    elif method == "ours":
-        nodes, mu, lam = paper_nodes(), 0.1, 0.3
-    else:
+    defaults = {"standard": (torch.zeros(1, 2), 0.0, 0.0),
+                "discrete": (paper_nodes(), 0.0, 0.0),
+                "ours": (paper_nodes(), 0.1, 0.3),
+                "custom": (paper_nodes(), 0.0, 0.0)}
+    if method not in defaults:
         raise ValueError(method)
+    nodes, mu0, lam0 = defaults[method]
+    mu = mu0 if mu is None else mu
+    lam = lam0 if lam is None else lam
 
-    basis = KernelBasis(nodes.double(), gamma=10.0, mu=mu)
     torch.manual_seed(seed)
-    net = CStarNet(MAF(), basis, lam=lam, init="copy")
+    if model == "cstar":
+        basis = KernelBasis(nodes.double(), gamma=gamma, mu=mu)
+        net = CStarNet(MAF(), basis, lam=lam, init="copy", storage=storage)
+    elif model == "hyper":
+        net = HyperNet(MAF(), nodes.float())
+    else:
+        raise ValueError(model)
     means = nodes.float()                                  # base mean of node k is z_k
     opt = torch.optim.Adam(net.parameters(), lr=1e-3)
     sched = torch.optim.lr_scheduler.PolynomialLR(opt, total_iters=epochs, power=0.5)
@@ -135,7 +151,10 @@ def run(dataset: str, method: str, seed: int, epochs: int = 3000,
     for epoch in range(1, epochs + 1):
         opt.zero_grad()
         per_node = -net.call("log_prob", train, per_node=(means,)).mean(dim=1)
-        net.backward(per_node)
+        if model == "cstar":
+            net.backward(per_node)
+        else:
+            per_node.sum().backward()
         opt.step()
         sched.step()
         if epoch in checkpoints:

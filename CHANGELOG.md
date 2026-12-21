@@ -3,6 +3,15 @@
 All notable changes are listed here. Format: [Keep a Changelog](https://keepachangelog.com/), versions: [SemVer](https://semver.org/).
 
 ## [Unreleased]
+### Added
+- Project files: ROADMAP, WORKLOG, CONTRIBUTING, CITATION.cff, CI on Linux/Windows/macOS × Python 3.9–3.12.
+- `CStarNet(storage="coefficients")`: parameters stored as coefficients c, θ(z) = Σ c_i k(z, z_i),
+  so θ lies exactly in V as in the paper; gradient step c ← c − η (G+μI)^{-1}(g + λ∫P g).
+- `MatrixAlgebraMLP`, `MatrixAlgebraLinear`, `DiagonalActivation`, `structure_mask`:
+  noncommutative C*-net over d×d matrices (Hataya & Hashimoto 2023) with full, block and diagonal structure.
+- `HyperNet` baseline: θ(z) = θ_0 + g_φ(z), same interface as `CStarNet`.
+- Ablation options in the density example (`mu`, `lam`, `gamma`, `storage`, `model`).
+- Tests: 31 in total.
 
 ## [0.1.0] — 2026-12-21
 ### Added
