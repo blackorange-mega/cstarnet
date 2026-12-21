@@ -144,3 +144,19 @@ validation-chosen C*-net beats separate (+2.3, 5/5) and pooled (+0.5 ± 0.5, 4/5
 a dial between separate and pooled; always report pooled and extend the grid towards coupling 1.
 Next for the paper: multi-task baselines (shared trunk + heads; pooled + fine-tune) and a continuous-z
 experiment with unseen z.
+
+**Library (Session 3).** `KernelBasis.with_coupling()`; tutorial; documentation site (mkdocs,
+API reference, results page, Pages workflow); state_dict round-trip test; 35 tests.
+
+*Finding: coefficient storage and Adam.* While preparing C4, the C*-net with
+`storage="coefficients"`, Adam and coupling 0.7 trained to near-chance accuracy, while value
+storage trained normally (400 steps, n = 25: about 0.43 vs 0.09 at z = 0.5). Adam's per-coordinate
+scaling acts on the coefficients c, so the update is no longer Eq. (4); with strong coupling
+(ill-conditioned G + μI) it fails. The C1 coefficient run used γ = 10 (no coupling), so it was not
+affected. Documented in `CStarNet`, with a warning when coupling > 0.5; Adam should be used with
+value storage. Exact with plain SGD.
+
+**Runs started.** Multi-task baselines (shared trunk with per-plane heads; pooled training then
+per-plane fine-tuning) for MLP (seeds 200–209, same draws as Run 3) and CNN (200–204), the CNN at
+the strongest coupling (γ = 0.01), and C4: continuous z (noise level as a dose stand-in, OrganAMNIST,
+5 training nodes, test at 4 unseen levels between nodes and 1 beyond).
