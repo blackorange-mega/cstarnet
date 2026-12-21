@@ -154,3 +154,32 @@ C\*-net (validation-chosen) minus each baseline, points (wins out of 10):
 **Reading.** The C\*-net beats the shared-trunk model at every n. Pooled training followed by
 fine-tuning is the strongest baseline: it wins with 25 images per plane, and the C\*-net is ahead
 from 50 on (6/10 and 8/10 seeds).
+
+## Run 6: multi-task baselines and the strongest coupling (CNN)
+
+Same seeds and draws as Run 4 (200–204). Added: shared trunk (56,577 parameters), pooled +
+fine-tune, and the C\*-net at γ = 0.01 (coupling 0.99), so validation now chooses among
+{no coupling, γ = 1, 0.3, 0.1, 0.03, 0.01}. Raw rows: `medmnist_multitask_cnn_runs.csv`; choices:
+`medmnist_valsel_cnn_selected_v2.csv`.
+
+| method | n = 25 | n = 100 |
+|---|---:|---:|
+| separate | 0.3323 | 0.4845 |
+| shared trunk | 0.3306 | 0.4812 |
+| pooled | **0.3817** | 0.5027 |
+| pooled + fine-tune | 0.3761 | **0.5188** |
+| C\*-net γ = 0.01 (fixed) | 0.3726 | 0.5112 |
+| C\*-net, γ chosen on validation | 0.3663 | 0.5084 |
+
+Validation-chosen C\*-net minus each baseline (points; wins out of 5):
+
+| n | − separate | − shared trunk | − pooled | − pooled + fine-tune |
+|---:|---:|---:|---:|---:|
+| 25 | +3.40 ± 3.14 (4/5) | +3.56 ± 3.04 (5/5) | −1.54 ± 2.79 (1/5) | −0.98 ± 1.80 (1/5) |
+| 100 | +2.39 ± 1.19 (5/5) | +2.72 ± 0.85 (5/5) | +0.57 ± 0.48 (4/5) | −1.04 ± 0.56 (0/5) |
+
+**Reading.** With the CNN the C\*-net clearly beats separate models and the shared-trunk model at
+both sizes, and edges out pooling at n = 100, but pooled training followed by fine-tuning is better
+at n = 100 (5/5 seeds) and pooling alone is best at n = 25. Pretraining on all planes is what the
+C\*-net lacks: it starts every node from the same random initialisation. A natural next variant is
+to start the C\*-net from a pooled model and then fine-tune with coupling.

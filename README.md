@@ -122,7 +122,8 @@ out = net(x)                                # same shape as CStarNet: (l, ...)
 | --- | --- | --- |
 | Density estimation (paper's Sec. 5.1) | With the paper's settings P does not couple the nodes; no gain over 9 independent flows | `examples/results/ABLATION.md` |
 | Rotated digits, NC net | Gain over same-width nets disappears against capacity-matched ones | `examples/results/NC_CAPACITY.md` |
-| Organ CT, 3 planes (MedMNIST) | With real coupling, beats separate and pooled models when data are scarce (+2.9 points at 25 images per plane) | `examples/results/MEDMNIST.md` |
+| Organ CT, 3 planes (MedMNIST) | With real coupling, beats separate and shared-trunk models (up to +2.9 points); pooled + fine-tune is stronger with very little data or a CNN | `examples/results/MEDMNIST.md` |
+| Continuous z (noise level) | Between training values, θ(z) beats the nearest trained model and a hypernetwork; no extrapolation | `examples/results/CONTINUOUS_Z.md` |
 
 Check the coupling of your own node layout with `KernelBasis.coupling()` (near 0 means the nodes
 train independently), or set it directly with `KernelBasis.with_coupling(nodes, 0.7)`.

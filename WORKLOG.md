@@ -160,3 +160,15 @@ value storage. Exact with plain SGD.
 per-plane fine-tuning) for MLP (seeds 200–209, same draws as Run 3) and CNN (200–204), the CNN at
 the strongest coupling (γ = 0.01), and C4: continuous z (noise level as a dose stand-in, OrganAMNIST,
 5 training nodes, test at 4 unseen levels between nodes and 1 beyond).
+
+**Results (Session 3, cont.).**
+- C3 Run 5 (MLP multi-task baselines): validation-chosen C*-net beats shared trunk at every n;
+  pooled + fine-tune wins at n = 25 (C* −1.3, 1/10), C* ahead at 50 (+0.6, 6/10) and 100 (+1.2, 8/10).
+- C3 Run 6 (CNN): C* beats separate and shared trunk (+2.4 to +3.6); pooled + fine-tune best at
+  n = 100 (C* −1.0, 0/5), pooled best at n = 25. Idea: initialise the C*-net from a pooled model.
+- C4 (continuous z): θ(z) between training levels beats the nearest node (+1.9 / +0.9), separate
+  models and the hypernetwork; fails beyond the range (Gaussian decay) → `module_at(..., clamp=True)`;
+  pooled best or tied (noise is a nuisance variable).
+- Repository published at github.com/blackorange-mega/cstarnet (all commits authored by Aria Ghasedi),
+  docs live at blackorange-mega.github.io/cstarnet, CI moved to Python 3.10–3.13, v0.2.0 prepared
+  with a PyPI trusted-publishing workflow, governance and community files.
