@@ -226,3 +226,10 @@ def test_coefficients_step_matches_formula():
         avg = b.integrate(b.project(g))
         expected = before[n] - 0.1 * b.ridge_solve(g + 0.5 * avg.unsqueeze(0))
         assert torch.allclose(c, expected, atol=1e-10)
+
+
+def test_coupling_diagnostic():
+    far = torch.tensor([[0.0, 0.0], [2.0, 0.0], [0.0, 2.0]], dtype=torch.float64)
+    assert KernelBasis(far, gamma=10.0, mu=0.1).coupling() < 1e-12      # paper-like spacing
+    assert KernelBasis(far, gamma=0.1, mu=0.1).coupling() > 0.05
+    assert KernelBasis(far[:1], gamma=10.0, mu=0.1).coupling() == 0.0

@@ -130,3 +130,16 @@ class KernelBasis:
         """Integral over Z w.r.t. D, by quadrature at the nodes: (l, ...) -> (...)."""
         flat = values.reshape(self.size, -1)
         return (self.weights.to(flat) @ flat).reshape(values.shape[1:])
+
+    def coupling(self) -> float:
+        """How much the projector mixes nodes: max_{i != j} |P_ij| / min_i P_ii.
+
+        0 means P is diagonal, so the nodes interact only through the integral term
+        (lambda). Values below about 1e-6 mean the kernel width ``gamma`` is too small
+        for the node spacing to couple anything.
+        """
+        p = self.projector
+        if self.size == 1:
+            return 0.0
+        off = p - torch.diag(torch.diagonal(p))
+        return float(off.abs().max() / torch.diagonal(p).min())
