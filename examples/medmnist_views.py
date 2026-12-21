@@ -16,9 +16,12 @@ Methods (base network: MLP 784 -> h -> 11):
   hyper         HyperNet, theta(z) = theta_0 + g(z)
   nc-full       MatrixAlgebraMLP d = 3, full structure, hidden h
   indep-wide    MatrixAlgebraMLP d = 3, diagonal, hidden 3h (capacity-matched to nc-full)
+  shared-trunk  multi-task baseline: shared layers, one output layer per plane
+  finetune      multi-task baseline: pooled training for half the steps, then per-plane fine-tuning
 """
 from __future__ import annotations
 
+import copy
 import os
 
 import numpy as np
@@ -118,6 +121,36 @@ def run(method: str, seed: int, n_train: int, data_dir: str, h: int = 64, steps:
             return net(x.reshape(-1, x.shape[-1])).reshape(x.shape[0], x.shape[1], -1)
         def step(loss_per_node):
             loss_per_node.sum().backward()
+    elif method == "shared-trunk":
+        # hard parameter sharing: one trunk (all layers but the last), one linear head per plane
+        full = make(h)
+        layers = list(full.children())
+        heads = []
+        for _ in range(3):
+            head = copy.deepcopy(layers[-1])
+            head.reset_parameters()
+            heads.append(head)
+        net = nn.ModuleDict({"trunk": nn.Sequential(*layers[:-1]), "heads": nn.ModuleList(heads)})
+        def logits(x):
+            f = net["trunk"](x.reshape(-1, x.shape[-1])).reshape(x.shape[0], x.shape[1], -1)
+            return torch.stack([net["heads"][k](f[k]) for k in range(x.shape[0])])
+        def step(loss_per_node):
+            loss_per_node.sum().backward()
+    elif method == "finetune":
+        # pooled training for half the steps, then each plane fine-tunes its own copy
+        pooled = make(h)
+        opt0 = torch.optim.Adam(pooled.parameters(), lr=lr)
+        for _ in range(steps // 2):
+            opt0.zero_grad()
+            out = pooled(xtr.reshape(-1, xtr.shape[-1])).reshape(xtr.shape[0], xtr.shape[1], -1)
+            torch.stack([ce(out[k], ytr[k]) for k in range(3)]).sum().backward()
+            opt0.step()
+        steps = steps - steps // 2
+        net = CStarNet(pooled, KernelBasis(nodes.double(), mu=0.0), lam=0.0, init="copy")
+        def logits(x):
+            return net(per_node=(x,))
+        def step(loss_per_node):
+            net.backward(loss_per_node)
     elif method in ("nc-full", "indep-wide"):
         if base != "mlp":
             raise ValueError("NC methods are built on the MLP base")

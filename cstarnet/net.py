@@ -19,6 +19,7 @@ models train independently (the "Discrete" ensemble of Sec. 5.1.3).
 from __future__ import annotations
 
 import copy
+import warnings
 from typing import Callable, Dict, Sequence, Union
 
 import torch
@@ -66,6 +67,11 @@ class CStarNet(nn.Module):
             coefficients c of theta = sum_i c_i v_i, so theta stays exactly in
             V as in the paper; the initial values are then projected by P, and
             each step updates c by (G + mu I)^{-1} (g + lam * integral P(g) 1).
+            This reproduces Eq. (4) exactly with plain SGD. With adaptive
+            optimizers (Adam, RMSprop) the per-coordinate scaling acts on c, not
+            on the node values, so the update is no longer Eq. (4); with strong
+            coupling (``basis.coupling()`` near 1) training can then fail. Use
+            "values" storage with adaptive optimizers.
     """
 
     def __init__(
@@ -82,6 +88,9 @@ class CStarNet(nn.Module):
             raise ValueError("init must be 'copy' or 'independent'")
         if lam < 0:
             raise ValueError("lam must be non-negative")
+        if storage == "coefficients" and basis.coupling() > 0.5:
+            warnings.warn("storage='coefficients' with strong coupling: use plain SGD, or "
+                          "storage='values' with Adam (see the docstring)", stacklevel=2)
         if storage not in ("values", "coefficients"):
             raise ValueError("storage must be 'values' or 'coefficients'")
         self.storage = storage

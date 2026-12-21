@@ -248,3 +248,10 @@ def test_with_coupling_hits_target_and_is_monotone():
     with pytest.raises(ValueError):
         KernelBasis.with_coupling(nodes, 1.5)
 
+
+def test_coefficients_with_strong_coupling_warns():
+    nodes = torch.tensor([[0.0], [1.0], [2.0]], dtype=torch.float64)
+    basis = KernelBasis.with_coupling(nodes, 0.9, mu=0.1)
+    with pytest.warns(UserWarning):
+        CStarNet(nn.Linear(2, 1).double(), basis, storage="coefficients")
+
