@@ -92,3 +92,17 @@ discrete (+0.002 ± 0.021), as the coupling diagnostic predicts. λ = 3 is worse
 storage. Conclusion for the paper: on this benchmark the interaction terms of the C*-net neither
 help nor (at the paper's settings) hurt; the paper's Fig. 4 gain is not reproduced here.
 Next: a benchmark where nodes should share information (few data per node, smooth dependence on z).
+
+## 2026-12-21 — Session 2 (cont.): authorship, publishing, C3 preparation
+
+**Authorship.** Author: Arya Ghasedi (Faculty of Mathematics and Computer Science, Amirkabir
+University of Technology; Shahid Beheshti University of Medical Sciences). Repository:
+github.com/blackorange-mega/cstarnet (name checked free on 2026-12-21). Filled in LICENSE,
+CITATION.cff, pyproject.toml (authors, URLs), README (badges, install from GitHub, citing),
+paper/paper.md. PUBLISHING.md lists the steps for GitHub, Zenodo DOI, PyPI and JOSS.
+
+**C3 design.** zenodo.org is blocked from the compute machine, so the MedMNIST files are fetched
+by the author in Chrome (record 10.5281/zenodo.10519652, MedMNIST+ v3.0). Chosen task: the same
+11 organs in CT seen from three planes (OrganAMNIST, OrganCMNIST, OrganSMNIST); z = plane.
+Script `examples/medmnist_views.py` compares independent, pooled, C*-net, hypernetwork, NC and
+capacity-matched independent models; tested on random stand-in data only so far.

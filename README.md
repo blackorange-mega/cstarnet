@@ -1,5 +1,8 @@
 # cstarnet
 
+[![tests](https://github.com/blackorange-mega/cstarnet/actions/workflows/tests.yml/badge.svg)](https://github.com/blackorange-mega/cstarnet/actions/workflows/tests.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 C*-algebra nets in PyTorch: neural networks whose parameters are continuous
 functions on a space Z, so that one network is a continuous family of ordinary
 networks that are trained together.
@@ -19,7 +22,9 @@ It is an independent implementation, not the authors' code.
 ## Install
 
 ```bash
-pip install -e .            # needs torch >= 2.0
+pip install git+https://github.com/blackorange-mega/cstarnet   # needs torch >= 2.0
+# or, from a clone:
+pip install -e .
 pip install -e ".[examples,test]"
 pytest tests
 ```
@@ -116,6 +121,12 @@ out = net(x)                                # same shape as CStarNet: (l, ...)
 log of every decision and result), [CHANGELOG.md](CHANGELOG.md),
 [CONTRIBUTING.md](CONTRIBUTING.md), [paper/](paper/) (software-paper draft).
 
+## Citing
+
+If you use cstarnet, please cite it (see [CITATION.cff](CITATION.cff)) and the
+original papers above.
+
 ## License
 
-MIT.
+MIT © 2026 Arya Ghasedi. Faculty of Mathematics and Computer Science, Amirkabir
+University of Technology; Shahid Beheshti University of Medical Sciences.
