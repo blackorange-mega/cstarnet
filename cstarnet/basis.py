@@ -1,0 +1,112 @@
+"""Finite-dimensional representation of elements of C(Z).
+
+The C*-algebra net of Hashimoto et al. (ICML 2022) takes network parameters in
+A = C(Z), the continuous functions on a compact space Z. A computer can only
+store a finite-dimensional subspace V = span{v_1, ..., v_l}. Following Sec. 5.1.3
+of the paper, the v_i are Gaussian bumps centred at nodes z_1, ..., z_l and the
+projection P onto V is kernel ridge regression.
+
+This module holds that representation. Throughout, a parameter is stored by its
+values at the l nodes; ``KernelBasis`` turns those values into a function of z.
+"""
+from __future__ import annotations
+
+from typing import Optional
+
+import torch
+
+
+class KernelBasis:
+    """Gaussian kernel basis on Z, with the kernel-ridge projector P.
+
+    Args:
+        nodes: tensor of shape (l, dz): the points z_1..z_l in Z (dz = dim of Z).
+        gamma: kernel width parameter, k(a, b) = exp(-gamma * ||a - b||^2).
+            The paper uses gamma = 10.
+        mu: ridge parameter of the regression. mu = 0 means exact interpolation
+            (P is the identity on the nodes, so the nodes never interact).
+        weights: quadrature weights of the probability measure D on Z, shape (l,),
+            used for the integral term. Default: uniform 1/l, which matches the
+            paper's choice of D uniform on small discs around the nodes.
+    """
+
+    def __init__(
+        self,
+        nodes: torch.Tensor,
+        gamma: float = 10.0,
+        mu: float = 0.1,
+        weights: Optional[torch.Tensor] = None,
+    ) -> None:
+        nodes = torch.as_tensor(nodes, dtype=torch.get_default_dtype())
+        if nodes.dim() == 1:
+            nodes = nodes[:, None]
+        if nodes.dim() != 2:
+            raise ValueError("nodes must have shape (l, dz)")
+        if mu < 0:
+            raise ValueError("mu must be non-negative")
+        self.nodes = nodes
+        self.gamma = float(gamma)
+        self.mu = float(mu)
+        l = nodes.shape[0]
+        if weights is None:
+            weights = torch.full((l,), 1.0 / l, dtype=nodes.dtype)
+        weights = torch.as_tensor(weights, dtype=nodes.dtype)
+        if weights.shape != (l,):
+            raise ValueError("weights must have shape (l,)")
+        if torch.any(weights < 0):
+            raise ValueError("weights must be non-negative")
+        self.weights = weights / weights.sum()
+
+        self.gram = self.kernel(nodes, nodes)                      # G, (l, l)
+        eye = torch.eye(l, dtype=nodes.dtype)
+        # (G + mu I)^{-1}; solve instead of inv for stability
+        self._ridge_inv = torch.linalg.solve(self.gram + self.mu * eye, eye)
+        # P restricted to the nodes: values -> values, M = G (G + mu I)^{-1}
+        self.projector = self.gram @ self._ridge_inv               # (l, l)
+
+    @property
+    def size(self) -> int:
+        """Number of basis functions l."""
+        return self.nodes.shape[0]
+
+    def kernel(self, a: torch.Tensor, b: torch.Tensor) -> torch.Tensor:
+        """k(a_i, b_j) for all pairs: shape (len(a), len(b))."""
+        a = torch.as_tensor(a, dtype=self.nodes.dtype)
+        b = torch.as_tensor(b, dtype=self.nodes.dtype)
+        if a.dim() == 1:
+            a = a[:, None]
+        if b.dim() == 1:
+            b = b[:, None]
+        return torch.exp(-self.gamma * torch.cdist(a, b).pow(2))
+
+    def coefficients(self, values: torch.Tensor) -> torch.Tensor:
+        """Ridge coefficients c with P(f) = sum_i c_i v_i, from node values.
+
+        ``values`` has shape (l, ...); the result has the same shape.
+        """
+        flat = values.reshape(self.size, -1)
+        c = self._ridge_inv.to(flat) @ flat
+        return c.reshape(values.shape)
+
+    def project(self, values: torch.Tensor) -> torch.Tensor:
+        """Apply P and evaluate the result at the nodes: (l, ...) -> (l, ...)."""
+        flat = values.reshape(self.size, -1)
+        return (self.projector.to(flat) @ flat).reshape(values.shape)
+
+    def evaluate(self, values: torch.Tensor, z: torch.Tensor) -> torch.Tensor:
+        """Evaluate P(f) at arbitrary points z, given f's node values.
+
+        ``values``: (l, ...); ``z``: (m, dz) or (dz,). Returns (m, ...) or (...).
+        """
+        z = torch.as_tensor(z, dtype=self.nodes.dtype)
+        dz = self.nodes.shape[1]
+        single = z.dim() == 0 or (z.dim() == 1 and z.numel() == dz)
+        z = z.reshape(-1, dz)
+        c = self.coefficients(values).reshape(self.size, -1)
+        out = (self.kernel(z, self.nodes).to(c) @ c).reshape((z.shape[0],) + tuple(values.shape[1:]))
+        return out[0] if single else out
+
+    def integrate(self, values: torch.Tensor) -> torch.Tensor:
+        """Integral over Z w.r.t. D, by quadrature at the nodes: (l, ...) -> (...)."""
+        flat = values.reshape(self.size, -1)
+        return (self.weights.to(flat) @ flat).reshape(values.shape[1:])
