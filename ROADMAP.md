@@ -16,7 +16,7 @@ Each phase ends with passing tests, a WORKLOG entry and a git tag.
 
 ## Phase C — Experiments for the paper (v0.3)
 - [ ] C1 Ablation of the two interaction mechanisms (P and lambda) on density estimation
-- [ ] C2 Noncommutative vs commutative on a small image benchmark (sub-models on disjoint data)
+- [x] C2 Noncommutative vs commutative on a small image benchmark (sub-models on disjoint data)
 - [ ] C3 Medical benchmark: multi-site / covariate-indexed task with few samples per group
       (candidate: MedMNIST subsets with z = acquisition or site descriptor), against
       one model, one model per group, hypernetwork, C*-net
