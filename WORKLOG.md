@@ -106,3 +106,12 @@ by the author in Chrome (record 10.5281/zenodo.10519652, MedMNIST+ v3.0). Chosen
 11 organs in CT seen from three planes (OrganAMNIST, OrganCMNIST, OrganSMNIST); z = plane.
 Script `examples/medmnist_views.py` compares independent, pooled, C*-net, hypernetwork, NC and
 capacity-matched independent models; tested on random stand-in data only so far.
+
+**C3 data (2026-12-21).** The author downloaded organamnist.npz, organcmnist.npz and
+organsmnist.npz (28×28) from Zenodo record 10519652 (MedMNIST+ v3.0) in Chrome. MD5 sums match
+the record's: 68e3f8846a6bd62f0c9bf841c0d9eacc, b9ceb9546e10131b32923c5bbeaea2b1,
+9ab87b696fb54e2a387ebe992d6ed5f1. Sizes: train 34,561 / 12,975 / 13,932, test 17,778 / 8,216 /
+8,827 images; 11 classes each. Because the upload link was slow, a fixed subset was drawn first on
+the author's computer (rng seed 20261221; 1,500 train and 1,000 test images per plane, indices
+stored in the file, `organ_small.npz`, sha256 prefix b767baa105d801a8); the full files followed.
+`medmnist_views.py` reads either form. Licence: CC BY 4.0.

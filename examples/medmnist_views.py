@@ -30,17 +30,30 @@ from cstarnet import CStarNet, HyperNet, KernelBasis, MatrixAlgebraMLP
 PLANES = ("organamnist", "organcmnist", "organsmnist")
 
 
+def _read_plane(data: str, name: str):
+    """Arrays of one plane, from a folder of MedMNIST files or from one combined subset file."""
+    if data.endswith(".npz"):                       # keys like organamnist_train_images
+        with np.load(data) as f:
+            return (f[f"{name}_train_images"], f[f"{name}_train_labels"].reshape(-1),
+                    f[f"{name}_test_images"], f[f"{name}_test_labels"].reshape(-1))
+    with np.load(os.path.join(data, f"{name}.npz")) as f:
+        return (f["train_images"], f["train_labels"].reshape(-1),
+                f["test_images"], f["test_labels"].reshape(-1))
+
+
 def load_planes(data_dir: str, seed: int, n_train: int, n_test: int = 2000):
-    """Per plane: n_train training images (class-stratified where possible) and n_test test images."""
+    """Per plane: n_train random training images and up to n_test test images.
+
+    ``data_dir`` is a folder holding organ{a,c,s}mnist.npz, or one .npz with keys
+    ``<plane>_{train,test}_{images,labels}`` (a fixed subset of those files).
+    """
     rng = np.random.default_rng(seed)
     xtr, ytr, xte, yte = [], [], [], []
     for name in PLANES:
-        with np.load(os.path.join(data_dir, f"{name}.npz")) as f:
-            xi, yi = f["train_images"], f["train_labels"].reshape(-1)
-            xt, yt = f["test_images"], f["test_labels"].reshape(-1)
+        xi, yi, xt, yt = _read_plane(data_dir, name)
         idx = rng.permutation(len(xi))[:n_train]
         tdx = rng.permutation(len(xt))[:n_test]
-        xtr.append(xi[idx].reshape(n_train, -1) / 255.0)
+        xtr.append(xi[idx].reshape(len(idx), -1) / 255.0)
         ytr.append(yi[idx])
         xte.append(xt[tdx].reshape(len(tdx), -1) / 255.0)
         yte.append(yt[tdx])
