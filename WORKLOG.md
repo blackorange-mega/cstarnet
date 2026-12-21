@@ -172,3 +172,5 @@ the strongest coupling (γ = 0.01), and C4: continuous z (noise level as a dose 
 - Repository published at github.com/blackorange-mega/cstarnet (all commits authored by Aria Ghasedi),
   docs live at blackorange-mega.github.io/cstarnet, CI moved to Python 3.10–3.13, v0.2.0 prepared
   with a PyPI trusted-publishing workflow, governance and community files.
+
+**Release v0.2.0 (2026-12-22).** GitHub release published; the release workflow uploaded it to PyPI (`pip install cstarnet`) by trusted publishing; Zenodo archived it with DOI 10.5281/zenodo.25507829. CI reduced to one macOS job after macOS runners were not acquired.

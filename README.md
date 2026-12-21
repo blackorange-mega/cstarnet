@@ -2,6 +2,8 @@
 
 [![tests](https://github.com/blackorange-mega/cstarnet/actions/workflows/tests.yml/badge.svg)](https://github.com/blackorange-mega/cstarnet/actions/workflows/tests.yml)
 [![docs](https://github.com/blackorange-mega/cstarnet/actions/workflows/docs.yml/badge.svg)](https://blackorange-mega.github.io/cstarnet/)
+[![PyPI](https://img.shields.io/pypi/v/cstarnet.svg)](https://pypi.org/project/cstarnet/)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25507829.svg)](https://doi.org/10.5281/zenodo.25507829)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 C*-algebra nets in PyTorch: neural networks whose parameters are continuous
@@ -23,7 +25,9 @@ It is an independent implementation, not the authors' code.
 ## Install
 
 ```bash
-pip install git+https://github.com/blackorange-mega/cstarnet   # needs torch >= 2.0
+pip install cstarnet          # needs torch >= 2.0
+# development version:
+pip install git+https://github.com/blackorange-mega/cstarnet
 # or, from a clone:
 pip install -e .
 pip install -e ".[examples,test]"
