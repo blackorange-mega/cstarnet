@@ -17,10 +17,9 @@ from __future__ import annotations
 
 import math
 
-import numpy as np
 import torch
-from torch import nn
 from sklearn.datasets import make_circles, make_swiss_roll
+from torch import nn
 
 from cstarnet import CStarNet, KernelBasis
 

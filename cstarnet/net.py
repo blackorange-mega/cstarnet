@@ -19,7 +19,7 @@ models train independently (the "Discrete" ensemble of Sec. 5.1.3).
 from __future__ import annotations
 
 import copy
-from typing import Callable, Dict, Iterable, Optional, Sequence, Union
+from typing import Callable, Dict, Sequence, Union
 
 import torch
 from torch import nn

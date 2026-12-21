@@ -1,9 +1,7 @@
 import pytest
 import torch
-from torch import nn
 
-from cstarnet.noncommutative import (DiagonalActivation, MatrixAlgebraLinear,
-                                     MatrixAlgebraMLP, structure_mask)
+from cstarnet.noncommutative import DiagonalActivation, MatrixAlgebraLinear, MatrixAlgebraMLP, structure_mask
 
 torch.set_default_dtype(torch.float64)
 
