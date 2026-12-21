@@ -3,8 +3,10 @@
 All notable changes are listed here. Format: [Keep a Changelog](https://keepachangelog.com/), versions: [SemVer](https://semver.org/).
 
 ## [Unreleased]
+
+## [0.2.0] — 2026-12-22
 ### Added
-- Project files: ROADMAP, WORKLOG, CONTRIBUTING, CITATION.cff, CI on Linux/Windows/macOS × Python 3.9–3.12.
+- Project files: ROADMAP, WORKLOG, CONTRIBUTING, CITATION.cff, CI on Linux/Windows/macOS × Python 3.10–3.13.
 - `CStarNet(storage="coefficients")`: parameters stored as coefficients c, θ(z) = Σ c_i k(z, z_i),
   so θ lies exactly in V as in the paper; gradient step c ← c − η (G+μI)^{-1}(g + λ∫P g).
 - `MatrixAlgebraMLP`, `MatrixAlgebraLinear`, `DiagonalActivation`, `structure_mask`:
@@ -16,7 +18,12 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 - Experiments: C3 medical benchmark on OrganA/C/SMNIST (`examples/medmnist_views.py`, `MEDMNIST.md`),
   C1 ablation (`examples/results/ABLATION.md`), C2 capacity study (`NC_CAPACITY.md`).
 - Lint (ruff) in CI; JOSS paper draft in `paper/`.
-- Tests: 32 in total.
+- `CStarNet.module_at(z, clamp=True)`; warning for coefficient storage with strong coupling.
+- Multi-task baselines and continuous-z experiment in `examples/`; C4 results.
+- Documentation site, release workflow (PyPI trusted publishing), community files.
+- Tests: 36 in total.
+### Changed
+- Python 3.10 or newer.
 
 ## [0.1.0] — 2026-12-21
 ### Added

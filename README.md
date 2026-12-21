@@ -1,6 +1,7 @@
 # cstarnet
 
 [![tests](https://github.com/blackorange-mega/cstarnet/actions/workflows/tests.yml/badge.svg)](https://github.com/blackorange-mega/cstarnet/actions/workflows/tests.yml)
+[![docs](https://github.com/blackorange-mega/cstarnet/actions/workflows/docs.yml/badge.svg)](https://blackorange-mega.github.io/cstarnet/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 C*-algebra nets in PyTorch: neural networks whose parameters are continuous
@@ -125,7 +126,7 @@ out = net(x)                                # same shape as CStarNet: (l, ...)
 
 Check the coupling of your own node layout with `KernelBasis.coupling()` (near 0 means the nodes
 train independently), or set it directly with `KernelBasis.with_coupling(nodes, 0.7)`.
-A step-by-step guide is in [docs/tutorial.md](docs/tutorial.md).
+Documentation: https://blackorange-mega.github.io/cstarnet/ (tutorial, API reference, results).
 
 ## Project documents
 
