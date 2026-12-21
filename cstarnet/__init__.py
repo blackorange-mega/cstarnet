@@ -6,7 +6,8 @@ C*-algebra", ICML 2022 (PMLR 162:8523-8534).
 """
 from .basis import KernelBasis
 from .net import CStarNet
+from .baselines import HyperNet
 from .noncommutative import MatrixAlgebraMLP, MatrixAlgebraLinear, DiagonalActivation, structure_mask
 
-__all__ = ["KernelBasis", "CStarNet", "MatrixAlgebraMLP", "MatrixAlgebraLinear", "DiagonalActivation", "structure_mask"]
+__all__ = ["KernelBasis", "CStarNet", "HyperNet", "MatrixAlgebraMLP", "MatrixAlgebraLinear", "DiagonalActivation", "structure_mask"]
 __version__ = "0.1.0"
