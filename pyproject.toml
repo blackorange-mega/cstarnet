@@ -25,11 +25,13 @@ classifiers = [
 Homepage = "https://github.com/blackorange-mega/cstarnet"
 Issues = "https://github.com/blackorange-mega/cstarnet/issues"
 Changelog = "https://github.com/blackorange-mega/cstarnet/blob/main/CHANGELOG.md"
+Documentation = "https://blackorange-mega.github.io/cstarnet/"
 
 [project.optional-dependencies]
 examples = ["scikit-learn", "pandas"]
 test = ["pytest"]
 dev = ["pytest", "ruff", "build"]
+docs = ["mkdocs-material", "mkdocstrings[python]"]
 
 [tool.setuptools]
 packages = ["cstarnet"]

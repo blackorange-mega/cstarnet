@@ -1,0 +1,24 @@
+site_name: cstarnet
+site_description: C*-algebra nets in PyTorch
+repo_url: https://github.com/blackorange-mega/cstarnet
+theme:
+  name: material
+nav:
+  - Home: index.md
+  - Tutorial: tutorial.md
+  - API reference: api.md
+  - Results: results.md
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          options:
+            show_source: false
+            docstring_style: google
+markdown_extensions:
+  - admonition
+  - pymdownx.arithmatex:
+      generic: true
+extra_javascript:
+  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js

@@ -1,0 +1,20 @@
+# cstarnet
+
+C\*-algebra nets in PyTorch. A C\*-algebra net replaces each weight of a neural network by an
+element of a C\*-algebra:
+
+- over **C(Z)**, the continuous functions on a space Z, one network becomes a continuous family of
+  networks indexed by z, trained so that nearby members share information
+  (Hashimoto, Wang & Matsui, ICML 2022);
+- over **d × d matrices**, d networks are coupled through the matrix product
+  (Hataya & Hashimoto, 2023).
+
+`cstarnet` implements both for any `torch.nn.Module`, together with a hypernetwork baseline, a
+diagnostic of how strongly the nodes are coupled, and a helper that sets the coupling directly.
+
+```bash
+pip install git+https://github.com/blackorange-mega/cstarnet
+```
+
+Start with the [tutorial](tutorial.md). The [results](results.md) page summarises what the
+experiments in the repository found, including where the method does and does not help.
