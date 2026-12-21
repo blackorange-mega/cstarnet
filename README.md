@@ -115,6 +115,17 @@ net = HyperNet(base, nodes, hidden=(64,))   # theta(z) = theta_0 + g_phi(z)
 out = net(x)                                # same shape as CStarNet: (l, ...)
 ```
 
+## Results so far
+
+| Experiment | Finding | Details |
+| --- | --- | --- |
+| Density estimation (paper's Sec. 5.1) | With the paper's settings P does not couple the nodes; no gain over 9 independent flows | `examples/results/ABLATION.md` |
+| Rotated digits, NC net | Gain over same-width nets disappears against capacity-matched ones | `examples/results/NC_CAPACITY.md` |
+| Organ CT, 3 planes (MedMNIST) | With real coupling, beats separate and pooled models when data are scarce (+2.9 points at 25 images per plane) | `examples/results/MEDMNIST.md` |
+
+Check the coupling of your own node layout with `KernelBasis.coupling()`: near 0 means the nodes
+train independently.
+
 ## Project documents
 
 [ROADMAP.md](ROADMAP.md) (phases), [WORKLOG.md](WORKLOG.md) (dated research
