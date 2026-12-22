@@ -15,7 +15,7 @@ pre-commit install          # runs ruff on every commit
 ## Before opening a pull request
 
 1. Add or update tests for every change in behaviour: `pytest -q`.
-2. Lint: `ruff check cstarnet tests examples benchmarks`.
+2. Lint and check types: `ruff check .` and `mypy`.
 3. Document public functions with docstrings (Google style); cite the equation or section of
    the paper that a function implements.
 4. Add a line to `CHANGELOG.md` under *Unreleased*.

@@ -23,7 +23,7 @@ coupling directly and let the library find γ:
 
 ```python
 from cstarnet import KernelBasis
-basis = KernelBasis.with_coupling(nodes.double(), coupling=0.7, mu=0.1)
+basis = KernelBasis.with_coupling(nodes, coupling=0.7, mu=0.1)
 print(basis.gamma, basis.coupling())             # ~0.1, 0.70
 ```
 
@@ -55,20 +55,37 @@ loss = torch.stack([nn.functional.cross_entropy(logits[k], y[k]) for k in range(
 opt.zero_grad(); net.backward(loss); opt.step()
 ```
 
+`net.backward` may be called several times before `opt.step()` (gradient accumulation).
+
 ## 5. Use the trained family
 
 ```python
-model_axial = net.module_at_node(0)              # an ordinary nn.Module
+net.eval()                                       # dropout off, BatchNorm uses each node's statistics
+model_axial = net.module_at_node(0)              # an ordinary nn.Module, also in eval mode
 model_between = net.module_at(torch.tensor([0.5]))   # interpolated (values storage: through P)
 ```
 
-## 6. Compare fairly
+Away from the nodes the basis functions vanish and θ(z) shrinks to zero. For z outside the range
+of the nodes use `module_at(z, clamp=True)` (the network at the boundary) or
+`module_at(z, center=True)` (tends to the mean network). Neither is a substitute for data there.
 
-Always report, on the same seeds:
+## 6. Save and load
 
-- separate models (`KernelBasis(..., mu=0)` or `lam=0` with coupling 0);
+```python
+torch.save(net.state_dict(), "net.pt")           # includes the nodes, the kernel width and mu
+net.load_state_dict(torch.load("net.pt"))
+```
+
+## 7. Compare fairly
+
+Always report, on the same seeds and with the same number of labels:
+
+- separate models (coupling 0);
 - one pooled model trained on all groups;
-- the C\*-net at the coupling chosen on validation data;
-- for noncommutative nets, independent models of the same parameter count.
+- pooled training followed by fine-tuning on each group;
+- an explicit penalty on the distance between the groups' weights.
 
-The benchmark scripts in `benchmarks/` do all four.
+If you choose the coupling on validation data, the other methods should get those labels too, for
+training or for their own settings. For noncommutative nets, compare with `net.unshared()`.
+
+`benchmarks/medmnist_confirm.py` is a worked example of such a comparison.

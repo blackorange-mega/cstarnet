@@ -46,16 +46,52 @@ almost forced to agree. `KernelBasis.with_coupling(nodes, c)` picks the kernel w
 * **The integral is a quadrature over the nodes** with weights `weights`
   (default 1/l). This matches the paper's choice of D uniform on small discs
   around the nodes.
-* **Buffers** (e.g. BatchNorm running statistics) are shared by all nodes in
-  this version.
+* **Buffers** (e.g. BatchNorm running statistics) are kept separately for every node.
+  `module_at(z)` interpolates them with non-negative kernel weights, so variances stay positive.
 * **The loss must be per node**: build a tensor of shape (l,) with node k's
   loss L(θ)(z_k) and pass it to `net.backward`.
 
 
+## What the coupling does to the solution
+
+Write P for the projector on the nodes, G for the Gram matrix and g for the per-node gradients.
+
+**It does not move the optimum.** With μ > 0 and distinct nodes, both P and the integral term are
+invertible maps, so the transformed gradient is zero exactly when every node's own gradient is
+zero. The C\*-net therefore has the same stationary points as separate models. If each node's loss
+is strictly convex, training to convergence gives the separate solutions, whatever the coupling
+and λ. Neither P nor λ is a penalty.
+
+**It chooses among optima.** When a node has more parameters than data, many solutions fit
+perfectly. For linear models trained with gradient descent and λ = 0, the C\*-net converges to the one
+that minimises
+
+> Σ_k ‖δ_k‖² + μ ‖δ‖²_H,  δ = θ − θ₀,
+
+where ‖·‖_H is the norm of the kernel's function space, because P⁻¹ = I + μ G⁻¹. The first term is
+the usual minimum-norm bias; the second prefers changes that vary smoothly with z. As the coupling
+goes from 0 to 1 the solution moves from the separate models to one pooled model.
+
+**Weight decay makes it a penalty.** With `torch.optim.SGD(..., weight_decay=d)`, training minimises
+Σ_k L_k + (d/2)(Σ_k ‖θ_k‖² + μ ‖θ‖²_H): regularised multi-task learning.
+
+`benchmarks/implicit_bias.py` checks all three statements numerically. They are exact for plain
+gradient descent. Adam rescales every coordinate, so with Adam they are a guide, not a theorem.
+
 ## Noncommutative nets
 
 Each sub-network's output depends only on its own input: left multiplication keeps the columns of
-*diag(x_1, …, x_d)* apart, and the nonlinearity reads only diagonal entries. Sub-networks interact
-by sharing the off-diagonal weights, which also gives each of them *d* times as many hidden units
-as the diagonal structure. Compare with independent networks of matched width
-(`structure="diagonal"`, hidden width *d·h*); `examples/noncommutative.py` shows how.
+*diag(x_1, …, x_d)* apart, and the nonlinearity reads only diagonal entries (Remark 5 of Hataya &
+Hashimoto). Sub-networks interact during training, through weights that several of them use. Those
+are the weights *between* hidden layers only: column j of the first layer and row j of the last
+belong to sub-network j alone. **With one hidden layer nothing is shared** and the net trains like
+d separate ones; `MatrixAlgebraMLP.shared_parameter_count()` tells you.
+
+The full structure also gives every sub-network extra hidden units, (d − 1) linear ones for each
+nonlinear one. To see whether a gain comes from interaction or from these, compare with
+`net.unshared()`, which keeps the architecture and shares nothing (`benchmarks/nc_sharing.py`).
+
+`GroupAlgebraMLP` works over the group C\*-algebra of a finite group: weights are functions on the
+group and layers are group convolutions, equivariant to translations. With
+`FiniteGroup.symmetric(n)` and `GroupAlgebraMLP.orbit` it gives permutation-invariant predictions
+for sets of n items; n! group elements limit it to small n.

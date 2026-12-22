@@ -5,16 +5,22 @@ with per-seed results in `benchmarks/results/`; comparisons are paired by seed.
 
 | Experiment | Finding | Details |
 | --- | --- | --- |
-| Density estimation (paper's Sec. 5.1) | With the paper's node layout and γ = 10, P does not couple the nodes; no gain over independent flows | `benchmarks/results/ABLATION.md` |
-| Noncommutative net, rotated digits | The gain over same-width nets disappears against capacity-matched nets | `benchmarks/results/NC_CAPACITY.md` |
-| Organ CT from three planes (MedMNIST) | With real coupling the C\*-net beats separate and shared-trunk models; pooled training followed by fine-tuning is stronger with very little data or a CNN | `benchmarks/results/MEDMNIST.md` |
-| Continuous z (noise level) | Between training values θ(z) beats the nearest trained model and a hypernetwork; no extrapolation; pooling best when z is a nuisance | `benchmarks/results/CONTINUOUS_Z.md` |
+| What the coupling does (linear models, wide networks) | It leaves the optima of separate training unchanged and biases training towards weights that vary smoothly with z; confirmed to rounding error | `IMPLICIT_BIAS.md` |
+| Organ CT from three planes (MedMNIST), equal label budgets | Better than separate networks in every setting (+0.5 to +2.6 points); level with a tuned explicit penalty for an MLP with 50 or 100 images per plane; pooled training better for a CNN with 25 | `MEDMNIST_CONFIRM.md` (exploratory runs: `MEDMNIST.md`) |
+| Noncommutative net, digits, three hidden layers | +4.5 to +8.2 points over separate networks of the same width, but a control that shares nothing gains as much | `NC_SHARING.md` |
+| Noncommutative net, one hidden layer | Cannot show interaction: this architecture shares no parameter | `NC_CAPACITY.md` |
+| Continuous z (noise level) | Between training values θ(z) beats the nearest trained model and a hypernetwork; beyond them use `clamp` or `center`; pooling best when z is a nuisance | `CONTINUOUS_Z.md` |
+| Density estimation (paper's Sec. 5.1) | With the paper's node layout and γ = 10, P does not couple the nodes; no gain over independent flows in our setting | `DENSITY.md`, `ABLATION.md` |
+
+The pages are in [`benchmarks/results/`](https://github.com/blackorange-mega/cstarnet/tree/main/benchmarks/results).
 
 Practical advice drawn from these runs:
 
 1. Report `KernelBasis.coupling()`, or set it with `KernelBasis.with_coupling`; γ alone means nothing
-   without the node spacing.
-2. Always compare with separate models, one pooled model and pooled training followed by fine-tuning;
-   the C\*-net is a dial between separate and pooled.
-3. Choose the coupling on validation data.
-4. With Adam, use the default `storage="values"`.
+   without the node spacing. A coupling of 0.7 was a good start; more similar groups allow more.
+2. Expect a gain when labels are few and the network fits them perfectly. With enough data per group
+   the coupling changes only the path of training.
+3. Always compare with separate models, one pooled model, pooled training followed by fine-tuning, and
+   an explicit penalty, on the same labels.
+4. For noncommutative nets, use at least two hidden layers and compare with `unshared()`.
+5. With Adam, use the default `storage="values"`.

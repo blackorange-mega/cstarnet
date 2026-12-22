@@ -12,16 +12,19 @@ continuous functions C(Z), one network becomes a family of networks indexed by z
 scanner, an acquisition setting) that share what they have in common; over d × d matrices, d
 networks are coupled through the matrix product.
 
-- **Any `torch.nn.Module`** becomes a C\*-net over C(Z) with one wrapper, trained with any PyTorch
-  optimizer (Hashimoto, Wang & Matsui, [ICML 2022](https://arxiv.org/abs/2206.09513)).
+- **Wrap an existing network**: `CStarNet(base, basis)` turns a `torch.nn.Module` into a C\*-net over
+  C(Z), trained with any PyTorch optimizer (Hashimoto, Wang & Matsui,
+  [ICML 2022](https://arxiv.org/abs/2206.09513)). See [what works](#what-works-inside-a-c-net).
 - **Measure and set the coupling** between the members (`KernelBasis.coupling()`,
   `KernelBasis.with_coupling()`), the quantity that decides whether the members interact at all.
-- **Noncommutative nets** over d × d matrices with full, block or diagonal structure
+- **Noncommutative nets** over d × d matrices (full, block or diagonal structure) and over group
+  C\*-algebras, which are permutation-equivariant for the symmetric group
   (Hataya & Hashimoto, [2023](https://arxiv.org/abs/2302.01191)).
-- **Baselines included**: a hypernetwork with the same interface, plus benchmark scripts with
-  separate, pooled, shared-trunk and fine-tuned models.
-- **Tested**: exact limits (no coupling equals independent training), 38 tests, CI on Linux,
-  Windows and macOS.
+- **Controls included**: a hypernetwork with the same interface, `unshared()` and
+  `shared_parameter_count()` to tell interaction from architecture, and benchmark scripts with
+  separate, pooled, shared-trunk, explicitly regularised and fine-tuned models.
+- **Tested**: exact limits against hand-written references, on Linux, Windows and macOS, from
+  PyTorch 2.0 to the current release.
 
 ## Install
 
@@ -40,7 +43,7 @@ from torch import nn
 from cstarnet import CStarNet, KernelBasis
 
 nodes = torch.tensor([[0.0], [1.0], [2.0]])                  # one point z per group
-basis = KernelBasis.with_coupling(nodes.double(), 0.7)        # how much the groups share
+basis = KernelBasis.with_coupling(nodes, 0.7)                 # how much the groups share
 net = CStarNet(nn.Sequential(nn.Linear(10, 32), nn.ReLU(), nn.Linear(32, 1)), basis)
 opt = torch.optim.Adam(net.parameters(), lr=1e-3)
 
@@ -56,13 +59,26 @@ model_for_new_group = net.module_at(torch.tensor([0.5]))      # an ordinary nn.M
 ```
 
 More: [`examples/quickstart.py`](examples/quickstart.py) (five groups with few samples each),
-[`examples/noncommutative.py`](examples/noncommutative.py), and the
+[`examples/noncommutative.py`](examples/noncommutative.py),
+[`examples/group_algebra.py`](examples/group_algebra.py) (order-invariant predictions), and the
 [tutorial](https://blackorange-mega.github.io/cstarnet/tutorial/).
+
+## What works inside a C\*-net
+
+| Module | Status |
+| --- | --- |
+| Linear, convolution, normalisation (LayerNorm, GroupNorm, BatchNorm), attention, dropout | works; BatchNorm keeps separate statistics for every node |
+| LSTM, GRU, RNN | works; nodes run one after another because `torch.func.vmap` has no rule for them |
+| Frozen (`requires_grad=False`) and tied parameters | stay frozen and tied |
+| Modules that *replace* a buffer (`self.buf = ...`) instead of updating it in place | the new value is lost |
+| `DistributedDataParallel` | not supported; the gradient transform needs all nodes in one process |
+
+Memory and time grow in proportion to the number of nodes.
 
 ## Documentation
 
 https://blackorange-mega.github.io/cstarnet/ — tutorial, concepts (how the code maps to the
-papers), API reference and benchmark results.
+papers, and what the coupling does to the solution), API reference and benchmark results.
 
 ## Benchmarks
 
@@ -70,10 +86,11 @@ Scripts and per-seed results are in [`benchmarks/`](benchmarks/). In short:
 
 | Benchmark | Finding |
 | --- | --- |
-| Density estimation (original Sec. 5.1) | With the original node layout the projector does not couple the nodes; no gain over independent flows |
-| Noncommutative net, rotated digits | The gain over same-width networks disappears against width-matched ones |
-| Abdominal CT from three planes (MedMNIST) | With real coupling, beats separate and shared-trunk models (up to +2.9 points); pooled training plus fine-tuning is stronger with very little data or a CNN |
-| Continuous z (noise level) | Between training values, θ(z) beats the nearest trained model and a hypernetwork; no extrapolation |
+| What the coupling does | It leaves the optima of separate training unchanged and biases training towards weights that vary smoothly with z |
+| Organ CT from three planes (MedMNIST), equal label budgets | Better than separate networks in every setting (+0.5 to +2.6 points); level with a tuned explicit penalty for an MLP with 50 or 100 images per plane; pooled training better for a CNN with 25 |
+| Noncommutative net on digits | +4.5 to +8.2 points over separate networks of the same width, but a control that shares nothing gains as much |
+| Continuous z (noise level) | Between training values, θ(z) beats the nearest trained model and a hypernetwork; beyond them use `clamp` or `center` |
+| Density estimation (original Sec. 5.1) | With the original node layout the projector does not couple the nodes; no gain over independent flows in our setting |
 
 ## Citing
 
@@ -98,6 +115,13 @@ If you use cstarnet, please cite the software and the original paper:
   year      = {2022}
 }
 ```
+
+## Releases
+
+Versions follow [Semantic Versioning](https://semver.org/); before 1.0 a minor version may change the
+interface, and the [changelog](CHANGELOG.md) says how. A release is made when a fix or feature is
+complete and the test suite passes on every supported platform; it is tagged on GitHub, published to
+PyPI by the release workflow and archived on Zenodo.
 
 ## Contributing
 
