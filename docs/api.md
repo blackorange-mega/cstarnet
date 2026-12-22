@@ -6,6 +6,10 @@
 
 ::: cstarnet.CStarNet
 
+::: cstarnet.choose_coupling
+
+::: cstarnet.CouplingChoice
+
 ## Noncommutative nets over matrices
 
 ::: cstarnet.MatrixAlgebraMLP

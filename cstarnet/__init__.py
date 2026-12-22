@@ -7,6 +7,7 @@ and group-algebra nets of Hataya & Hashimoto (2023), and a hypernetwork baseline
 """
 from .baselines import HyperNet
 from .basis import KernelBasis
+from .coupling import CouplingChoice, choose_coupling
 from .group import FiniteGroup, GroupAlgebraLinear, GroupAlgebraMLP
 from .net import CStarNet
 from .noncommutative import (
@@ -19,6 +20,7 @@ from .noncommutative import (
 
 __all__ = [
     "CStarNet",
+    "CouplingChoice",
     "DiagonalActivation",
     "FiniteGroup",
     "GroupAlgebraLinear",
@@ -28,6 +30,7 @@ __all__ = [
     "MatrixAlgebraLinear",
     "MatrixAlgebraMLP",
     "UnsharedMatrixAlgebraMLP",
+    "choose_coupling",
     "structure_mask",
 ]
 __version__ = "0.4.0"

@@ -228,9 +228,22 @@ class KernelBasis:
             lo, hi = (mid, hi) if c > coupling else (lo, mid)
         return cls(nodes, gamma=10.0 ** mid, mu=mu, weights=weights)
 
+    @classmethod
+    def equidistant(cls, size: int, coupling: float, mu: float = 0.1) -> "KernelBasis":
+        """Nodes with the same distance between any two, for groups that have no order.
+
+        The nodes are the ``size`` unit vectors, so P is a multiple of the matrix with ones on the
+        diagonal and ``coupling`` elsewhere. Coupling 0 gives separate networks (mu = 0). See
+        ``choose_coupling`` for a way to find the value.
+        """
+        nodes = torch.eye(size, dtype=torch.float64)
+        return cls(nodes, mu=0.0) if coupling == 0 else cls.with_coupling(nodes, coupling, mu)
+
     def coupling(self) -> float:
         """How much the projector mixes nodes: max_{i != j} |P_ij| / min_i P_ii.
 
+        For equidistant nodes this is the correlation between any two rows of theta that the net
+        favours. For nodes on a line it describes neighbours; nodes further apart interact less.
         0 means P is diagonal, so the nodes interact only through the integral term
         (lambda). Values below about 1e-6 mean ``gamma`` is too large (the kernel too
         narrow) for the node spacing to couple anything.

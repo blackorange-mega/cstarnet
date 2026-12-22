@@ -3,6 +3,10 @@
 All notable changes are listed here. Format: [Keep a Changelog](https://keepachangelog.com/), versions: [SemVer](https://semver.org/).
 
 ## [Unreleased]
+### Added
+- `choose_coupling`: the coupling with the highest likelihood on the training data, without validation data or training runs.
+- `KernelBasis.equidistant`: nodes for groups that have no order.
+- Benchmark `coupling_choice.py` and page `COUPLING_CHOICE.md`.
 
 ## [0.4.0] — 2026-12-22
 ### Fixed

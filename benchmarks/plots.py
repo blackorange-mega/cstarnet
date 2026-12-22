@@ -98,6 +98,53 @@ def organ_ct(d: pd.DataFrame):
     return fig
 
 
+def coupling_choice(curve: pd.DataFrame, choice: pd.DataFrame, real: pd.DataFrame):
+    """Best coupling, chosen coupling, and the chosen coupling on real data."""
+    fig, ax = plt.subplots(1, 3, figsize=(7.1, 2.7))
+    fig.subplots_adjust(left=0.08, right=0.985, bottom=0.18, top=0.84, wspace=0.4)
+    risk = curve[curve.coupling <= 0.95].groupby(["similarity", "coupling"]).risk.mean()
+    for s, colour, marker in ((0.3, "#7FB5D8", "^"), (0.5, "#4C9BD0", "s"), (0.7, "#1F6FB2", "o"),
+                              (0.9, "#0B3C68", "*")):
+        g = risk[s]
+        ax[0].plot(g.index, g, color=colour, marker=marker, ms=3, lw=1.2)
+        ax[0].plot(g.idxmin(), g.min(), "o", ms=8, mfc="none", mec=ORANGE, mew=1.3)
+        ax[0].text(0.98, g.iloc[-1], f"{s}", fontsize=8, color="#22577A", va="center")
+    ax[0].set(xlim=(-0.05, 1.13), ylim=(0.33, 1.36), xlabel="coupling", ylabel="test risk",
+              xticks=[0, 0.3, 0.5, 0.7, 0.9], title="Best coupling (circles) =\ntask correlation (labels)")
+    looks = (("3 tasks, 10 each", GREY, "o", "-"), ("3 tasks, 50 each", BLUE, "s", "-"),
+             ("6 tasks, 80 to 5", ORANGE, "^", "--"))
+    for i, (name, colour, marker, line) in enumerate(looks):
+        g = choice[(choice.noise == 0) & (choice.setting == name)].groupby("similarity").c_likelihood
+        ax[1].errorbar(g.mean().index + (i - 1) * 0.02, g.mean(), yerr=g.std(), color=colour, marker=marker,
+                       ls=line, ms=4, lw=1.2, elinewidth=0.8, capsize=2, label=name)
+    ax[1].plot([0, 1], [0, 1], color=GREY, lw=0.8, ls=":")
+    ax[1].set(xlabel="true correlation", ylabel="chosen coupling", xlim=(-0.07, 1.07), ylim=(-0.95, 1.13),
+              yticks=[0, 0.5, 1], title="The training data\nreveal it")
+    ax[1].legend(loc="lower right", fontsize=7, handlelength=1.8)
+    key = ["data", "n", "seed"]
+    pick = {m: q.loc[q.groupby(key).loglik.idxmax()].set_index(key).acc for m, q in
+            (("separate", real[real.coupling == 0]), ("pooled", real[real.coupling == 0.99]),
+             ("chosen", real))}
+    for other, colour, marker, line, dx in (("separate", GREY, "o", "-", -0.08),
+                                            ("pooled", ORANGE, "s", "--", 0.08)):
+        d = 100 * (pick["chosen"] - pick[other]).groupby(["data", "n"]).agg(["mean", "std"])
+        for name, start in (("organ CT", 0), ("skin", 4)):
+            g = d.loc[name]
+            ax[2].errorbar(np.arange(len(g)) + start + dx, g["mean"], yerr=2.093 * g["std"] / 20 ** 0.5,
+                           color=colour, marker=marker, ls=line, ms=4, lw=1.2, capsize=2,
+                           label=f"minus {other}" if start == 0 else None)
+    ax[2].axhline(0, color="k", lw=0.7)
+    ax[2].set_xticks([0, 1, 2, 4, 5, 6, 7], ["25", "50", "100", "25", "50", "100", "200"])
+    ax[2].set(xlabel="training images per group", ylabel="accuracy difference (points)", ylim=(-3.2, 10),
+              xlim=(-0.9, 7.5), title="Chosen coupling\non real data")
+    ax[2].text(1, -2.6, "CT planes", ha="center", fontsize=8)
+    ax[2].text(5.5, -2.6, "skin centres", ha="center", fontsize=8)
+    ax[2].legend(loc="upper right", fontsize=7)
+    for a, t in zip(ax, "abc"):
+        letter(a, t, -0.24)
+    return fig
+
+
 def main() -> None:
     out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), "results")
     style()
@@ -105,6 +152,9 @@ def main() -> None:
         os.path.join(out, "implicit_bias.png"))
     organ_ct(pd.read_csv(os.path.join(out, "medmnist_confirm_runs.csv"))).savefig(
         os.path.join(out, "medmnist_confirm.png"))
+    coupling_choice(*(pd.read_csv(os.path.join(out, f"{n}_runs.csv")) for n in
+                      ("coupling_curve", "coupling_choice", "kernel_real"))).savefig(
+        os.path.join(out, "coupling_choice.png"))
 
 
 if __name__ == "__main__":

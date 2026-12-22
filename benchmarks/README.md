@@ -7,6 +7,7 @@ Per-seed results are in [`results/`](results/).
 | Script | Question | Results |
 | --- | --- | --- |
 | `implicit_bias.py` | What does the coupling do to the solution? | [`IMPLICIT_BIAS.md`](results/IMPLICIT_BIAS.md) |
+| `coupling_choice.py` | How strong should the coupling be, and can the training data tell? | [`COUPLING_CHOICE.md`](results/COUPLING_CHOICE.md) |
 | `medmnist_confirm.py` | Abdominal CT from three planes, confirmatory: equal label budgets, settings fixed beforehand | [`MEDMNIST_CONFIRM.md`](results/MEDMNIST_CONFIRM.md) |
 | `medmnist_views.py` | The same data, exploratory: coupling sweep, validation-chosen coupling, CNN, multi-task baselines | [`MEDMNIST.md`](results/MEDMNIST.md) |
 | `nc_sharing.py` | Is the noncommutative net's gain interaction or architecture? | [`NC_SHARING.md`](results/NC_SHARING.md) |

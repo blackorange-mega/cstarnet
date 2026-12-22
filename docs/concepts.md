@@ -78,6 +78,31 @@ goes from 0 to 1 the solution moves from the separate models to one pooled model
 `benchmarks/implicit_bias.py` checks all three statements numerically. They are exact for plain
 gradient descent. Adam rescales every coordinate, so with Adam they are a guide, not a theorem.
 
+## How strong should the coupling be?
+
+Suppose the parameters that the groups need, minus the common start, are random with covariance B between
+groups. For linear models trained by gradient descent, the net whose projector P is proportional to B then
+has the smallest expected test error among all choices of P. For groups without an order, such as hospitals, put the nodes at
+equal distances with `KernelBasis.equidistant(l, coupling)`. P then has one value on the diagonal and one off it, and the statement
+becomes: **the best coupling is the correlation between the groups' parameters.**
+
+`choose_coupling` estimates that correlation from the training data by maximum likelihood, without validation data and without a
+training run:
+
+```python
+import torch
+from cstarnet import CStarNet, KernelBasis, choose_coupling
+
+# features: (N, p) last-layer features of a pretrained network; y: (N,) labels; group: (N,) group index
+features, y = torch.randn(60, 8), torch.randint(0, 2, (60,))
+group = torch.arange(3).repeat_interleave(20)
+c = choose_coupling(features, y, group).coupling
+net = CStarNet(torch.nn.Linear(8, 2), KernelBasis.equidistant(3, c))
+```
+
+For networks this is a guide, not a theorem, and for classes of very different frequency the choice favours plain accuracy over
+balanced accuracy (see `COUPLING_CHOICE.md` in the benchmarks).
+
 ## Noncommutative nets
 
 Each sub-network's output depends only on its own input: left multiplication keeps the columns of
