@@ -90,6 +90,7 @@ Scripts and per-seed results are in [`benchmarks/`](benchmarks/). In short:
 | What the coupling does | It leaves the optima of separate training unchanged and biases training towards weights that vary smoothly with z |
 | Best coupling | For linear models it is the correlation between the groups, and the training data can tell it |
 | Pretrained ResNet-18 on six medical centres (Fed-ISIC2019) | Better than separate networks; level with one pooled network and with a shared trunk |
+| Groups with a known relatedness (CIFAR-10, PathMNIST) | The coupling chosen from the training data follows it; level with pooling on identical tasks and with separate networks on unrelated ones; a shared trunk is better when label maps differ much |
 | Organ CT from three planes (MedMNIST), equal label budgets | Better than separate networks in every setting (+0.5 to +2.6 points); level with a tuned explicit penalty for an MLP with 50 or 100 images per plane; pooled training better for a CNN with 25 |
 | Noncommutative net on digits | +4.5 to +8.2 points over separate networks of the same width, but a control that shares nothing gains as much |
 | Continuous z (noise level) | Between training values, θ(z) beats the nearest trained model and a hypernetwork; beyond them use `clamp` or `center` |

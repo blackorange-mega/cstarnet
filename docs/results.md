@@ -8,6 +8,7 @@ with per-seed results in `benchmarks/results/`; comparisons are paired by seed.
 | What the coupling does (linear models, wide networks) | It leaves the optima of separate training unchanged and biases training towards weights that vary smoothly with z; confirmed to rounding error | `IMPLICIT_BIAS.md` |
 | Best coupling | Equals the correlation between the groups for linear models; `choose_coupling` estimates it from the training data | `COUPLING_CHOICE.md` |
 | Pretrained ResNet-18 on six medical centres | Better than separate networks, level with pooled training and a shared trunk; coupling chosen without validation data | `FED_ISIC.md` |
+| Pretrained ResNet-18, six groups with a known relatedness | The chosen coupling follows the relatedness (rank correlation 0.96 and 0.98); +1.4 points over a fixed 0.5 on CIFAR-10, +0.5 on PathMNIST (interval includes zero); a shared trunk is better when label maps differ much | `RELATEDNESS.md` |
 | Organ CT from three planes (MedMNIST), equal label budgets | Better than separate networks in every setting (+0.5 to +2.6 points); level with a tuned explicit penalty for an MLP with 50 or 100 images per plane; pooled training better for a CNN with 25 | `MEDMNIST_CONFIRM.md` (exploratory runs: `MEDMNIST.md`) |
 | Noncommutative net, digits, three hidden layers | +4.5 to +8.2 points over separate networks of the same width, but a control that shares nothing gains as much | `NC_SHARING.md` |
 | Noncommutative net, one hidden layer | Cannot show interaction: this architecture shares no parameter | `NC_CAPACITY.md` |
@@ -21,6 +22,7 @@ Practical advice drawn from these runs:
 1. Report `KernelBasis.coupling()`, or set it with `KernelBasis.with_coupling`; γ alone means nothing
    without the node spacing. For groups without an order use `KernelBasis.equidistant`, and
    `choose_coupling` to find the value.
+   If the groups differ only in their labels, a shared trunk with one output layer per group is the better tool.
 2. Expect a gain when labels are few and the network fits them perfectly. With enough data per group
    the coupling changes only the path of training.
 3. Always compare with separate models, one pooled model, pooled training followed by fine-tuning, and
