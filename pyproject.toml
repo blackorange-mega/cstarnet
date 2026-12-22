@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cstarnet"
-version = "0.3.0"
+version = "0.4.0"
 description = "C*-algebra nets in PyTorch: neural networks whose parameters are continuous functions"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -21,6 +21,7 @@ classifiers = [
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3 :: Only",
     "Operating System :: OS Independent",
     "Typing :: Typed",
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
@@ -34,10 +35,10 @@ Changelog = "https://github.com/blackorange-mega/cstarnet/blob/main/CHANGELOG.md
 Documentation = "https://blackorange-mega.github.io/cstarnet/"
 
 [project.optional-dependencies]
-examples = ["scikit-learn", "pandas"]
+examples = ["scikit-learn", "pandas", "scipy", "matplotlib"]
 test = ["pytest"]
-dev = ["pytest", "ruff", "build", "pre-commit"]
-docs = ["mkdocs-material", "mkdocstrings[python]"]
+dev = ["pytest", "pytest-cov", "ruff", "mypy", "build", "pre-commit"]
+docs = ["mkdocs<2", "mkdocs-material>=9,<10", "mkdocstrings[python]"]
 
 [tool.setuptools]
 packages = ["cstarnet"]
@@ -55,3 +56,7 @@ ignore = ["E741", "B905"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.mypy]
+files = ["cstarnet"]
+ignore_missing_imports = true

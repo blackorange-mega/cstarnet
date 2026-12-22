@@ -16,3 +16,6 @@ paper/arxiv/*.blg
 # paper drafts are kept outside the repository
 paper/
 papers/
+.coverage
+.mypy_cache/
+.ruff_cache/

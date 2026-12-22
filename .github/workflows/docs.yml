@@ -17,5 +17,5 @@ jobs:
           python-version: "3.12"
       - run: |
           pip install torch --index-url https://download.pytorch.org/whl/cpu
-          pip install -e . mkdocs-material "mkdocstrings[python]"
-      - run: mkdocs gh-deploy --force
+          pip install -e ".[docs]"
+      - run: mkdocs gh-deploy --force --strict
