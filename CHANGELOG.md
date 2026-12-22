@@ -10,6 +10,8 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 ### Changed
 - Tutorial and README: groups without an order go at equal distances, not on a line.
 - The code in the README and the documentation is run by the test suite.
+- Documentation: how `lam` relates to λ in Eq. (4) of the original paper, and what `storage="coefficients"` does with
+  the integral term; references to Hataya & Hashimoto follow arXiv v2.
 
 ## [0.4.0] — 2026-12-22
 ### Fixed

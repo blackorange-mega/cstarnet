@@ -8,7 +8,7 @@ extra regularisation term.
 
 How the coupling works (worth knowing when reading results): weights multiply from the left, so
 with diagonal inputs column j of every hidden matrix depends only on sub-model j's input; a
-sub-model's prediction never uses another sub-model's data at test time (Remark 5 of the paper).
+sub-model's prediction never uses another sub-model's data at test time (Remark 4 of arXiv v2).
 The sub-models interact only during training, through parameters that several of them use:
 
 * Column j reads column j of the first layer's weights, and output (j, j) reads row j of the last

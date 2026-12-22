@@ -35,6 +35,11 @@ almost forced to agree. `KernelBasis.with_coupling(nodes, c)` picks the kernel w
 `L_reg = L + lam · (∫ L dD) · 1_A` passed through P. With `mu = 0` and
 `lam = 0` the nodes train independently (the "discrete" ensemble).
 
+Two details differ from Eq. (4) as it is printed. The equation does not multiply the integral term by the learning
+rate η; the gradient of L_reg does, and so do we, which makes `lam` equal to the paper's λ/η. And with
+`storage="coefficients"` the constant function 1 in that term is replaced by its projection onto V, because it does not lie in V. Neither
+matters when `lam = 0`.
+
 ### Design choices to know
 
 * **Two storage modes.** `storage="values"` (default) keeps each parameter's
@@ -106,8 +111,8 @@ balanced accuracy (see `COUPLING_CHOICE.md` in the benchmarks).
 ## Noncommutative nets
 
 Each sub-network's output depends only on its own input: left multiplication keeps the columns of
-*diag(x_1, …, x_d)* apart, and the nonlinearity reads only diagonal entries (Remark 5 of Hataya &
-Hashimoto). Sub-networks interact during training, through weights that several of them use. Those
+*diag(x_1, …, x_d)* apart, and the nonlinearity reads only diagonal entries (Remark 4 of Hataya &
+Hashimoto, arXiv v2). Sub-networks interact during training, through weights that several of them use. Those
 are the weights *between* hidden layers only: column j of the first layer and row j of the last
 belong to sub-network j alone. **With one hidden layer nothing is shared** and the net trains like
 d separate ones; `MatrixAlgebraMLP.shared_parameter_count()` tells you.

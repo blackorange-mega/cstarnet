@@ -12,8 +12,9 @@ are replaced by
 
 which is the A-valued gradient of L_reg = L + lam * (integral L dz) 1_A, passed through the
 projection P onto V. Any torch optimizer then takes the step, which gives the SGD and Adam
-variants of Remark 4.5. With mu = 0 and lam = 0 the models train independently (the "Discrete"
-ensemble of Sec. 5.1.3).
+variants of Remark 4.5. As printed, Eq. (4) does not multiply the integral by the learning rate eta;
+here it is multiplied, as the gradient of L_reg requires, so lam is the paper's lambda / eta.
+With mu = 0 and lam = 0 the models train independently (the "Discrete" ensemble of Sec. 5.1.3).
 """
 from __future__ import annotations
 
@@ -54,7 +55,8 @@ class CStarNet(NetworkFamily):
             Parameters with ``requires_grad=False`` stay frozen at every node. Buffers (such as
             BatchNorm running statistics) are kept separately for every node.
         basis: the ``KernelBasis`` that fixes the nodes, the kernel, mu and D.
-        lam: weight of the integral regularisation term (lambda in Eq. (4)).
+        lam: weight of the integral regularisation term. Eq. (4) as printed does not multiply that term
+            by the learning rate; lam is its lambda divided by the learning rate.
         init: how the l copies start. "copy": all nodes start from base's current values (theta
             is then a constant function). "independent": each node is re-initialised with
             reset_parameters().
@@ -62,8 +64,9 @@ class CStarNet(NetworkFamily):
         storage: "values" (default) stores each parameter by its values at the nodes, i.e. the l
             trained models. "coefficients" stores the coefficients c of theta = sum_i c_i v_i, so
             theta stays exactly in V as in the paper; the initial values are then projected by P,
-            and each step updates c by (G + mu I)^{-1} (g + lam * integral P(g) 1). This
-            reproduces Eq. (4) exactly with plain SGD. With adaptive optimizers (Adam, RMSprop)
+            and each step updates c by (G + mu I)^{-1} (g + lam * integral P(g) 1). With
+            plain SGD this is Eq. (4), except that the constant function 1 is replaced by its
+            projection, because it does not lie in V. With adaptive optimizers (Adam, RMSprop)
             the per-coordinate scaling acts on c, not on the node values, so the update is no
             longer Eq. (4); with strong coupling (``basis.coupling()`` near 1) training can then
             fail. Use "values" storage with adaptive optimizers.

@@ -6,7 +6,7 @@ An element of C*(G) is a function on G, stored by its |G| values, with the produ
 
 A net whose weights live in C*(G), and whose activation acts on each value separately, is
 equivariant to right translations: replacing the input x(g) by x(g h) replaces the output y(g) by
-y(g h) (Remark 3 of the paper). With G the symmetric group this gives permutation-equivariant
+y(g h) (Remark 2 of arXiv v2). With G the symmetric group this gives permutation-equivariant
 nets, and the mean over G of the output is an invariant. For the cyclic group Z/n the algebra is
 isomorphic to that of the n x n circulant matrices, and the layer is a circular convolution.
 

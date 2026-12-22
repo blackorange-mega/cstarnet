@@ -106,3 +106,29 @@ def test_likelihood_is_that_of_the_gaussian_model():
         model = torch.distributions.MultivariateNormal(torch.zeros(30, dtype=torch.float64), cov)
         offsets.append(value - float(model.log_prob(t.T).sum()))
     assert max(offsets) - min(offsets) < 1e-6
+
+
+@pytest.mark.parametrize("storage", ["values", "coefficients"])
+def test_one_sgd_step_is_equation_4(storage):
+    """Eq. (4) of Hashimoto et al. (2022), typed from the paper; lam is its lambda divided by eta."""
+    torch.manual_seed(0)
+    eta, lam_paper, mu, gamma = 0.05, 0.02, 0.1, 2.0
+    z = torch.tensor([[0.0, 0.0], [0.3, 0.1], [1.0, -0.2], [0.5, 0.9]], dtype=torch.float64)
+    x, y = torch.randn(4, 9, 3, dtype=torch.float64), torch.randn(4, 9, 2, dtype=torch.float64)
+    net = CStarNet(nn.Linear(3, 2).double(), KernelBasis(z, gamma=gamma, mu=mu), lam=lam_paper / eta,
+                   storage=storage, init_noise=0.3)
+    old = {n: v.detach().clone() for n, v in net.stacked_params().items()}
+    residual = torch.einsum("koi,kni->kno", old["weight"], x) + old["bias"][:, None] - y
+    grad = {"weight": 2 * torch.einsum("kno,kni->koi", residual, x) / 18, "bias": 2 * residual.sum(1) / 18}
+    opt = torch.optim.SGD(net.parameters(), eta)
+    net.backward((net(per_node=(x,)) - y).pow(2).mean((1, 2)))
+    opt.step()
+    gram = torch.exp(-gamma * (z[:, None] - z[None]).pow(2).sum(-1))
+    proj = gram @ torch.linalg.inv(gram + mu * torch.eye(4, dtype=torch.float64))
+    one = torch.ones(4, 1, dtype=torch.float64)
+    if storage == "coefficients":                # the constant function does not lie in V
+        one = proj @ one
+    for name, value in net.stacked_params().items():
+        pg = proj @ grad[name].reshape(4, -1)
+        expected = old[name].reshape(4, -1) - eta * pg - lam_paper * one * pg.mean(0, keepdim=True)
+        assert torch.allclose(value.reshape(4, -1), expected, atol=1e-12)
