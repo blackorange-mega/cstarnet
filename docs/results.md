@@ -7,6 +7,7 @@ with per-seed results in `benchmarks/results/`; comparisons are paired by seed.
 | --- | --- | --- |
 | What the coupling does (linear models, wide networks) | It leaves the optima of separate training unchanged and biases training towards weights that vary smoothly with z; confirmed to rounding error | `IMPLICIT_BIAS.md` |
 | Best coupling | Equals the correlation between the groups for linear models; `choose_coupling` estimates it from the training data | `COUPLING_CHOICE.md` |
+| Pretrained ResNet-18 on six medical centres | Better than separate networks, level with pooled training and a shared trunk; coupling chosen without validation data | `FED_ISIC.md` |
 | Organ CT from three planes (MedMNIST), equal label budgets | Better than separate networks in every setting (+0.5 to +2.6 points); level with a tuned explicit penalty for an MLP with 50 or 100 images per plane; pooled training better for a CNN with 25 | `MEDMNIST_CONFIRM.md` (exploratory runs: `MEDMNIST.md`) |
 | Noncommutative net, digits, three hidden layers | +4.5 to +8.2 points over separate networks of the same width, but a control that shares nothing gains as much | `NC_SHARING.md` |
 | Noncommutative net, one hidden layer | Cannot show interaction: this architecture shares no parameter | `NC_CAPACITY.md` |
