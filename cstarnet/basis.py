@@ -11,7 +11,8 @@ values at the l nodes; ``KernelBasis`` turns those values into a function of z.
 """
 from __future__ import annotations
 
-from typing import Optional
+import math
+from typing import Any, Dict, Optional, Tuple
 
 import torch
 
@@ -28,6 +29,16 @@ class KernelBasis:
         weights: quadrature weights of the probability measure D on Z, shape (l,),
             used for the integral term. Default: uniform 1/l, which matches the
             paper's choice of D uniform on small discs around the nodes.
+
+    The matrices are computed in double precision, whatever the dtype of ``nodes``, because G is
+    badly conditioned when the coupling is strong; results come back in the dtype and on the
+    device of the values they are applied to.
+
+    Attributes:
+        nodes: (l, dz), in the default dtype.
+        gram: the Gram matrix G, (l, l).
+        projector: P restricted to the nodes, G (G + mu I)^{-1}, (l, l).
+        weights: the normalised quadrature weights, (l,).
     """
 
     def __init__(
@@ -37,47 +48,100 @@ class KernelBasis:
         mu: float = 0.1,
         weights: Optional[torch.Tensor] = None,
     ) -> None:
-        nodes = torch.as_tensor(nodes, dtype=torch.get_default_dtype())
+        nodes = torch.as_tensor(nodes).detach().to("cpu", torch.float64)
         if nodes.dim() == 1:
             nodes = nodes[:, None]
-        if nodes.dim() != 2:
-            raise ValueError("nodes must have shape (l, dz)")
+        if nodes.dim() != 2 or nodes.shape[0] == 0:
+            raise ValueError("nodes must have shape (l, dz) with l >= 1")
+        if not torch.isfinite(nodes).all():
+            raise ValueError("nodes must be finite")
         if mu < 0:
             raise ValueError("mu must be non-negative")
-        self.nodes = nodes
-        self.gamma = float(gamma)
-        self.mu = float(mu)
+        if gamma <= 0:
+            raise ValueError("gamma must be positive")
         l = nodes.shape[0]
         if weights is None:
-            weights = torch.full((l,), 1.0 / l, dtype=nodes.dtype)
-        weights = torch.as_tensor(weights, dtype=nodes.dtype)
+            weights = torch.full((l,), 1.0 / l)
+        weights = torch.as_tensor(weights).detach().to("cpu", torch.float64)
         if weights.shape != (l,):
             raise ValueError("weights must have shape (l,)")
-        if torch.any(weights < 0):
-            raise ValueError("weights must be non-negative")
-        self.weights = weights / weights.sum()
+        if torch.any(weights < 0) or weights.sum() <= 0:
+            raise ValueError("weights must be non-negative and not all zero")
+        self.gamma = float(gamma)
+        self.mu = float(mu)
+        self._nodes = nodes
+        self._weights = weights / weights.sum()
+        self._gram = self._kernel(nodes, nodes)                    # G, (l, l)
+        eye = torch.eye(l, dtype=torch.float64)
+        try:
+            # (G + mu I)^{-1}; solve instead of inv for stability
+            self._ridge_inv = torch.linalg.solve(self._gram + self.mu * eye, eye)
+        except RuntimeError as e:
+            raise ValueError("G + mu I is singular: with mu = 0 the nodes must be distinct and not "
+                             "too close for this gamma") from e
+        # P restricted to the nodes. With mu = 0 it is the identity exactly, whatever the rounding.
+        self._projector = eye if self.mu == 0 else self._gram @ self._ridge_inv
+        self._cache: Dict[Tuple[str, torch.device, torch.dtype], torch.Tensor] = {}
 
-        self.gram = self.kernel(nodes, nodes)                      # G, (l, l)
-        eye = torch.eye(l, dtype=nodes.dtype)
-        # (G + mu I)^{-1}; solve instead of inv for stability
-        self._ridge_inv = torch.linalg.solve(self.gram + self.mu * eye, eye)
-        # P restricted to the nodes: values -> values, M = G (G + mu I)^{-1}
-        self.projector = self.gram @ self._ridge_inv               # (l, l)
+    def _on(self, name: str, like: torch.Tensor) -> torch.Tensor:
+        """One of the stored matrices on the device and in the dtype of ``like`` (cached)."""
+        key = (name, like.device, like.dtype)
+        if key not in self._cache:
+            with torch.inference_mode(False):    # an inference tensor could not be used in training later
+                self._cache[key] = getattr(self, name).to(like.device, like.dtype, copy=True)
+        return self._cache[key]
+
+    @property
+    def nodes(self) -> torch.Tensor:
+        return self._nodes.to(torch.get_default_dtype())
+
+    @property
+    def weights(self) -> torch.Tensor:
+        return self._weights.to(torch.get_default_dtype())
+
+    @property
+    def gram(self) -> torch.Tensor:
+        return self._gram.to(torch.get_default_dtype())
+
+    @property
+    def projector(self) -> torch.Tensor:
+        return self._projector.to(torch.get_default_dtype())
 
     @property
     def size(self) -> int:
         """Number of basis functions l."""
-        return self.nodes.shape[0]
+        return self._nodes.shape[0]
+
+    def _kernel(self, a: torch.Tensor, b: torch.Tensor) -> torch.Tensor:
+        return torch.exp(-self.gamma * (a[:, None] - b[None]).pow(2).sum(-1))
+
+    def _points(self, z: Any) -> torch.Tensor:
+        """z as a (m, dz) tensor in double precision."""
+        return torch.as_tensor(z).detach().to("cpu", torch.float64).reshape(-1, self._nodes.shape[1])
+
+    def point(self, z: Any) -> torch.Tensor:
+        """Check that z is one point of Z and return it with shape (dz,)."""
+        p = self._points(z)
+        if p.shape[0] != 1:
+            raise ValueError(f"expected one point with {self._nodes.shape[1]} coordinate(s), "
+                             f"got shape {tuple(torch.as_tensor(z).shape)}")
+        return p[0]
+
+    def clamp(self, z: Any) -> torch.Tensor:
+        """z with each coordinate clipped to the range the nodes cover."""
+        t = torch.as_tensor(z)
+        lo, hi = self._nodes.min(0).values, self._nodes.max(0).values
+        return torch.minimum(torch.maximum(self._points(t), lo), hi).reshape(t.shape)
 
     def kernel(self, a: torch.Tensor, b: torch.Tensor) -> torch.Tensor:
         """k(a_i, b_j) for all pairs: shape (len(a), len(b))."""
-        a = torch.as_tensor(a, dtype=self.nodes.dtype)
-        b = torch.as_tensor(b, dtype=self.nodes.dtype)
-        if a.dim() == 1:
-            a = a[:, None]
-        if b.dim() == 1:
-            b = b[:, None]
-        return torch.exp(-self.gamma * torch.cdist(a, b).pow(2))
+        return self._kernel(self._points(a), self._points(b)).to(torch.get_default_dtype())
+
+    def smoothing_weights(self, z: Any) -> torch.Tensor:
+        """Weights k(z, z_i) / sum_j k(z, z_j), shape (l,): non-negative, summing to 1 even far
+        from the nodes. Used to interpolate buffers, which P could make negative."""
+        d2 = (self.point(z)[None] - self._nodes).pow(2).sum(-1)
+        return torch.softmax(-self.gamma * d2, dim=0)
 
     def coefficients(self, values: torch.Tensor) -> torch.Tensor:
         """Ridge coefficients c with P(f) = sum_i c_i v_i, from node values.
@@ -85,51 +149,44 @@ class KernelBasis:
         ``values`` has shape (l, ...); the result has the same shape.
         """
         flat = values.reshape(self.size, -1)
-        c = self._ridge_inv.to(flat) @ flat
-        return c.reshape(values.shape)
+        return (self._on("_ridge_inv", flat) @ flat).reshape(values.shape)
 
     def project(self, values: torch.Tensor) -> torch.Tensor:
         """Apply P and evaluate the result at the nodes: (l, ...) -> (l, ...)."""
         flat = values.reshape(self.size, -1)
-        return (self.projector.to(flat) @ flat).reshape(values.shape)
+        return (self._on("_projector", flat) @ flat).reshape(values.shape)
 
     def evaluate(self, values: torch.Tensor, z: torch.Tensor) -> torch.Tensor:
         """Evaluate P(f) at arbitrary points z, given f's node values.
 
         ``values``: (l, ...); ``z``: (m, dz) or (dz,). Returns (m, ...) or (...).
         """
-        z = torch.as_tensor(z, dtype=self.nodes.dtype)
-        dz = self.nodes.shape[1]
-        single = z.dim() == 0 or (z.dim() == 1 and z.numel() == dz)
-        z = z.reshape(-1, dz)
-        c = self.coefficients(values).reshape(self.size, -1)
-        out = (self.kernel(z, self.nodes).to(c) @ c).reshape((z.shape[0],) + tuple(values.shape[1:]))
-        return out[0] if single else out
+        return self.evaluate_coefficients(self.coefficients(values), z)
 
     def values_from_coefficients(self, coeffs: torch.Tensor) -> torch.Tensor:
         """Node values G c of the function sum_i c_i v_i: (l, ...) -> (l, ...)."""
         flat = coeffs.reshape(self.size, -1)
-        return (self.gram.to(flat) @ flat).reshape(coeffs.shape)
+        return (self._on("_gram", flat) @ flat).reshape(coeffs.shape)
 
     def evaluate_coefficients(self, coeffs: torch.Tensor, z: torch.Tensor) -> torch.Tensor:
         """Evaluate sum_i c_i v_i at points z: (l, ...) -> (m, ...) or (...) for one point."""
-        z = torch.as_tensor(z, dtype=self.nodes.dtype)
-        dz = self.nodes.shape[1]
-        single = z.dim() == 0 or (z.dim() == 1 and z.numel() == dz)
-        z = z.reshape(-1, dz)
+        t = torch.as_tensor(z)
+        dz = self._nodes.shape[1]
+        single = t.dim() == 0 or (t.dim() == 1 and t.numel() == dz)
+        k = self._kernel(self._points(t), self._nodes)
         flat = coeffs.reshape(self.size, -1)
-        out = (self.kernel(z, self.nodes).to(flat) @ flat).reshape((z.shape[0],) + tuple(coeffs.shape[1:]))
+        out = (k.to(flat) @ flat).reshape((k.shape[0],) + tuple(coeffs.shape[1:]))
         return out[0] if single else out
 
     def ridge_solve(self, values: torch.Tensor) -> torch.Tensor:
         """(G + mu I)^{-1} applied along the node axis: (l, ...) -> (l, ...)."""
         flat = values.reshape(self.size, -1)
-        return (self._ridge_inv.to(flat) @ flat).reshape(values.shape)
+        return (self._on("_ridge_inv", flat) @ flat).reshape(values.shape)
 
     def integrate(self, values: torch.Tensor) -> torch.Tensor:
         """Integral over Z w.r.t. D, by quadrature at the nodes: (l, ...) -> (...)."""
         flat = values.reshape(self.size, -1)
-        return (self.weights.to(flat) @ flat).reshape(values.shape[1:])
+        return (self._on("_weights", flat) @ flat).reshape(values.shape[1:])
 
     @classmethod
     def with_coupling(cls, nodes: torch.Tensor, coupling: float, mu: float = 0.1,
@@ -142,15 +199,25 @@ class KernelBasis:
         gamma = 10 gives coupling ~ 0 for nodes 2 apart.
 
         Args:
-            nodes, mu, weights: as in the constructor; mu must be > 0 (mu = 0 never couples).
+            nodes: as in the constructor.
             coupling: target in (0, 1).
+            mu: as in the constructor, but must be > 0 (mu = 0 never couples).
+            weights: as in the constructor.
             tol: tolerance on the coupling.
         """
         if not 0.0 < coupling < 1.0:
             raise ValueError("coupling must be in (0, 1)")
         if mu <= 0:
             raise ValueError("mu must be > 0 for the nodes to couple")
-        lo, hi = -8.0, 8.0                         # log10 gamma; coupling(lo) high, coupling(hi) low
+        points = cls(nodes, mu=mu, weights=weights)._nodes
+        if points.shape[0] < 2:
+            raise ValueError("coupling needs at least two nodes")
+        d2 = (points[:, None] - points[None]).pow(2).sum(-1)[~torch.eye(len(points), dtype=torch.bool)]
+        if not d2.min() > 0:
+            raise ValueError("nodes must be distinct to choose their coupling")
+        # log10 gamma; coupling(lo) high, coupling(hi) low, also for nodes in very small or large units
+        lo = min(-8.0, -6.0 - math.log10(float(d2.max())))
+        hi = max(8.0, 3.0 - math.log10(float(d2.min())))
         if cls(nodes, gamma=10.0 ** lo, mu=mu, weights=weights).coupling() < coupling:
             raise ValueError("this coupling cannot be reached with these nodes and mu")
         for _ in range(200):
@@ -165,11 +232,28 @@ class KernelBasis:
         """How much the projector mixes nodes: max_{i != j} |P_ij| / min_i P_ii.
 
         0 means P is diagonal, so the nodes interact only through the integral term
-        (lambda). Values below about 1e-6 mean the kernel width ``gamma`` is too small
-        for the node spacing to couple anything.
+        (lambda). Values below about 1e-6 mean ``gamma`` is too large (the kernel too
+        narrow) for the node spacing to couple anything.
         """
-        p = self.projector
+        p = self._projector
         if self.size == 1:
             return 0.0
         off = p - torch.diag(torch.diagonal(p))
         return float(off.abs().max() / torch.diagonal(p).min())
+
+    # ------------------------------------------------------------------ saving
+    def state(self) -> Dict[str, Any]:
+        """Everything needed to rebuild the basis, as tensors and floats."""
+        return {"nodes": self._nodes, "gamma": self.gamma, "mu": self.mu, "weights": self._weights}
+
+    @classmethod
+    def from_state(cls, state: Dict[str, Any]) -> KernelBasis:
+        """Rebuild a basis from ``state()``."""
+        return cls(state["nodes"], gamma=state["gamma"], mu=state["mu"], weights=state["weights"])
+
+    def __getstate__(self) -> Dict[str, Any]:
+        return {**self.__dict__, "_cache": {}}
+
+    def __repr__(self) -> str:
+        return (f"KernelBasis(l={self.size}, dz={self._nodes.shape[1]}, gamma={self.gamma:.4g}, "
+                f"mu={self.mu:.4g}, coupling={self.coupling():.3g})")

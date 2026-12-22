@@ -1,126 +1,112 @@
 """C*-algebra net over A = C(Z) (Hashimoto, Wang & Matsui, ICML 2022).
 
-``CStarNet`` wraps any ``torch.nn.Module`` and turns each of its real parameters
-into an element of C(Z), stored by its values at the l nodes of a
-``KernelBasis``. Evaluated at a node z_k, the net is the wrapped module with
-parameters theta(z_k), so a forward pass runs all l models at once (with
-``torch.func.vmap``).
+``CStarNet`` wraps a ``torch.nn.Module`` and turns each of its real parameters into an element of
+C(Z), stored by its values at the l nodes of a ``KernelBasis``. Evaluated at a node z_k, the net
+is the wrapped module with parameters theta(z_k), so a forward pass runs all l models at once
+(with ``torch.func.vmap``).
 
-Training follows Eq. (4) of the paper. After ``loss.backward()`` the per-node
-gradients g(z_k) are replaced by
+Training follows Eq. (4) of the paper. After ``loss.backward()`` the per-node gradients g(z_k)
+are replaced by
 
     g' = P(g) + lam * integral_Z P(g)(z) dD(z)
 
-which is the A-valued gradient of L_reg = L + lam * (integral L dz) 1_A, passed
-through the projection P onto V. Any torch optimizer then takes the step, which
-gives the SGD and Adam variants of Remark 4.5. With mu = 0 and lam = 0 the
-models train independently (the "Discrete" ensemble of Sec. 5.1.3).
+which is the A-valued gradient of L_reg = L + lam * (integral L dz) 1_A, passed through the
+projection P onto V. Any torch optimizer then takes the step, which gives the SGD and Adam
+variants of Remark 4.5. With mu = 0 and lam = 0 the models train independently (the "Discrete"
+ensemble of Sec. 5.1.3).
 """
 from __future__ import annotations
 
 import copy
 import warnings
-from typing import Callable, Dict, Sequence, Union
+from typing import Any, Dict, Optional
 
 import torch
 from torch import nn
-from torch.func import functional_call, vmap
 
+from ._family import NetworkFamily, safe_keys
 from .basis import KernelBasis
 
-_SEP = "__"  # replaces "." in parameter names, which ParameterDict does not allow
 
-
-class _MethodCaller(nn.Module):
-    """Lets functional_call reach a method other than ``forward``."""
-
-    def __init__(self, base: nn.Module, method: str) -> None:
-        super().__init__()
-        self.base = base
-        self.method = method
-
-    def forward(self, *args, **kwargs):
-        return getattr(self.base, self.method)(*args, **kwargs)
-
-
-def _reset_all(module: nn.Module) -> None:
+def _reinitialise(module: nn.Module) -> None:
+    before = {n: p.detach().clone() for n, p in module.named_parameters()}
     for m in module.modules():
-        if hasattr(m, "reset_parameters") and callable(m.reset_parameters):
-            m.reset_parameters()
+        reset = getattr(m, "reset_parameters", None) or getattr(m, "_reset_parameters", None)
+        if callable(reset):
+            reset()
+    with torch.no_grad():
+        for n, p in module.named_parameters():
+            if not p.requires_grad:              # frozen (for example pretrained) weights stay
+                p.copy_(before[n])
+    same = [n for n, p in module.named_parameters()
+            if p.requires_grad and torch.equal(p, before[n]) and p.numel() > 1 and bool(p.std() > 0)]
+    if same:
+        warnings.warn(f"init='independent' could not re-initialise {same}: their modules have no "
+                      "reset_parameters(), so these start equal at every node", stacklevel=4)
 
 
-class CStarNet(nn.Module):
+class CStarNet(NetworkFamily):
     """A neural network whose parameters live in C(Z).
 
     Args:
-        base: the ordinary network f^theta. Its architecture is shared by all
-            nodes; its parameter values are only used for initialisation.
+        base: the ordinary network f^theta. Its architecture is shared by all nodes; its
+            parameter values are used for initialisation. It is copied, never modified.
+            Parameters with ``requires_grad=False`` stay frozen at every node. Buffers (such as
+            BatchNorm running statistics) are kept separately for every node.
         basis: the ``KernelBasis`` that fixes the nodes, the kernel, mu and D.
         lam: weight of the integral regularisation term (lambda in Eq. (4)).
-        init: how the l copies start. "copy": all nodes start from base's
-            current values (theta is then a constant function). "independent":
-            each node is re-initialised with reset_parameters().
-        init_noise: standard deviation of Gaussian noise added to each node's
-            initial values.
-        storage: "values" (default) stores each parameter by its values at the
-            nodes, i.e. the l trained models. "coefficients" stores the
-            coefficients c of theta = sum_i c_i v_i, so theta stays exactly in
-            V as in the paper; the initial values are then projected by P, and
-            each step updates c by (G + mu I)^{-1} (g + lam * integral P(g) 1).
-            This reproduces Eq. (4) exactly with plain SGD. With adaptive
-            optimizers (Adam, RMSprop) the per-coordinate scaling acts on c, not
-            on the node values, so the update is no longer Eq. (4); with strong
-            coupling (``basis.coupling()`` near 1) training can then fail. Use
-            "values" storage with adaptive optimizers.
+        init: how the l copies start. "copy": all nodes start from base's current values (theta
+            is then a constant function). "independent": each node is re-initialised with
+            reset_parameters().
+        init_noise: standard deviation of Gaussian noise added to each node's initial values.
+        storage: "values" (default) stores each parameter by its values at the nodes, i.e. the l
+            trained models. "coefficients" stores the coefficients c of theta = sum_i c_i v_i, so
+            theta stays exactly in V as in the paper; the initial values are then projected by P,
+            and each step updates c by (G + mu I)^{-1} (g + lam * integral P(g) 1). This
+            reproduces Eq. (4) exactly with plain SGD. With adaptive optimizers (Adam, RMSprop)
+            the per-coordinate scaling acts on c, not on the node values, so the update is no
+            longer Eq. (4); with strong coupling (``basis.coupling()`` near 1) training can then
+            fail. Use "values" storage with adaptive optimizers.
+        vectorize: run the nodes in one ``torch.func.vmap`` call (True) or one after another
+            (False). Default: True unless base contains an RNN, LSTM or GRU, which vmap does not
+            support. Use False if vmap reports a missing batching rule (spectral_norm, for example).
+            The loop can also be faster for small networks on a CPU.
     """
 
-    def __init__(
-        self,
-        base: nn.Module,
-        basis: KernelBasis,
-        lam: float = 0.0,
-        init: str = "copy",
-        init_noise: float = 0.0,
-        storage: str = "values",
-    ) -> None:
-        super().__init__()
+    def __init__(self, base: nn.Module, basis: KernelBasis, lam: float = 0.0, init: str = "copy",
+                 init_noise: float = 0.0, storage: str = "values", vectorize: Optional[bool] = None) -> None:
         if init not in ("copy", "independent"):
             raise ValueError("init must be 'copy' or 'independent'")
         if lam < 0:
             raise ValueError("lam must be non-negative")
+        if storage not in ("values", "coefficients"):
+            raise ValueError("storage must be 'values' or 'coefficients'")
+        super().__init__(base, basis.size, vectorize)
         if storage == "coefficients" and basis.coupling() > 0.5:
             warnings.warn("storage='coefficients' with strong coupling: use plain SGD, or "
                           "storage='values' with Adam (see the docstring)", stacklevel=2)
-        if storage not in ("values", "coefficients"):
-            raise ValueError("storage must be 'values' or 'coefficients'")
         self.storage = storage
-        self._captured: Dict[str, torch.Tensor] = {}
         self.basis = basis
         self.lam = float(lam)
-        # The template is kept outside the module registry so that its own
-        # parameters are not trained or returned by .parameters().
-        self.__dict__["_template"] = base
-        l = basis.size
+        self._captured: Dict[str, torch.Tensor] = {}
+        self._keys = safe_keys(self._names)
 
-        self._names = [n for n, _ in base.named_parameters()]
-        if not self._names:
-            raise ValueError("base has no parameters")
-        if init == "copy":
-            copies = [base] * l
-        else:
-            copies = []
-            for _ in range(l):
-                c = copy.deepcopy(base)
-                _reset_all(c)
-                copies.append(c)
+        copies = [self.template] * basis.size
+        if init == "independent":
+            copies = [copy.deepcopy(self.template) for _ in range(basis.size)]
+            for c in copies:
+                _reinitialise(c)
+        states = [dict(c.named_parameters()) for c in copies]
         self.node_values = nn.ParameterDict()
         for name in self._names:
-            stacked = torch.stack([dict(c.named_parameters())[name].detach().clone() for c in copies])
-            if init_noise > 0:
+            trainable = states[0][name].requires_grad
+            stacked = torch.stack([s[name].detach().clone() for s in states])
+            if init_noise > 0 and trainable:
                 stacked = stacked + init_noise * torch.randn_like(stacked)
-            if storage == "coefficients":
+            if self._in_coefficients(trainable):
                 stacked = basis.ridge_solve(stacked)       # c of P(theta_0)
-            self.node_values[name.replace(".", _SEP)] = nn.Parameter(stacked)
+            self.node_values[self._keys[name]] = nn.Parameter(stacked, requires_grad=trainable)
+        self._frozen = frozenset(n for n in self._names if not states[0][n].requires_grad)
 
     # ------------------------------------------------------------------ access
     @property
@@ -128,21 +114,20 @@ class CStarNet(nn.Module):
         """Number of nodes l."""
         return self.basis.size
 
-    @property
-    def template(self) -> nn.Module:
-        return self.__dict__["_template"]
+    def _in_coefficients(self, trainable: bool) -> bool:
+        return self.storage == "coefficients" and trainable
 
     def stored(self) -> Dict[str, torch.Tensor]:
-        """The trained tensors (node values or coefficients), by the base module's names."""
-        return {n: self.node_values[n.replace(".", _SEP)] for n in self._names}
+        """The stored tensors (node values or coefficients), by the base module's names."""
+        return {n: self.node_values[self._keys[n]] for n in self._names}
 
     def stacked_params(self) -> Dict[str, torch.Tensor]:
         """Node values theta(z_k) of every parameter, by the base module's names: (l, ...)."""
-        stored = self.stored()
-        if self.storage == "values":
-            return stored
         out = {}
-        for n, c in stored.items():
+        for n, c in self.stored().items():
+            if not self._in_coefficients(n not in self._frozen):
+                out[n] = c
+                continue
             v = self.basis.values_from_coefficients(c)
             if v.requires_grad:
                 v.register_hook(self._capture(n))
@@ -155,102 +140,126 @@ class CStarNet(nn.Module):
             self._captured[name] = grad.detach() if prev is None else prev + grad.detach()
         return hook
 
-    def params_at(self, z: torch.Tensor, clamp: bool = False) -> Dict[str, torch.Tensor]:
-        """Parameters theta(z) at an arbitrary point z of Z.
+    def _node_weights(self, z: torch.Tensor) -> torch.Tensor:
+        return self.basis.smoothing_weights(z)
+
+    def params_at(self, z: torch.Tensor, clamp: bool = False,
+                  center: bool = False) -> Dict[str, torch.Tensor]:
+        """Parameters theta(z) at one point z of Z.
 
         Gaussian basis functions decay away from the nodes, so theta(z) shrinks towards zero
-        outside the region the nodes cover and the network degrades there. ``clamp=True``
-        clips each coordinate of z to the nodes' range first (extrapolation by the boundary).
+        outside the region the nodes cover and the network degrades there. Two remedies:
+        ``clamp=True`` clips each coordinate of z to the nodes' range first (extrapolation by the
+        boundary); ``center=True`` applies the regression to theta minus its mean over the nodes
+        and adds the mean back, so theta(z) tends to the average network instead of to zero.
+        Frozen parameters keep their value at the nodes, whichever option is chosen.
         """
         if clamp:
-            nodes = self.basis.nodes
-            z = torch.as_tensor(z, dtype=nodes.dtype)
-            z = torch.minimum(torch.maximum(z, nodes.min(0).values), nodes.max(0).values)
-        if self.storage == "coefficients":
-            return {n: self.basis.evaluate_coefficients(c.detach(), z) for n, c in self.stored().items()}
-        return {n: self.basis.evaluate(v.detach(), z) for n, v in self.stored().items()}
+            z = self.basis.clamp(z)
+        out = {}
+        for n, s in self.stored().items():
+            s = s.detach()
+            if n in self._frozen:
+                out[n] = s[0]
+                continue
+            v = self.basis.values_from_coefficients(s) if self.storage == "coefficients" else s
+            if center:
+                mean = v.mean(0, keepdim=True)
+                r = self.basis.evaluate(v - mean, z)
+                out[n] = r + (mean[0] if r.dim() == v.dim() - 1 else mean)
+            elif self.storage == "coefficients":
+                out[n] = self.basis.evaluate_coefficients(s, z)
+            else:
+                out[n] = self.basis.evaluate(v, z)
+        return out
 
-    def module_at(self, z: torch.Tensor, clamp: bool = False) -> nn.Module:
-        """A standalone copy of the base module with parameters theta(z) (see ``params_at``)."""
-        m = copy.deepcopy(self.template)
-        with torch.no_grad():
-            own = dict(m.named_parameters())
-            for n, v in self.params_at(z, clamp=clamp).items():
-                own[n].copy_(v)
-        return m
+    def module_at(self, z: torch.Tensor, clamp: bool = False, center: bool = False) -> nn.Module:
+        """A standalone copy of the base module with parameters theta(z) (see ``params_at``).
 
-    def module_at_node(self, k: int) -> nn.Module:
-        """A standalone copy of the base module with the k-th node's parameters."""
-        m = copy.deepcopy(self.template)
-        with torch.no_grad():
-            own = dict(m.named_parameters())
-            for n, v in self.stacked_params().items():
-                own[n].copy_(v[k].detach())
-        return m
-
-    # ----------------------------------------------------------------- forward
-    def call(
-        self,
-        method: Union[str, Callable] = "forward",
-        *args,
-        per_node: Sequence[torch.Tensor] = (),
-        **kwargs,
-    ):
-        """Run a method of the base module at every node at once.
-
-        ``args`` and ``kwargs`` are the same for every node (data given as a
-        constant function, x == x, as in the paper). Tensors in ``per_node``
-        have a leading dimension l and give node k its own extra arguments,
-        placed after ``args`` (e.g. the base distribution's mean z_k).
-        Returns the method's output with a leading dimension l.
+        ``z`` is a single point. The module is in the same mode (train or eval) as this one.
         """
-        target = self.template if method == "forward" else _MethodCaller(self.template, method)
-        prefix = "" if method == "forward" else "base."
-        buffers = {prefix + n: b for n, b in self.template.named_buffers()}
-
-        def one(params, *node_args):
-            p = {prefix + n: v for n, v in params.items()}
-            return functional_call(target, (p, buffers), args + tuple(node_args), kwargs)
-
-        in_dims = (0,) + (0,) * len(per_node)
-        return vmap(one, in_dims=in_dims, randomness="different")(self.stacked_params(), *per_node)
-
-    def forward(self, *args, per_node: Sequence[torch.Tensor] = (), **kwargs):
-        return self.call("forward", *args, per_node=per_node, **kwargs)
+        z = self.basis.point(z)
+        if clamp:
+            z = self.basis.clamp(z)
+        return self._build(self.params_at(z, center=center), self.buffers_at(z))
 
     # ---------------------------------------------------------------- training
     @torch.no_grad()
     def transform_grads(self) -> None:
         """Replace per-node gradients g by P(g) + lam * integral P(g).
 
-        Call between ``loss.backward()`` and ``optimizer.step()``. The loss
-        must be the sum (or mean) over nodes of the per-node losses L(theta)(z_k).
+        Call once between ``loss.backward()`` and ``optimizer.step()``; after several backward
+        passes (gradient accumulation) call it once, at the end. ``backward`` does this for you
+        and may be called any number of times per step. The loss must be the sum over nodes of
+        the per-node losses L(theta)(z_k).
         """
-        if self.storage == "coefficients":
-            for n, c in self.stored().items():
-                g = self._captured.pop(n, None)          # dL/d theta(z_k), (l, ...)
-                if g is None or c.grad is None:
-                    continue
-                target = g
-                if self.lam > 0:
-                    avg = self.basis.integrate(self.basis.project(g))
-                    target = g + self.lam * avg.unsqueeze(0)
-                c.grad.copy_(self.basis.ridge_solve(target))
-            self._captured.clear()
-            return
-        for p in self.node_values.values():
+        for n, p in self.stored().items():
             if p.grad is None:
                 continue
-            g = self.basis.project(p.grad)
-            if self.lam > 0:
-                g = g + self.lam * self.basis.integrate(g).unsqueeze(0)
-            p.grad.copy_(g)
+            if self.storage == "values":
+                g = self.basis.project(p.grad)
+                if self.lam > 0:
+                    g = g + self.lam * self.basis.integrate(g).unsqueeze(0)
+                p.grad.copy_(g)
+            else:
+                captured = self._captured.get(n)         # dL/d theta(z_k), (l, ...)
+                if captured is None:
+                    continue
+                target = captured
+                if self.lam > 0:
+                    target = target + self.lam * self.basis.integrate(self.basis.project(target)).unsqueeze(0)
+                p.grad.copy_(self.basis.ridge_solve(target))
+        self._captured.clear()
 
-    def backward(self, per_node_loss: torch.Tensor) -> torch.Tensor:
-        """Sum per-node losses (shape (l,)), backpropagate and transform grads."""
-        if per_node_loss.shape != (self.size,):
-            raise ValueError(f"expected per-node loss of shape ({self.size},)")
+    def backward(self, per_node_loss: torch.Tensor, retain_graph: bool = False) -> torch.Tensor:
+        """Sum per-node losses (shape (l,)), backpropagate and transform the new gradients.
+
+        Gradients already present are kept and added to, as with ``Tensor.backward``, so gradient
+        accumulation over several calls gives the transform of the summed gradient.
+        """
+        self._check_loss(per_node_loss)
+        params = list(self.node_values.values())
+        earlier = [p.grad for p in params]
+        for p in params:
+            p.grad = None
+        self._captured.clear()
         total = per_node_loss.sum()
-        total.backward()
-        self.transform_grads()
+        try:
+            total.backward(retain_graph=retain_graph)
+            self.transform_grads()
+        finally:
+            for p, g in zip(params, earlier):
+                if g is not None:
+                    p.grad = g if p.grad is None else g + p.grad
         return total.detach()
+
+    # ------------------------------------------------------------------ saving
+    def get_extra_state(self) -> Dict[str, Any]:
+        return {"basis": self.basis.state(), "lam": self.lam, "storage": self.storage}
+
+    def set_extra_state(self, state: Dict[str, Any]) -> None:
+        if state["storage"] != self.storage:
+            raise ValueError(f"the saved net uses storage={state['storage']!r}, this one {self.storage!r}")
+        saved, own = tuple(state["basis"]["nodes"].shape), tuple(self.basis.nodes.shape)
+        if saved != own:
+            raise ValueError(f"the saved net has nodes of shape {saved}, this one {own}")
+        self.basis = KernelBasis.from_state(state["basis"])
+        self.lam = float(state["lam"])
+
+    def _load_from_state_dict(self, state_dict, prefix, *args, **kwargs) -> None:
+        # State dicts written before version 0.4 hold neither basis nor buffers: keep the current ones.
+        old = prefix + "_extra_state" not in state_dict
+        if old and any(k.startswith(prefix + "node_values.") for k in state_dict):
+            state_dict[prefix + "_extra_state"] = self.get_extra_state()
+            for name, b in self.stacked_buffers().items():
+                if self._buffer_is_saved(name):
+                    state_dict.setdefault(f"{prefix}node_buffers.{self._buffer_keys[name]}", b)
+        super()._load_from_state_dict(state_dict, prefix, *args, **kwargs)
+
+    def _buffer_is_saved(self, name: str) -> bool:
+        return self._buffer_keys[name] not in self.node_buffers._non_persistent_buffers_set
+
+    def extra_repr(self) -> str:
+        return (f"base={type(self.template).__name__}, nodes={self.size}, gamma={self.basis.gamma:.4g}, "
+                f"mu={self.basis.mu:.4g}, coupling={self.basis.coupling():.3g}, lam={self.lam:.4g}, "
+                f"storage={self.storage!r}")
