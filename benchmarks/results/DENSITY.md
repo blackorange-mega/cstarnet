@@ -30,5 +30,7 @@ Per-seed values: `density_runs.csv`.
   couples them and the only interaction is the lam term. And the paper does not
   give its data scaling, flow size or batch size, so this setup differs from
   theirs in ways that may matter.
+* The authors have released code under a licence for internal evaluation. It was not run or used here,
+  so this page is a re-run from the description in the paper, not a verdict on the original result.
 * The numbers are not comparable with the paper's Fig. 4 in absolute terms,
   because the data scaling differs.

@@ -43,5 +43,24 @@ Paired differences for the C\*-net with coupling 0.95, evaluated at z (points; w
   level clearly so, with 100 tied between the training levels. Here z is a nuisance variable rather
   than one that changes the best predictor, so sharing everything wins.
 
+## Addendum: two remedies for extrapolation (2026-12-22)
+
+The same nets (same seeds, retrained with version 0.4) evaluated with `module_at(z, clamp=True)` and
+`module_at(z, center=True)`. Mean accuracy (%) at coupling 0.95:
+
+| n | points | θ(z) | clamp | center | nearest node of the C\*-net | pooled |
+|---|---|---:|---:|---:|---:|---:|
+| 25 | nodes | 38.9 | 38.9 | 39.4 | 37.2 | 42.4 |
+| 25 | between | 40.1 | 40.1 | 40.2 | 38.3 | 42.7 |
+| 25 | beyond (z = 5) | 24.9 | 32.0 | 29.8 | 30.6 | 37.1 |
+| 100 | nodes | 48.2 | 48.2 | 48.6 | 47.5 | 49.2 |
+| 100 | between | 49.1 | 49.1 | 49.2 | 48.2 | 49.2 |
+| 100 | beyond (z = 5) | 32.3 | 38.8 | 37.9 | 38.4 | 38.8 |
+
+Both remove the failure beyond the nodes: clamping gains 7.1 [5.3, 9.0] and 6.5 [5.7, 7.3] points over θ(z)
+at z = 5, centring 4.9 [3.6, 6.2] and 5.6 [4.7, 6.5] (n = 25 and 100; 10/10 seeds each). Neither beats the pooled
+model there. Retraining two of the original configurations with version 0.4 gave the same accuracies to within
+0.002.
+
 **Limits.** One synthetic acquisition variable (additive Gaussian noise, not real dose); one base
 network; z one-dimensional; no tuning of coupling on validation data.

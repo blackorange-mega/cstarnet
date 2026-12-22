@@ -1,0 +1,3155 @@
+part,seed,similarity,coupling,lam,width,step,quantity,value
+convex,,,0.0,0.0,,,max|theta - separate least squares|,1.9984014e-15
+convex,,,0.0,0.0,,3,distance to separate least squares,0.66797762
+convex,,,0.0,0.0,,10,distance to separate least squares,0.18552631
+convex,,,0.0,0.0,,30,distance to separate least squares,0.011369803
+convex,,,0.0,0.0,,100,distance to separate least squares,1.0399376e-06
+convex,,,0.7,0.0,,,max|theta - separate least squares|,3.6653458e-12
+convex,,,0.7,0.0,,3,distance to separate least squares,0.8089708
+convex,,,0.7,0.0,,10,distance to separate least squares,0.5149772
+convex,,,0.7,0.0,,30,distance to separate least squares,0.2373143
+convex,,,0.7,0.0,,100,distance to separate least squares,0.044428284
+convex,,,0.7,0.0,,300,distance to separate least squares,0.00070019847
+convex,,,0.95,0.0,,,max|theta - separate least squares|,8.2214957e-11
+convex,,,0.95,0.0,,3,distance to separate least squares,0.88306544
+convex,,,0.95,0.0,,10,distance to separate least squares,0.77189862
+convex,,,0.95,0.0,,30,distance to separate least squares,0.68734745
+convex,,,0.95,0.0,,100,distance to separate least squares,0.49532667
+convex,,,0.95,0.0,,300,distance to separate least squares,0.24681281
+convex,,,0.7,1.0,,,max|theta - separate least squares|,4.5388138e-12
+convex,,,0.7,1.0,,3,distance to separate least squares,0.85907723
+convex,,,0.7,1.0,,10,distance to separate least squares,0.64191879
+convex,,,0.7,1.0,,30,distance to separate least squares,0.38321373
+convex,,,0.7,1.0,,100,distance to separate least squares,0.12765379
+convex,,,0.7,1.0,,300,distance to separate least squares,0.013035114
+decay,,,0.0,,,,max|GD - penalised solution|,8.8817842e-16
+decay,,,0.0,,,,max|GD - separate ridge|,8.8817842e-16
+decay,,,0.7,,,,max|GD - penalised solution|,1.8873791e-15
+decay,,,0.7,,,,max|GD - separate ridge|,0.11936617
+decay,,,0.95,,,,max|GD - penalised solution|,2.9976022e-15
+decay,,,0.95,,,,max|GD - separate ridge|,0.23427352
+bias,0,,0.3,,,,max|GD - Theorem 1|,3.4139358e-15
+bias,0,,0.3,,,,max|GD - separate|,0.061093693
+bias,0,,0.3,,,,|tr D'P^-1 D - (|D|^2 + mu |D|_H^2)| / value,1.1415797e-15
+bias,0,,0.7,,,,max|GD - Theorem 1|,5.3998472e-14
+bias,0,,0.7,,,,max|GD - separate|,0.11639477
+bias,0,,0.7,,,,|tr D'P^-1 D - (|D|^2 + mu |D|_H^2)| / value,0
+bias,0,,0.95,,,,max|GD - Theorem 1|,6.8323125e-13
+bias,0,,0.95,,,,max|GD - separate|,0.15603423
+bias,0,,0.95,,,,|tr D'P^-1 D - (|D|^2 + mu |D|_H^2)| / value,3.9078916e-16
+bias,1,,0.3,,,,max|GD - Theorem 1|,4.1411319e-14
+bias,1,,0.3,,,,max|GD - separate|,0.044332686
+bias,1,,0.3,,,,|tr D'P^-1 D - (|D|^2 + mu |D|_H^2)| / value,3.480332e-16
+bias,1,,0.7,,,,max|GD - Theorem 1|,2.0175528e-13
+bias,1,,0.7,,,,max|GD - separate|,0.11066826
+bias,1,,0.7,,,,|tr D'P^-1 D - (|D|^2 + mu |D|_H^2)| / value,7.1370343e-16
+bias,1,,0.95,,,,max|GD - Theorem 1|,5.7881477e-13
+bias,1,,0.95,,,,max|GD - separate|,0.15246405
+bias,1,,0.95,,,,|tr D'P^-1 D - (|D|^2 + mu |D|_H^2)| / value,5.4507447e-16
+bias,2,,0.3,,,,max|GD - Theorem 1|,1.3505863e-13
+bias,2,,0.3,,,,max|GD - separate|,0.060636685
+bias,2,,0.3,,,,|tr D'P^-1 D - (|D|^2 + mu |D|_H^2)| / value,2.3271939e-16
+bias,2,,0.7,,,,max|GD - Theorem 1|,2.1038726e-13
+bias,2,,0.7,,,,max|GD - separate|,0.14477585
+bias,2,,0.7,,,,|tr D'P^-1 D - (|D|^2 + mu |D|_H^2)| / value,2.6225822e-16
+bias,2,,0.95,,,,max|GD - Theorem 1|,3.7456149e-13
+bias,2,,0.95,,,,max|GD - separate|,0.21609349
+bias,2,,0.95,,,,|tr D'P^-1 D - (|D|^2 + mu |D|_H^2)| / value,1.3401839e-15
+bias,3,,0.3,,,,max|GD - Theorem 1|,4.9862892e-14
+bias,3,,0.3,,,,max|GD - separate|,0.075305006
+bias,3,,0.3,,,,|tr D'P^-1 D - (|D|^2 + mu |D|_H^2)| / value,3.6729845e-16
+bias,3,,0.7,,,,max|GD - Theorem 1|,1.6264767e-14
+bias,3,,0.7,,,,max|GD - separate|,0.13411563
+bias,3,,0.7,,,,|tr D'P^-1 D - (|D|^2 + mu |D|_H^2)| / value,6.4673383e-16
+bias,3,,0.95,,,,max|GD - Theorem 1|,3.3834047e-14
+bias,3,,0.95,,,,max|GD - separate|,0.19042757
+bias,3,,0.95,,,,|tr D'P^-1 D - (|D|^2 + mu |D|_H^2)| / value,9.9937863e-16
+bias,4,,0.3,,,,max|GD - Theorem 1|,4.6490589e-16
+bias,4,,0.3,,,,max|GD - separate|,0.053610648
+bias,4,,0.3,,,,|tr D'P^-1 D - (|D|^2 + mu |D|_H^2)| / value,2.9086147e-17
+bias,4,,0.7,,,,max|GD - Theorem 1|,5.8485855e-13
+bias,4,,0.7,,,,max|GD - separate|,0.13292912
+bias,4,,0.7,,,,|tr D'P^-1 D - (|D|^2 + mu |D|_H^2)| / value,5.6914883e-16
+bias,4,,0.95,,,,max|GD - Theorem 1|,1.1076556e-13
+bias,4,,0.95,,,,max|GD - separate|,0.18431095
+bias,4,,0.95,,,,|tr D'P^-1 D - (|D|^2 + mu |D|_H^2)| / value,1.1084998e-15
+dial,0,0.0,0.0,,,,test risk,0.97709917
+dial,0,0.0,0.0,,,,|theta - separate|,0
+dial,0,0.0,0.0,,,,|theta - pooled|,1.2823927
+dial,0,0.0,0.05,,,,test risk,0.98000188
+dial,0,0.0,0.05,,,,|theta - separate|,0.031096505
+dial,0,0.0,0.05,,,,|theta - pooled|,1.2692375
+dial,0,0.0,0.1,,,,test risk,0.98372713
+dial,0,0.0,0.1,,,,|theta - separate|,0.061031669
+dial,0,0.0,0.1,,,,|theta - pooled|,1.2590155
+dial,0,0.0,0.2,,,,test risk,0.99205179
+dial,0,0.0,0.2,,,,|theta - separate|,0.11588516
+dial,0,0.0,0.2,,,,|theta - pooled|,1.2399227
+dial,0,0.0,0.3,,,,test risk,1.0011762
+dial,0,0.0,0.3,,,,|theta - separate|,0.1656742
+dial,0,0.0,0.3,,,,|theta - pooled|,1.2219982
+dial,0,0.0,0.5,,,,test risk,1.0215223
+dial,0,0.0,0.5,,,,|theta - separate|,0.25796592
+dial,0,0.0,0.5,,,,|theta - pooled|,1.1878467
+dial,0,0.0,0.7,,,,test risk,1.0450933
+dial,0,0.0,0.7,,,,|theta - separate|,0.3498662
+dial,0,0.0,0.7,,,,|theta - pooled|,1.151566
+dial,0,0.0,0.8,,,,test risk,1.0580508
+dial,0,0.0,0.8,,,,|theta - separate|,0.39886721
+dial,0,0.0,0.8,,,,|theta - pooled|,1.1276557
+dial,0,0.0,0.9,,,,test risk,1.070831
+dial,0,0.0,0.9,,,,|theta - separate|,0.4551223
+dial,0,0.0,0.9,,,,|theta - pooled|,1.0849844
+dial,0,0.0,0.95,,,,test risk,1.0761398
+dial,0,0.0,0.95,,,,|theta - separate|,0.49694711
+dial,0,0.0,0.95,,,,|theta - pooled|,1.0301076
+dial,0,0.0,0.99,,,,test risk,1.0919298
+dial,0,0.0,0.99,,,,|theta - separate|,0.63861262
+dial,0,0.0,0.99,,,,|theta - pooled|,0.80759014
+dial,0,0.0,0.999,,,,test risk,1.2373355
+dial,0,0.0,0.999,,,,|theta - separate|,1.0456001
+dial,0,0.0,0.999,,,,|theta - pooled|,0.28940142
+dial,0,0.0,,,,,"test risk, pooled",1.3784777
+dial,0,0.5,0.0,,,,test risk,0.69160746
+dial,0,0.5,0.0,,,,|theta - separate|,0
+dial,0,0.5,0.0,,,,|theta - pooled|,1.0221492
+dial,0,0.5,0.05,,,,test risk,0.68907788
+dial,0,0.5,0.05,,,,|theta - separate|,0.028633628
+dial,0,0.5,0.05,,,,|theta - pooled|,1.0081049
+dial,0,0.5,0.1,,,,test risk,0.687369
+dial,0,0.5,0.1,,,,|theta - separate|,0.055925881
+dial,0,0.5,0.1,,,,|theta - pooled|,0.99651638
+dial,0,0.5,0.2,,,,test risk,0.68506226
+dial,0,0.5,0.2,,,,|theta - separate|,0.10667216
+dial,0,0.5,0.2,,,,|theta - pooled|,0.9745858
+dial,0,0.5,0.3,,,,test risk,0.68386027
+dial,0,0.5,0.3,,,,|theta - separate|,0.15375832
+dial,0,0.5,0.3,,,,|theta - pooled|,0.95363216
+dial,0,0.5,0.5,,,,test risk,0.68408409
+dial,0,0.5,0.5,,,,|theta - separate|,0.2446144
+dial,0,0.5,0.5,,,,|theta - pooled|,0.91273399
+dial,0,0.5,0.7,,,,test risk,0.68816744
+dial,0,0.5,0.7,,,,|theta - separate|,0.3421162
+dial,0,0.5,0.7,,,,|theta - pooled|,0.87002369
+dial,0,0.5,0.8,,,,test risk,0.69222422
+dial,0,0.5,0.8,,,,|theta - separate|,0.39771743
+dial,0,0.5,0.8,,,,|theta - pooled|,0.84490382
+dial,0,0.5,0.9,,,,test risk,0.69807315
+dial,0,0.5,0.9,,,,|theta - separate|,0.46262972
+dial,0,0.5,0.9,,,,|theta - pooled|,0.80704593
+dial,0,0.5,0.95,,,,test risk,0.7019346
+dial,0,0.5,0.95,,,,|theta - separate|,0.50539248
+dial,0,0.5,0.95,,,,|theta - pooled|,0.76427757
+dial,0,0.5,0.99,,,,test risk,0.71404994
+dial,0,0.5,0.99,,,,|theta - separate|,0.60260281
+dial,0,0.5,0.99,,,,|theta - pooled|,0.60244014
+dial,0,0.5,0.999,,,,test risk,0.78957555
+dial,0,0.5,0.999,,,,|theta - separate|,0.85735977
+dial,0,0.5,0.999,,,,|theta - pooled|,0.22245984
+dial,0,0.5,,,,,"test risk, pooled",0.86414175
+dial,0,0.9,0.0,,,,test risk,0.58182377
+dial,0,0.9,0.0,,,,|theta - separate|,0
+dial,0,0.9,0.0,,,,|theta - pooled|,0.76694692
+dial,0,0.9,0.05,,,,test risk,0.57543021
+dial,0,0.9,0.05,,,,|theta - separate|,0.025978411
+dial,0,0.9,0.05,,,,|theta - pooled|,0.75161631
+dial,0,0.9,0.1,,,,test risk,0.56988281
+dial,0,0.9,0.1,,,,|theta - separate|,0.050812857
+dial,0,0.9,0.1,,,,|theta - pooled|,0.73812357
+dial,0,0.9,0.2,,,,test risk,0.55975901
+dial,0,0.9,0.2,,,,|theta - separate|,0.097412573
+dial,0,0.9,0.2,,,,|theta - pooled|,0.71218527
+dial,0,0.9,0.3,,,,test risk,0.55052092
+dial,0,0.9,0.3,,,,|theta - separate|,0.14119963
+dial,0,0.9,0.3,,,,|theta - pooled|,0.68681557
+dial,0,0.9,0.5,,,,test risk,0.5336298
+dial,0,0.9,0.5,,,,|theta - separate|,0.22784301
+dial,0,0.9,0.5,,,,|theta - pooled|,0.63522315
+dial,0,0.9,0.7,,,,test risk,0.51841476
+dial,0,0.9,0.7,,,,|theta - separate|,0.32543241
+dial,0,0.9,0.7,,,,|theta - pooled|,0.57960826
+dial,0,0.9,0.8,,,,test risk,0.51155266
+dial,0,0.9,0.8,,,,|theta - separate|,0.3833652
+dial,0,0.9,0.8,,,,|theta - pooled|,0.5485288
+dial,0,0.9,0.9,,,,test risk,0.50459297
+dial,0,0.9,0.9,,,,|theta - separate|,0.45197748
+dial,0,0.9,0.9,,,,|theta - pooled|,0.5084333
+dial,0,0.9,0.95,,,,test risk,0.4993972
+dial,0,0.9,0.95,,,,|theta - separate|,0.49517149
+dial,0,0.9,0.95,,,,|theta - pooled|,0.47121537
+dial,0,0.9,0.99,,,,test risk,0.48884614
+dial,0,0.9,0.99,,,,|theta - separate|,0.56719526
+dial,0,0.9,0.99,,,,|theta - pooled|,0.35655229
+dial,0,0.9,0.999,,,,test risk,0.49299279
+dial,0,0.9,0.999,,,,|theta - separate|,0.69162302
+dial,0,0.9,0.999,,,,|theta - pooled|,0.12840963
+dial,0,0.9,,,,,"test risk, pooled",0.50832184
+dial,0,1.0,0.0,,,,test risk,0.60379855
+dial,0,1.0,0.0,,,,|theta - separate|,0
+dial,0,1.0,0.0,,,,|theta - pooled|,0.69550985
+dial,0,1.0,0.05,,,,test risk,0.59663977
+dial,0,1.0,0.05,,,,|theta - separate|,0.025044813
+dial,0,1.0,0.05,,,,|theta - pooled|,0.6798953
+dial,0,1.0,0.1,,,,test risk,0.59034473
+dial,0,1.0,0.1,,,,|theta - separate|,0.049164636
+dial,0,1.0,0.1,,,,|theta - pooled|,0.66586222
+dial,0,1.0,0.2,,,,test risk,0.57855336
+dial,0,1.0,0.2,,,,|theta - separate|,0.094407931
+dial,0,1.0,0.2,,,,|theta - pooled|,0.63874752
+dial,0,1.0,0.3,,,,test risk,0.5674
+dial,0,1.0,0.3,,,,|theta - separate|,0.13688164
+dial,0,1.0,0.3,,,,|theta - pooled|,0.61199535
+dial,0,1.0,0.5,,,,test risk,0.54580635
+dial,0,1.0,0.5,,,,|theta - separate|,0.22105806
+dial,0,1.0,0.5,,,,|theta - pooled|,0.55655848
+dial,0,1.0,0.7,,,,test risk,0.5242216
+dial,0,1.0,0.7,,,,|theta - separate|,0.31665288
+dial,0,1.0,0.7,,,,|theta - pooled|,0.49497789
+dial,0,1.0,0.8,,,,test risk,0.51304714
+dial,0,1.0,0.8,,,,|theta - separate|,0.37389925
+dial,0,1.0,0.8,,,,|theta - pooled|,0.45986925
+dial,0,1.0,0.9,,,,test risk,0.49985878
+dial,0,1.0,0.9,,,,|theta - separate|,0.44214467
+dial,0,1.0,0.9,,,,|theta - pooled|,0.4146259
+dial,0,1.0,0.95,,,,test risk,0.48910732
+dial,0,1.0,0.95,,,,|theta - separate|,0.48534035
+dial,0,1.0,0.95,,,,|theta - pooled|,0.37371147
+dial,0,1.0,0.99,,,,test risk,0.46467025
+dial,0,1.0,0.99,,,,|theta - separate|,0.55587407
+dial,0,1.0,0.99,,,,|theta - pooled|,0.25758308
+dial,0,1.0,0.999,,,,test risk,0.44452425
+dial,0,1.0,0.999,,,,|theta - separate|,0.6531448
+dial,0,1.0,0.999,,,,|theta - pooled|,0.076883472
+dial,0,1.0,,,,,"test risk, pooled",0.4425539
+dial,1,0.0,0.0,,,,test risk,0.88136755
+dial,1,0.0,0.0,,,,|theta - separate|,0
+dial,1,0.0,0.0,,,,|theta - pooled|,0.82474576
+dial,1,0.0,0.05,,,,test risk,0.88261996
+dial,1,0.0,0.05,,,,|theta - separate|,0.02984389
+dial,1,0.0,0.05,,,,|theta - pooled|,0.80452135
+dial,1,0.0,0.1,,,,test risk,0.88439744
+dial,1,0.0,0.1,,,,|theta - separate|,0.059343455
+dial,1,0.0,0.1,,,,|theta - pooled|,0.78588011
+dial,1,0.0,0.2,,,,test risk,0.88875728
+dial,1,0.0,0.2,,,,|theta - separate|,0.11604357
+dial,1,0.0,0.2,,,,|theta - pooled|,0.74953603
+dial,1,0.0,0.3,,,,test risk,0.89402975
+dial,1,0.0,0.3,,,,|theta - separate|,0.17072395
+dial,1,0.0,0.3,,,,|theta - pooled|,0.71396859
+dial,1,0.0,0.5,,,,test risk,0.9076749
+dial,1,0.0,0.5,,,,|theta - separate|,0.28005384
+dial,1,0.0,0.5,,,,|theta - pooled|,0.64388001
+dial,1,0.0,0.7,,,,test risk,0.92728105
+dial,1,0.0,0.7,,,,|theta - separate|,0.3977213
+dial,1,0.0,0.7,,,,|theta - pooled|,0.57376267
+dial,1,0.0,0.8,,,,test risk,0.94021582
+dial,1,0.0,0.8,,,,|theta - separate|,0.46269359
+dial,1,0.0,0.8,,,,|theta - pooled|,0.53651642
+dial,1,0.0,0.9,,,,test risk,0.9555871
+dial,1,0.0,0.9,,,,|theta - separate|,0.53509865
+dial,1,0.0,0.9,,,,|theta - pooled|,0.48786586
+dial,1,0.0,0.95,,,,test risk,0.96456162
+dial,1,0.0,0.95,,,,|theta - separate|,0.57951795
+dial,1,0.0,0.95,,,,|theta - pooled|,0.44074509
+dial,1,0.0,0.99,,,,test risk,0.98362243
+dial,1,0.0,0.99,,,,|theta - separate|,0.65855563
+dial,1,0.0,0.99,,,,|theta - pooled|,0.29970549
+dial,1,0.0,0.999,,,,test risk,1.0396746
+dial,1,0.0,0.999,,,,|theta - separate|,0.77631086
+dial,1,0.0,0.999,,,,|theta - pooled|,0.084260828
+dial,1,0.0,,,,,"test risk, pooled",1.0703987
+dial,1,0.5,0.0,,,,test risk,0.78301797
+dial,1,0.5,0.0,,,,|theta - separate|,0
+dial,1,0.5,0.0,,,,|theta - pooled|,0.80509575
+dial,1,0.5,0.05,,,,test risk,0.77985276
+dial,1,0.5,0.05,,,,|theta - separate|,0.027480273
+dial,1,0.5,0.05,,,,|theta - pooled|,0.78894796
+dial,1,0.5,0.1,,,,test risk,0.77788672
+dial,1,0.5,0.1,,,,|theta - separate|,0.054296437
+dial,1,0.5,0.1,,,,|theta - pooled|,0.77513562
+dial,1,0.5,0.2,,,,test risk,0.77448422
+dial,1,0.5,0.2,,,,|theta - separate|,0.1043794
+dial,1,0.5,0.2,,,,|theta - pooled|,0.74898624
+dial,1,0.5,0.3,,,,test risk,0.77143493
+dial,1,0.5,0.3,,,,|theta - separate|,0.15089088
+dial,1,0.5,0.3,,,,|theta - pooled|,0.72416242
+dial,1,0.5,0.5,,,,test risk,0.76572942
+dial,1,0.5,0.5,,,,|theta - separate|,0.23973984
+dial,1,0.5,0.5,,,,|theta - pooled|,0.67666162
+dial,1,0.5,0.7,,,,test risk,0.75951071
+dial,1,0.5,0.7,,,,|theta - separate|,0.33163198
+dial,1,0.5,0.7,,,,|theta - pooled|,0.62893886
+dial,1,0.5,0.8,,,,test risk,0.75488106
+dial,1,0.5,0.8,,,,|theta - separate|,0.381738
+dial,1,0.5,0.8,,,,|theta - pooled|,0.60155444
+dial,1,0.5,0.9,,,,test risk,0.74513359
+dial,1,0.5,0.9,,,,|theta - separate|,0.43858188
+dial,1,0.5,0.9,,,,|theta - pooled|,0.56049429
+dial,1,0.5,0.95,,,,test risk,0.73205116
+dial,1,0.5,0.95,,,,|theta - separate|,0.4766831
+dial,1,0.5,0.95,,,,|theta - pooled|,0.51513893
+dial,1,0.5,0.99,,,,test risk,0.69476852
+dial,1,0.5,0.99,,,,|theta - separate|,0.56608993
+dial,1,0.5,0.99,,,,|theta - pooled|,0.36498723
+dial,1,0.5,0.999,,,,test risk,0.6744107
+dial,1,0.5,0.999,,,,|theta - separate|,0.73078163
+dial,1,0.5,0.999,,,,|theta - pooled|,0.11472651
+dial,1,0.5,,,,,"test risk, pooled",0.68030844
+dial,1,0.9,0.0,,,,test risk,0.84123111
+dial,1,0.9,0.0,,,,|theta - separate|,0
+dial,1,0.9,0.0,,,,|theta - pooled|,1.0103425
+dial,1,0.9,0.05,,,,test risk,0.82956936
+dial,1,0.9,0.05,,,,|theta - separate|,0.031765831
+dial,1,0.9,0.05,,,,|theta - pooled|,0.99166606
+dial,1,0.9,0.1,,,,test risk,0.8196736
+dial,1,0.9,0.1,,,,|theta - separate|,0.062895667
+dial,1,0.9,0.1,,,,|theta - pooled|,0.97533935
+dial,1,0.9,0.2,,,,test risk,0.8008311
+dial,1,0.9,0.2,,,,|theta - separate|,0.12173291
+dial,1,0.9,0.2,,,,|theta - pooled|,0.94379421
+dial,1,0.9,0.3,,,,test risk,0.78276767
+dial,1,0.9,0.3,,,,|theta - separate|,0.17756484
+dial,1,0.9,0.3,,,,|theta - pooled|,0.91305997
+dial,1,0.9,0.5,,,,test risk,0.74782687
+dial,1,0.9,0.5,,,,|theta - separate|,0.28823939
+dial,1,0.9,0.5,,,,|theta - pooled|,0.85230449
+dial,1,0.9,0.7,,,,test risk,0.7126509
+dial,1,0.9,0.7,,,,|theta - separate|,0.4081496
+dial,1,0.9,0.7,,,,|theta - pooled|,0.78964792
+dial,1,0.9,0.8,,,,test risk,0.69288317
+dial,1,0.9,0.8,,,,|theta - separate|,0.4753906
+dial,1,0.9,0.8,,,,|theta - pooled|,0.753915
+dial,1,0.9,0.9,,,,test risk,0.6649215
+dial,1,0.9,0.9,,,,|theta - separate|,0.55225185
+dial,1,0.9,0.9,,,,|theta - pooled|,0.70186183
+dial,1,0.9,0.95,,,,test risk,0.63684324
+dial,1,0.9,0.95,,,,|theta - separate|,0.60249275
+dial,1,0.9,0.95,,,,|theta - pooled|,0.64559141
+dial,1,0.9,0.99,,,,test risk,0.56118288
+dial,1,0.9,0.99,,,,|theta - separate|,0.71286267
+dial,1,0.9,0.99,,,,|theta - pooled|,0.45820034
+dial,1,0.9,0.999,,,,test risk,0.49320844
+dial,1,0.9,0.999,,,,|theta - separate|,0.91748502
+dial,1,0.9,0.999,,,,|theta - pooled|,0.14426439
+dial,1,0.9,,,,,"test risk, pooled",0.48582398
+dial,1,1.0,0.0,,,,test risk,0.91282307
+dial,1,1.0,0.0,,,,|theta - separate|,0
+dial,1,1.0,0.0,,,,|theta - pooled|,1.131316
+dial,1,1.0,0.05,,,,test risk,0.8969695
+dial,1,1.0,0.05,,,,|theta - separate|,0.034978573
+dial,1,1.0,0.05,,,,|theta - pooled|,1.110097
+dial,1,1.0,0.1,,,,test risk,0.88303509
+dial,1,1.0,0.1,,,,|theta - separate|,0.069418203
+dial,1,1.0,0.1,,,,|theta - pooled|,1.0911059
+dial,1,1.0,0.2,,,,test risk,0.85648671
+dial,1,1.0,0.2,,,,|theta - separate|,0.13524724
+dial,1,1.0,0.2,,,,|theta - pooled|,1.0539767
+dial,1,1.0,0.3,,,,test risk,0.83118776
+dial,1,1.0,0.3,,,,|theta - separate|,0.19873673
+dial,1,1.0,0.3,,,,|theta - pooled|,1.0173348
+dial,1,1.0,0.5,,,,test risk,0.783207
+dial,1,1.0,0.5,,,,|theta - separate|,0.32731958
+dial,1,1.0,0.5,,,,|theta - pooled|,0.94394267
+dial,1,1.0,0.7,,,,test risk,0.73733447
+dial,1,1.0,0.7,,,,|theta - separate|,0.46945834
+dial,1,1.0,0.7,,,,|theta - pooled|,0.86799203
+dial,1,1.0,0.8,,,,test risk,0.7133295
+dial,1,1.0,0.8,,,,|theta - separate|,0.54981657
+dial,1,1.0,0.8,,,,|theta - pooled|,0.82546669
+dial,1,1.0,0.9,,,,test risk,0.68159794
+dial,1,1.0,0.9,,,,|theta - separate|,0.64139923
+dial,1,1.0,0.9,,,,|theta - pooled|,0.76563736
+dial,1,1.0,0.95,,,,test risk,0.65087477
+dial,1,1.0,0.95,,,,|theta - separate|,0.69979719
+dial,1,1.0,0.95,,,,|theta - pooled|,0.70287344
+dial,1,1.0,0.99,,,,test risk,0.56841043
+dial,1,1.0,0.99,,,,|theta - separate|,0.81918415
+dial,1,1.0,0.99,,,,|theta - pooled|,0.49662666
+dial,1,1.0,0.999,,,,test risk,0.49416157
+dial,1,1.0,0.999,,,,|theta - separate|,1.0343157
+dial,1,1.0,0.999,,,,|theta - pooled|,0.15456869
+dial,1,1.0,,,,,"test risk, pooled",0.48619775
+dial,2,0.0,0.0,,,,test risk,0.83998636
+dial,2,0.0,0.0,,,,|theta - separate|,0
+dial,2,0.0,0.0,,,,|theta - pooled|,1.7574357
+dial,2,0.0,0.05,,,,test risk,0.8448164
+dial,2,0.0,0.05,,,,|theta - separate|,0.043047719
+dial,2,0.0,0.05,,,,|theta - pooled|,1.7387877
+dial,2,0.0,0.1,,,,test risk,0.8509968
+dial,2,0.0,0.1,,,,|theta - separate|,0.085329932
+dial,2,0.0,0.1,,,,|theta - pooled|,1.7230419
+dial,2,0.0,0.2,,,,test risk,0.86572272
+dial,2,0.0,0.2,,,,|theta - separate|,0.16397252
+dial,2,0.0,0.2,,,,|theta - pooled|,1.6931478
+dial,2,0.0,0.3,,,,test risk,0.88304616
+dial,2,0.0,0.3,,,,|theta - separate|,0.23659767
+dial,2,0.0,0.3,,,,|theta - pooled|,1.6645464
+dial,2,0.0,0.5,,,,test risk,0.92594642
+dial,2,0.0,0.5,,,,|theta - separate|,0.37505079
+dial,2,0.0,0.5,,,,|theta - pooled|,1.6083187
+dial,2,0.0,0.7,,,,test risk,0.98481402
+dial,2,0.0,0.7,,,,|theta - separate|,0.52014803
+dial,2,0.0,0.7,,,,|theta - pooled|,1.5470593
+dial,2,0.0,0.8,,,,test risk,1.0238294
+dial,2,0.0,0.8,,,,|theta - separate|,0.60107713
+dial,2,0.0,0.8,,,,|theta - pooled|,1.5075581
+dial,2,0.0,0.9,,,,test risk,1.0745541
+dial,2,0.0,0.9,,,,|theta - separate|,0.69550929
+dial,2,0.0,0.9,,,,|theta - pooled|,1.4404924
+dial,2,0.0,0.95,,,,test risk,1.1125604
+dial,2,0.0,0.95,,,,|theta - separate|,0.76249387
+dial,2,0.0,0.95,,,,|theta - pooled|,1.357791
+dial,2,0.0,0.99,,,,test risk,1.2254798
+dial,2,0.0,0.99,,,,|theta - separate|,0.95885736
+dial,2,0.0,0.99,,,,|theta - pooled|,1.0325199
+dial,2,0.0,0.999,,,,test risk,1.6352629
+dial,2,0.0,0.999,,,,|theta - separate|,1.4860172
+dial,2,0.0,0.999,,,,|theta - pooled|,0.32782484
+dial,2,0.0,,,,,"test risk, pooled",1.9214279
+dial,2,0.5,0.0,,,,test risk,0.84259122
+dial,2,0.5,0.0,,,,|theta - separate|,0
+dial,2,0.5,0.0,,,,|theta - pooled|,1.4757897
+dial,2,0.5,0.05,,,,test risk,0.83564108
+dial,2,0.5,0.05,,,,|theta - separate|,0.041322893
+dial,2,0.5,0.05,,,,|theta - pooled|,1.4571437
+dial,2,0.5,0.1,,,,test risk,0.83118139
+dial,2,0.5,0.1,,,,|theta - separate|,0.081597257
+dial,2,0.5,0.1,,,,|theta - pooled|,1.4420906
+dial,2,0.5,0.2,,,,test risk,0.82507295
+dial,2,0.5,0.2,,,,|theta - separate|,0.15515382
+dial,2,0.5,0.2,,,,|theta - pooled|,1.4141262
+dial,2,0.5,0.3,,,,test risk,0.82178439
+dial,2,0.5,0.3,,,,|theta - separate|,0.22116605
+dial,2,0.5,0.3,,,,|theta - pooled|,1.3880181
+dial,2,0.5,0.5,,,,test risk,0.82167209
+dial,2,0.5,0.5,,,,|theta - separate|,0.34130321
+dial,2,0.5,0.5,,,,|theta - pooled|,1.3379419
+dial,2,0.5,0.7,,,,test risk,0.82922656
+dial,2,0.5,0.7,,,,|theta - separate|,0.46011579
+dial,2,0.5,0.7,,,,|theta - pooled|,1.2835552
+dial,2,0.5,0.8,,,,test risk,0.8354756
+dial,2,0.5,0.8,,,,|theta - separate|,0.5244705
+dial,2,0.5,0.8,,,,|theta - pooled|,1.2475312
+dial,2,0.5,0.9,,,,test risk,0.8413063
+dial,2,0.5,0.9,,,,|theta - separate|,0.60027744
+dial,2,0.5,0.9,,,,|theta - pooled|,1.1846531
+dial,2,0.5,0.95,,,,test risk,0.84125383
+dial,2,0.5,0.95,,,,|theta - separate|,0.6581465
+dial,2,0.5,0.95,,,,|theta - pooled|,1.1068524
+dial,2,0.5,0.99,,,,test risk,0.84846154
+dial,2,0.5,0.99,,,,|theta - separate|,0.84311473
+dial,2,0.5,0.99,,,,|theta - pooled|,0.8159172
+dial,2,0.5,0.999,,,,test risk,0.98414099
+dial,2,0.5,0.999,,,,|theta - separate|,1.2742444
+dial,2,0.5,0.999,,,,|theta - pooled|,0.25219076
+dial,2,0.5,,,,,"test risk, pooled",1.0864786
+dial,2,0.9,0.0,,,,test risk,0.8537834
+dial,2,0.9,0.0,,,,|theta - separate|,0
+dial,2,0.9,0.0,,,,|theta - pooled|,1.2670704
+dial,2,0.9,0.05,,,,test risk,0.83854783
+dial,2,0.9,0.05,,,,|theta - separate|,0.04192231
+dial,2,0.9,0.05,,,,|theta - pooled|,1.2471551
+dial,2,0.9,0.1,,,,test risk,0.82633547
+dial,2,0.9,0.1,,,,|theta - separate|,0.082186451
+dial,2,0.9,0.1,,,,|theta - pooled|,1.230939
+dial,2,0.9,0.2,,,,test risk,0.80530998
+dial,2,0.9,0.2,,,,|theta - separate|,0.15506838
+dial,2,0.9,0.2,,,,|theta - pooled|,1.2018596
+dial,2,0.9,0.3,,,,test risk,0.78754246
+dial,2,0.9,0.3,,,,|theta - separate|,0.21948525
+dial,2,0.9,0.3,,,,|theta - pooled|,1.1759206
+dial,2,0.9,0.5,,,,test risk,0.75795301
+dial,2,0.9,0.5,,,,|theta - separate|,0.33324007
+dial,2,0.9,0.5,,,,|theta - pooled|,1.1290991
+dial,2,0.9,0.7,,,,test risk,0.73175891
+dial,2,0.9,0.7,,,,|theta - separate|,0.44071882
+dial,2,0.9,0.7,,,,|theta - pooled|,1.0821828
+dial,2,0.9,0.8,,,,test risk,0.71718064
+dial,2,0.9,0.8,,,,|theta - separate|,0.49690411
+dial,2,0.9,0.8,,,,|theta - pooled|,1.0530765
+dial,2,0.9,0.9,,,,test risk,0.69461554
+dial,2,0.9,0.9,,,,|theta - separate|,0.56086421
+dial,2,0.9,0.9,,,,|theta - pooled|,1.004489
+dial,2,0.9,0.95,,,,test risk,0.6690438
+dial,2,0.9,0.95,,,,|theta - separate|,0.60686253
+dial,2,0.9,0.95,,,,|theta - pooled|,0.94577858
+dial,2,0.9,0.99,,,,test risk,0.5890643
+dial,2,0.9,0.99,,,,|theta - separate|,0.74132416
+dial,2,0.9,0.99,,,,|theta - pooled|,0.7274582
+dial,2,0.9,0.999,,,,test risk,0.49139796
+dial,2,0.9,0.999,,,,|theta - separate|,1.0740831
+dial,2,0.9,0.999,,,,|theta - pooled|,0.2613359
+dial,2,0.9,,,,,"test risk, pooled",0.47835749
+dial,2,1.0,0.0,,,,test risk,0.86037656
+dial,2,1.0,0.0,,,,|theta - separate|,0
+dial,2,1.0,0.0,,,,|theta - pooled|,1.2358601
+dial,2,1.0,0.05,,,,test risk,0.84354411
+dial,2,1.0,0.05,,,,|theta - separate|,0.042886525
+dial,2,1.0,0.05,,,,|theta - pooled|,1.2152584
+dial,2,1.0,0.1,,,,test risk,0.82970999
+dial,2,1.0,0.1,,,,|theta - separate|,0.083825064
+dial,2,1.0,0.1,,,,|theta - pooled|,1.1980612
+dial,2,1.0,0.2,,,,test risk,0.80568459
+dial,2,1.0,0.2,,,,|theta - separate|,0.15800831
+dial,2,1.0,0.2,,,,|theta - pooled|,1.1675934
+dial,2,1.0,0.3,,,,test risk,0.7851351
+dial,2,1.0,0.3,,,,|theta - separate|,0.22368434
+dial,2,1.0,0.3,,,,|theta - pooled|,1.1408882
+dial,2,1.0,0.5,,,,test risk,0.75023173
+dial,2,1.0,0.5,,,,|theta - separate|,0.33982554
+dial,2,1.0,0.5,,,,|theta - pooled|,1.0940365
+dial,2,1.0,0.7,,,,test risk,0.71864297
+dial,2,1.0,0.7,,,,|theta - separate|,0.44966645
+dial,2,1.0,0.7,,,,|theta - pooled|,1.0498331
+dial,2,1.0,0.8,,,,test risk,0.70110193
+dial,2,1.0,0.8,,,,|theta - separate|,0.506838
+dial,2,1.0,0.8,,,,|theta - pooled|,1.0244639
+dial,2,1.0,0.9,,,,test risk,0.67457097
+dial,2,1.0,0.9,,,,|theta - separate|,0.57025651
+dial,2,1.0,0.9,,,,|theta - pooled|,0.984852
+dial,2,1.0,0.95,,,,test risk,0.64467265
+dial,2,1.0,0.95,,,,|theta - separate|,0.61191968
+dial,2,1.0,0.95,,,,|theta - pooled|,0.93821027
+dial,2,1.0,0.99,,,,test risk,0.54180559
+dial,2,1.0,0.99,,,,|theta - separate|,0.71523601
+dial,2,1.0,0.99,,,,|theta - pooled|,0.75606701
+dial,2,1.0,0.999,,,,test risk,0.37994324
+dial,2,1.0,0.999,,,,|theta - separate|,1.0174189
+dial,2,1.0,0.999,,,,|theta - pooled|,0.29334329
+dial,2,1.0,,,,,"test risk, pooled",0.35125981
+dial,3,0.0,0.0,,,,test risk,0.70031284
+dial,3,0.0,0.0,,,,|theta - separate|,0
+dial,3,0.0,0.0,,,,|theta - pooled|,1.1612593
+dial,3,0.0,0.05,,,,test risk,0.69785719
+dial,3,0.0,0.05,,,,|theta - separate|,0.030252881
+dial,3,0.0,0.05,,,,|theta - pooled|,1.1476754
+dial,3,0.0,0.1,,,,test risk,0.69643384
+dial,3,0.0,0.1,,,,|theta - separate|,0.060155548
+dial,3,0.0,0.1,,,,|theta - pooled|,1.1366149
+dial,3,0.0,0.2,,,,test risk,0.69539224
+dial,3,0.0,0.2,,,,|theta - separate|,0.11554492
+dial,3,0.0,0.2,,,,|theta - pooled|,1.1159832
+dial,3,0.0,0.3,,,,test risk,0.69626585
+dial,3,0.0,0.3,,,,|theta - separate|,0.16610176
+dial,3,0.0,0.3,,,,|theta - pooled|,1.0968028
+dial,3,0.0,0.5,,,,test risk,0.70252821
+dial,3,0.0,0.5,,,,|theta - separate|,0.2592131
+dial,3,0.0,0.5,,,,|theta - pooled|,1.0609088
+dial,3,0.0,0.7,,,,test risk,0.71390667
+dial,3,0.0,0.7,,,,|theta - separate|,0.34991488
+dial,3,0.0,0.7,,,,|theta - pooled|,1.023616
+dial,3,0.0,0.8,,,,test risk,0.72108611
+dial,3,0.0,0.8,,,,|theta - separate|,0.39744528
+dial,3,0.0,0.8,,,,|theta - pooled|,0.99942154
+dial,3,0.0,0.9,,,,test risk,0.72826065
+dial,3,0.0,0.9,,,,|theta - separate|,0.45195736
+dial,3,0.0,0.9,,,,|theta - pooled|,0.95716528
+dial,3,0.0,0.95,,,,test risk,0.73127275
+dial,3,0.0,0.95,,,,|theta - separate|,0.49326526
+dial,3,0.0,0.95,,,,|theta - pooled|,0.90483727
+dial,3,0.0,0.99,,,,test risk,0.74710563
+dial,3,0.0,0.99,,,,|theta - separate|,0.62553774
+dial,3,0.0,0.99,,,,|theta - pooled|,0.7094514
+dial,3,0.0,0.999,,,,test risk,0.86241942
+dial,3,0.0,0.999,,,,|theta - separate|,0.95625899
+dial,3,0.0,0.999,,,,|theta - pooled|,0.26668363
+dial,3,0.0,,,,,"test risk, pooled",0.97678373
+dial,3,0.5,0.0,,,,test risk,0.69319935
+dial,3,0.5,0.0,,,,|theta - separate|,0
+dial,3,0.5,0.0,,,,|theta - pooled|,1.0464496
+dial,3,0.5,0.05,,,,test risk,0.6854245
+dial,3,0.5,0.05,,,,|theta - separate|,0.031561922
+dial,3,0.5,0.05,,,,|theta - pooled|,1.0314062
+dial,3,0.5,0.1,,,,test risk,0.67930549
+dial,3,0.5,0.1,,,,|theta - separate|,0.062339556
+dial,3,0.5,0.1,,,,|theta - pooled|,1.019188
+dial,3,0.5,0.2,,,,test risk,0.66918226
+dial,3,0.5,0.2,,,,|theta - separate|,0.11860711
+dial,3,0.5,0.2,,,,|theta - pooled|,0.99674428
+dial,3,0.5,0.3,,,,test risk,0.66119498
+dial,3,0.5,0.3,,,,|theta - separate|,0.16907148
+dial,3,0.5,0.3,,,,|theta - pooled|,0.97616032
+dial,3,0.5,0.5,,,,test risk,0.64951775
+dial,3,0.5,0.5,,,,|theta - separate|,0.2601355
+dial,3,0.5,0.5,,,,|theta - pooled|,0.93788315
+dial,3,0.5,0.7,,,,test risk,0.64087972
+dial,3,0.5,0.7,,,,|theta - separate|,0.34784129
+dial,3,0.5,0.7,,,,|theta - pooled|,0.89809302
+dial,3,0.5,0.8,,,,test risk,0.63585094
+dial,3,0.5,0.8,,,,|theta - separate|,0.39393855
+dial,3,0.5,0.8,,,,|theta - pooled|,0.87237621
+dial,3,0.5,0.9,,,,test risk,0.62574241
+dial,3,0.5,0.9,,,,|theta - separate|,0.44707514
+dial,3,0.5,0.9,,,,|theta - pooled|,0.82781539
+dial,3,0.5,0.95,,,,test risk,0.61210934
+dial,3,0.5,0.95,,,,|theta - separate|,0.48735801
+dial,3,0.5,0.95,,,,|theta - pooled|,0.7729988
+dial,3,0.5,0.99,,,,test risk,0.57733928
+dial,3,0.5,0.99,,,,|theta - separate|,0.61551775
+dial,3,0.5,0.99,,,,|theta - pooled|,0.57334001
+dial,3,0.5,0.999,,,,test risk,0.6016368
+dial,3,0.5,0.999,,,,|theta - separate|,0.90336744
+dial,3,0.5,0.999,,,,|theta - pooled|,0.19135537
+dial,3,0.5,,,,,"test risk, pooled",0.65404096
+dial,3,0.9,0.0,,,,test risk,0.76606485
+dial,3,0.9,0.0,,,,|theta - separate|,0
+dial,3,0.9,0.0,,,,|theta - pooled|,0.93850631
+dial,3,0.9,0.05,,,,test risk,0.75529946
+dial,3,0.9,0.05,,,,|theta - separate|,0.032884211
+dial,3,0.9,0.05,,,,|theta - pooled|,0.92116092
+dial,3,0.9,0.1,,,,test risk,0.74643111
+dial,3,0.9,0.1,,,,|theta - separate|,0.064907999
+dial,3,0.9,0.1,,,,|theta - pooled|,0.9067044
+dial,3,0.9,0.2,,,,test risk,0.73082437
+dial,3,0.9,0.2,,,,|theta - separate|,0.12352673
+dial,3,0.9,0.2,,,,|theta - pooled|,0.88036215
+dial,3,0.9,0.3,,,,test risk,0.71735723
+dial,3,0.9,0.3,,,,|theta - separate|,0.17605614
+dial,3,0.9,0.3,,,,|theta - pooled|,0.85653935
+dial,3,0.9,0.5,,,,test risk,0.69449005
+dial,3,0.9,0.5,,,,|theta - separate|,0.27014131
+dial,3,0.9,0.5,,,,|theta - pooled|,0.81324403
+dial,3,0.9,0.7,,,,test risk,0.67353927
+dial,3,0.9,0.7,,,,|theta - separate|,0.35913189
+dial,3,0.9,0.7,,,,|theta - pooled|,0.76980799
+dial,3,0.9,0.8,,,,test risk,0.66120094
+dial,3,0.9,0.8,,,,|theta - separate|,0.405067
+dial,3,0.9,0.8,,,,|theta - pooled|,0.74257632
+dial,3,0.9,0.9,,,,test risk,0.6411993
+dial,3,0.9,0.9,,,,|theta - separate|,0.45709187
+dial,3,0.9,0.9,,,,|theta - pooled|,0.69641452
+dial,3,0.9,0.95,,,,test risk,0.61855595
+dial,3,0.9,0.95,,,,|theta - separate|,0.49548727
+dial,3,0.9,0.95,,,,|theta - pooled|,0.64050463
+dial,3,0.9,0.99,,,,test risk,0.55576836
+dial,3,0.9,0.99,,,,|theta - separate|,0.61192533
+dial,3,0.9,0.99,,,,|theta - pooled|,0.4424546
+dial,3,0.9,0.999,,,,test risk,0.51637694
+dial,3,0.9,0.999,,,,|theta - separate|,0.84693108
+dial,3,0.9,0.999,,,,|theta - pooled|,0.11926295
+dial,3,0.9,,,,,"test risk, pooled",0.52278739
+dial,3,1.0,0.0,,,,test risk,0.81701301
+dial,3,1.0,0.0,,,,|theta - separate|,0
+dial,3,1.0,0.0,,,,|theta - pooled|,0.90688547
+dial,3,1.0,0.05,,,,test risk,0.806027
+dial,3,1.0,0.05,,,,|theta - separate|,0.033334811
+dial,3,1.0,0.05,,,,|theta - pooled|,0.88852867
+dial,3,1.0,0.1,,,,test risk,0.79689097
+dial,3,1.0,0.1,,,,|theta - separate|,0.06589201
+dial,3,1.0,0.1,,,,|theta - pooled|,0.87296914
+dial,3,1.0,0.2,,,,test risk,0.78065577
+dial,3,1.0,0.2,,,,|theta - separate|,0.12575367
+dial,3,1.0,0.2,,,,|theta - pooled|,0.84461205
+dial,3,1.0,0.3,,,,test risk,0.76648902
+dial,3,1.0,0.3,,,,|theta - separate|,0.17964142
+dial,3,1.0,0.3,,,,|theta - pooled|,0.81906609
+dial,3,1.0,0.5,,,,test risk,0.74214174
+dial,3,1.0,0.5,,,,|theta - separate|,0.27632206
+dial,3,1.0,0.5,,,,|theta - pooled|,0.77319301
+dial,3,1.0,0.7,,,,test risk,0.71965462
+dial,3,1.0,0.7,,,,|theta - separate|,0.3671232
+dial,3,1.0,0.7,,,,|theta - pooled|,0.72826237
+dial,3,1.0,0.8,,,,test risk,0.70651267
+dial,3,1.0,0.8,,,,|theta - separate|,0.41343939
+dial,3,1.0,0.8,,,,|theta - pooled|,0.70067125
+dial,3,1.0,0.9,,,,test risk,0.68567664
+dial,3,1.0,0.9,,,,|theta - separate|,0.4652246
+dial,3,1.0,0.9,,,,|theta - pooled|,0.65454726
+dial,3,1.0,0.95,,,,test risk,0.66257482
+dial,3,1.0,0.95,,,,|theta - separate|,0.50275749
+dial,3,1.0,0.95,,,,|theta - pooled|,0.59927177
+dial,3,1.0,0.99,,,,test risk,0.59797653
+dial,3,1.0,0.99,,,,|theta - separate|,0.61290952
+dial,3,1.0,0.99,,,,|theta - pooled|,0.40661013
+dial,3,1.0,0.999,,,,test risk,0.54646458
+dial,3,1.0,0.999,,,,|theta - separate|,0.82717882
+dial,3,1.0,0.999,,,,|theta - pooled|,0.10390346
+dial,3,1.0,,,,,"test risk, pooled",0.54286593
+dial,4,0.0,0.0,,,,test risk,0.72555455
+dial,4,0.0,0.0,,,,|theta - separate|,0
+dial,4,0.0,0.0,,,,|theta - pooled|,1.3512307
+dial,4,0.0,0.05,,,,test risk,0.72698373
+dial,4,0.0,0.05,,,,|theta - separate|,0.035063976
+dial,4,0.0,0.05,,,,|theta - pooled|,1.3342338
+dial,4,0.0,0.1,,,,test risk,0.72930496
+dial,4,0.0,0.1,,,,|theta - separate|,0.070133107
+dial,4,0.0,0.1,,,,|theta - pooled|,1.319287
+dial,4,0.0,0.2,,,,test risk,0.73603326
+dial,4,0.0,0.2,,,,|theta - separate|,0.13670616
+dial,4,0.0,0.2,,,,|theta - pooled|,1.2908168
+dial,4,0.0,0.3,,,,test risk,0.74517961
+dial,4,0.0,0.3,,,,|theta - separate|,0.19971007
+dial,4,0.0,0.3,,,,|theta - pooled|,1.2637776
+dial,4,0.0,0.5,,,,test risk,0.77046599
+dial,4,0.0,0.5,,,,|theta - separate|,0.32191523
+dial,4,0.0,0.5,,,,|theta - pooled|,1.2123805
+dial,4,0.0,0.7,,,,test risk,0.80652896
+dial,4,0.0,0.7,,,,|theta - separate|,0.44786075
+dial,4,0.0,0.7,,,,|theta - pooled|,1.1604071
+dial,4,0.0,0.8,,,,test risk,0.8296729
+dial,4,0.0,0.8,,,,|theta - separate|,0.51541066
+dial,4,0.0,0.8,,,,|theta - pooled|,1.1290151
+dial,4,0.0,0.9,,,,test risk,0.85772457
+dial,4,0.0,0.9,,,,|theta - separate|,0.59095046
+dial,4,0.0,0.9,,,,|theta - pooled|,1.0776505
+dial,4,0.0,0.95,,,,test risk,0.87656014
+dial,4,0.0,0.95,,,,|theta - separate|,0.64178385
+dial,4,0.0,0.95,,,,|theta - pooled|,1.015343
+dial,4,0.0,0.99,,,,test risk,0.9303388
+dial,4,0.0,0.99,,,,|theta - separate|,0.78142495
+dial,4,0.0,0.99,,,,|theta - pooled|,0.7740253
+dial,4,0.0,0.999,,,,test risk,1.1382833
+dial,4,0.0,0.999,,,,|theta - separate|,1.1513104
+dial,4,0.0,0.999,,,,|theta - pooled|,0.25696048
+dial,4,0.0,,,,,"test risk, pooled",1.2884574
+dial,4,0.5,0.0,,,,test risk,0.80438674
+dial,4,0.5,0.0,,,,|theta - separate|,0
+dial,4,0.5,0.0,,,,|theta - pooled|,1.1508382
+dial,4,0.5,0.05,,,,test risk,0.79657863
+dial,4,0.5,0.05,,,,|theta - separate|,0.034679798
+dial,4,0.5,0.05,,,,|theta - pooled|,1.129891
+dial,4,0.5,0.1,,,,test risk,0.78995338
+dial,4,0.5,0.1,,,,|theta - separate|,0.069523326
+dial,4,0.5,0.1,,,,|theta - pooled|,1.1105273
+dial,4,0.5,0.2,,,,test risk,0.77868636
+dial,4,0.5,0.2,,,,|theta - separate|,0.13761041
+dial,4,0.5,0.2,,,,|theta - pooled|,1.0728603
+dial,4,0.5,0.3,,,,test risk,0.76997279
+dial,4,0.5,0.3,,,,|theta - separate|,0.20433194
+dial,4,0.5,0.3,,,,|theta - pooled|,1.0364591
+dial,4,0.5,0.5,,,,test risk,0.76027933
+dial,4,0.5,0.5,,,,|theta - separate|,0.33846877
+dial,4,0.5,0.5,,,,|theta - pooled|,0.96715747
+dial,4,0.5,0.7,,,,test risk,0.76167049
+dial,4,0.5,0.7,,,,|theta - separate|,0.47990972
+dial,4,0.5,0.7,,,,|theta - pooled|,0.90108578
+dial,4,0.5,0.8,,,,test risk,0.76660802
+dial,4,0.5,0.8,,,,|theta - separate|,0.55569563
+dial,4,0.5,0.8,,,,|theta - pooled|,0.86585886
+dial,4,0.5,0.9,,,,test risk,0.77298194
+dial,4,0.5,0.9,,,,|theta - separate|,0.6382185
+dial,4,0.5,0.9,,,,|theta - pooled|,0.81600593
+dial,4,0.5,0.95,,,,test risk,0.7744784
+dial,4,0.5,0.95,,,,|theta - separate|,0.68864188
+dial,4,0.5,0.95,,,,|theta - pooled|,0.76154873
+dial,4,0.5,0.99,,,,test risk,0.77695561
+dial,4,0.5,0.99,,,,|theta - separate|,0.79253872
+dial,4,0.5,0.99,,,,|theta - pooled|,0.56422625
+dial,4,0.5,0.999,,,,test risk,0.85537143
+dial,4,0.5,0.999,,,,|theta - separate|,1.0299209
+dial,4,0.5,0.999,,,,|theta - pooled|,0.17129081
+dial,4,0.5,,,,,"test risk, pooled",0.92146229
+dial,4,0.9,0.0,,,,test risk,0.88209786
+dial,4,0.9,0.0,,,,|theta - separate|,0
+dial,4,0.9,0.0,,,,|theta - pooled|,1.0678623
+dial,4,0.9,0.05,,,,test risk,0.86789341
+dial,4,0.9,0.05,,,,|theta - separate|,0.036030638
+dial,4,0.9,0.05,,,,|theta - pooled|,1.0455107
+dial,4,0.9,0.1,,,,test risk,0.85567555
+dial,4,0.9,0.1,,,,|theta - separate|,0.071581542
+dial,4,0.9,0.1,,,,|theta - pooled|,1.0255047
+dial,4,0.9,0.2,,,,test risk,0.83322305
+dial,4,0.9,0.2,,,,|theta - separate|,0.1398061
+dial,4,0.9,0.2,,,,|theta - pooled|,0.98698374
+dial,4,0.9,0.3,,,,test risk,0.81309703
+dial,4,0.9,0.3,,,,|theta - separate|,0.20521663
+dial,4,0.9,0.3,,,,|theta - pooled|,0.9500931
+dial,4,0.9,0.5,,,,test risk,0.77890847
+dial,4,0.9,0.5,,,,|theta - separate|,0.33364097
+dial,4,0.9,0.5,,,,|theta - pooled|,0.8802684
+dial,4,0.9,0.7,,,,test risk,0.75127635
+dial,4,0.9,0.7,,,,|theta - separate|,0.46665889
+dial,4,0.9,0.7,,,,|theta - pooled|,0.81345641
+dial,4,0.9,0.8,,,,test risk,0.73815008
+dial,4,0.9,0.8,,,,|theta - separate|,0.53757339
+dial,4,0.9,0.8,,,,|theta - pooled|,0.77740519
+dial,4,0.9,0.9,,,,test risk,0.71978011
+dial,4,0.9,0.9,,,,|theta - separate|,0.6152234
+dial,4,0.9,0.9,,,,|theta - pooled|,0.7259258
+dial,4,0.9,0.95,,,,test risk,0.69948857
+dial,4,0.9,0.95,,,,|theta - separate|,0.66398749
+dial,4,0.9,0.95,,,,|theta - pooled|,0.67025194
+dial,4,0.9,0.99,,,,test risk,0.64105214
+dial,4,0.9,0.99,,,,|theta - separate|,0.76774736
+dial,4,0.9,0.99,,,,|theta - pooled|,0.48076472
+dial,4,0.9,0.999,,,,test risk,0.59842344
+dial,4,0.9,0.999,,,,|theta - separate|,0.9727074
+dial,4,0.9,0.999,,,,|theta - pooled|,0.14169579
+dial,4,0.9,,,,,"test risk, pooled",0.60281677
+dial,4,1.0,0.0,,,,test risk,0.90762788
+dial,4,1.0,0.0,,,,|theta - separate|,0
+dial,4,1.0,0.0,,,,|theta - pooled|,1.0884527
+dial,4,1.0,0.05,,,,test risk,0.8922383
+dial,4,1.0,0.05,,,,|theta - separate|,0.037024549
+dial,4,1.0,0.05,,,,|theta - pooled|,1.0670335
+dial,4,1.0,0.1,,,,test risk,0.87927419
+dial,4,1.0,0.1,,,,|theta - separate|,0.073115799
+dial,4,1.0,0.1,,,,|theta - pooled|,1.0486507
+dial,4,1.0,0.2,,,,test risk,0.85536314
+dial,4,1.0,0.2,,,,|theta - separate|,0.14095795
+dial,4,1.0,0.2,,,,|theta - pooled|,1.0138713
+dial,4,1.0,0.3,,,,test risk,0.83358214
+dial,4,1.0,0.3,,,,|theta - separate|,0.20428641
+dial,4,1.0,0.3,,,,|theta - pooled|,0.98111774
+dial,4,1.0,0.5,,,,test risk,0.79472346
+dial,4,1.0,0.5,,,,|theta - separate|,0.32482179
+dial,4,1.0,0.5,,,,|theta - pooled|,0.91979128
+dial,4,1.0,0.7,,,,test risk,0.75929974
+dial,4,1.0,0.7,,,,|theta - separate|,0.44665118
+dial,4,1.0,0.7,,,,|theta - pooled|,0.86008421
+dial,4,1.0,0.8,,,,test risk,0.74019975
+dial,4,1.0,0.8,,,,|theta - separate|,0.51126673
+dial,4,1.0,0.8,,,,|theta - pooled|,0.82610222
+dial,4,1.0,0.9,,,,test risk,0.71255977
+dial,4,1.0,0.9,,,,|theta - separate|,0.58302461
+dial,4,1.0,0.9,,,,|theta - pooled|,0.77428996
+dial,4,1.0,0.95,,,,test risk,0.6835226
+dial,4,1.0,0.95,,,,|theta - separate|,0.63076686
+dial,4,1.0,0.95,,,,|theta - pooled|,0.71583058
+dial,4,1.0,0.99,,,,test risk,0.60157756
+dial,4,1.0,0.99,,,,|theta - separate|,0.74687172
+dial,4,1.0,0.99,,,,|theta - pooled|,0.51631223
+dial,4,1.0,0.999,,,,test risk,0.52142874
+dial,4,1.0,0.999,,,,|theta - separate|,0.97879223
+dial,4,1.0,0.999,,,,|theta - pooled|,0.16165349
+dial,4,1.0,,,,,"test risk, pooled",0.51271813
+dial,5,0.0,0.0,,,,test risk,0.79011204
+dial,5,0.0,0.0,,,,|theta - separate|,0
+dial,5,0.0,0.0,,,,|theta - pooled|,1.2624875
+dial,5,0.0,0.05,,,,test risk,0.78544751
+dial,5,0.0,0.05,,,,|theta - separate|,0.035567149
+dial,5,0.0,0.05,,,,|theta - pooled|,1.2438435
+dial,5,0.0,0.1,,,,test risk,0.78198035
+dial,5,0.0,0.1,,,,|theta - separate|,0.070861075
+dial,5,0.0,0.1,,,,|theta - pooled|,1.2275157
+dial,5,0.0,0.2,,,,test risk,0.7770839
+dial,5,0.0,0.2,,,,|theta - separate|,0.13771721
+dial,5,0.0,0.2,,,,|theta - pooled|,1.1960986
+dial,5,0.0,0.3,,,,test risk,0.77455337
+dial,5,0.0,0.3,,,,|theta - separate|,0.20096285
+dial,5,0.0,0.3,,,,|theta - pooled|,1.1658222
+dial,5,0.0,0.5,,,,test risk,0.77626331
+dial,5,0.0,0.5,,,,|theta - separate|,0.32439516
+dial,5,0.0,0.5,,,,|theta - pooled|,1.1069351
+dial,5,0.0,0.7,,,,test risk,0.78833933
+dial,5,0.0,0.7,,,,|theta - separate|,0.45381102
+dial,5,0.0,0.7,,,,|theta - pooled|,1.0456069
+dial,5,0.0,0.8,,,,test risk,0.7993372
+dial,5,0.0,0.8,,,,|theta - separate|,0.52454844
+dial,5,0.0,0.8,,,,|theta - pooled|,1.0080976
+dial,5,0.0,0.9,,,,test risk,0.81511785
+dial,5,0.0,0.9,,,,|theta - separate|,0.60540908
+dial,5,0.0,0.9,,,,|theta - pooled|,0.94739682
+dial,5,0.0,0.95,,,,test risk,0.82788136
+dial,5,0.0,0.95,,,,|theta - separate|,0.66179995
+dial,5,0.0,0.95,,,,|theta - pooled|,0.87620951
+dial,5,0.0,0.99,,,,test risk,0.87833982
+dial,5,0.0,0.99,,,,|theta - separate|,0.81310053
+dial,5,0.0,0.99,,,,|theta - pooled|,0.62604881
+dial,5,0.0,0.999,,,,test risk,1.052567
+dial,5,0.0,0.999,,,,|theta - separate|,1.124927
+dial,5,0.0,0.999,,,,|theta - pooled|,0.18606411
+dial,5,0.0,,,,,"test risk, pooled",1.1537025
+dial,5,0.5,0.0,,,,test risk,0.82163642
+dial,5,0.5,0.0,,,,|theta - separate|,0
+dial,5,0.5,0.0,,,,|theta - pooled|,1.2264996
+dial,5,0.5,0.05,,,,test risk,0.80768121
+dial,5,0.5,0.05,,,,|theta - separate|,0.045510563
+dial,5,0.5,0.05,,,,|theta - pooled|,1.2002517
+dial,5,0.5,0.1,,,,test risk,0.7965758
+dial,5,0.5,0.1,,,,|theta - separate|,0.089690426
+dial,5,0.5,0.1,,,,|theta - pooled|,1.1779814
+dial,5,0.5,0.2,,,,test risk,0.77817636
+dial,5,0.5,0.2,,,,|theta - separate|,0.17111347
+dial,5,0.5,0.2,,,,|theta - pooled|,1.1368798
+dial,5,0.5,0.3,,,,test risk,0.76372705
+dial,5,0.5,0.3,,,,|theta - separate|,0.24502216
+dial,5,0.5,0.3,,,,|theta - pooled|,1.0991497
+dial,5,0.5,0.5,,,,test risk,0.74361429
+dial,5,0.5,0.5,,,,|theta - separate|,0.38041368
+dial,5,0.5,0.5,,,,|theta - pooled|,1.0297448
+dial,5,0.5,0.7,,,,test risk,0.73246798
+dial,5,0.5,0.7,,,,|theta - separate|,0.51225643
+dial,5,0.5,0.7,,,,|theta - pooled|,0.96099631
+dial,5,0.5,0.8,,,,test risk,0.72889298
+dial,5,0.5,0.8,,,,|theta - separate|,0.5814309
+dial,5,0.5,0.8,,,,|theta - pooled|,0.91970326
+dial,5,0.5,0.9,,,,test risk,0.72328513
+dial,5,0.5,0.9,,,,|theta - separate|,0.65962664
+dial,5,0.5,0.9,,,,|theta - pooled|,0.85317297
+dial,5,0.5,0.95,,,,test risk,0.71572315
+dial,5,0.5,0.95,,,,|theta - separate|,0.71519653
+dial,5,0.5,0.95,,,,|theta - pooled|,0.7760655
+dial,5,0.5,0.99,,,,test risk,0.71141612
+dial,5,0.5,0.99,,,,|theta - separate|,0.86475406
+dial,5,0.5,0.99,,,,|theta - pooled|,0.52065672
+dial,5,0.5,0.999,,,,test risk,0.79243162
+dial,5,0.5,0.999,,,,|theta - separate|,1.1282069
+dial,5,0.5,0.999,,,,|theta - pooled|,0.13923711
+dial,5,0.5,,,,,"test risk, pooled",0.84492585
+dial,5,0.9,0.0,,,,test risk,0.86747817
+dial,5,0.9,0.0,,,,|theta - separate|,0
+dial,5,0.9,0.0,,,,|theta - pooled|,1.0394403
+dial,5,0.9,0.05,,,,test risk,0.850784
+dial,5,0.9,0.05,,,,|theta - separate|,0.043752549
+dial,5,0.9,0.05,,,,|theta - pooled|,1.0118309
+dial,5,0.9,0.1,,,,test risk,0.83704145
+dial,5,0.9,0.1,,,,|theta - separate|,0.085979874
+dial,5,0.9,0.1,,,,|theta - pooled|,0.98831954
+dial,5,0.9,0.2,,,,test risk,0.81317703
+dial,5,0.9,0.2,,,,|theta - separate|,0.16355436
+dial,5,0.9,0.2,,,,|theta - pooled|,0.94525408
+dial,5,0.9,0.3,,,,test risk,0.79297718
+dial,5,0.9,0.3,,,,|theta - separate|,0.23360741
+dial,5,0.9,0.3,,,,|theta - pooled|,0.90613402
+dial,5,0.9,0.5,,,,test risk,0.76015011
+dial,5,0.9,0.5,,,,|theta - separate|,0.36064387
+dial,5,0.9,0.5,,,,|theta - pooled|,0.83542825
+dial,5,0.9,0.7,,,,test risk,0.73348141
+dial,5,0.9,0.7,,,,|theta - separate|,0.48230936
+dial,5,0.9,0.7,,,,|theta - pooled|,0.76780812
+dial,5,0.9,0.8,,,,test risk,0.72009759
+dial,5,0.9,0.8,,,,|theta - separate|,0.54518541
+dial,5,0.9,0.8,,,,|theta - pooled|,0.72884997
+dial,5,0.9,0.9,,,,test risk,0.70106763
+dial,5,0.9,0.9,,,,|theta - separate|,0.61513586
+dial,5,0.9,0.9,,,,|theta - pooled|,0.66832996
+dial,5,0.9,0.95,,,,test risk,0.68154601
+dial,5,0.9,0.95,,,,|theta - separate|,0.66341156
+dial,5,0.9,0.95,,,,|theta - pooled|,0.59996452
+dial,5,0.9,0.99,,,,test risk,0.63873757
+dial,5,0.9,0.99,,,,|theta - separate|,0.78469268
+dial,5,0.9,0.99,,,,|theta - pooled|,0.3821053
+dial,5,0.9,0.999,,,,test risk,0.63320428
+dial,5,0.9,0.999,,,,|theta - separate|,0.97618184
+dial,5,0.9,0.999,,,,|theta - pooled|,0.092512751
+dial,5,0.9,,,,,"test risk, pooled",0.64319025
+dial,5,1.0,0.0,,,,test risk,0.88753121
+dial,5,1.0,0.0,,,,|theta - separate|,0
+dial,5,1.0,0.0,,,,|theta - pooled|,0.90978975
+dial,5,1.0,0.05,,,,test risk,0.87210796
+dial,5,1.0,0.05,,,,|theta - separate|,0.03925479
+dial,5,1.0,0.05,,,,|theta - pooled|,0.88399528
+dial,5,1.0,0.1,,,,test risk,0.8591534
+dial,5,1.0,0.1,,,,|theta - separate|,0.077138118
+dial,5,1.0,0.1,,,,|theta - pooled|,0.86173311
+dial,5,1.0,0.2,,,,test risk,0.83614666
+dial,5,1.0,0.2,,,,|theta - separate|,0.14705636
+dial,5,1.0,0.2,,,,|theta - pooled|,0.82070929
+dial,5,1.0,0.3,,,,test risk,0.81608603
+dial,5,1.0,0.3,,,,|theta - separate|,0.2106661
+dial,5,1.0,0.3,,,,|theta - pooled|,0.78318698
+dial,5,1.0,0.5,,,,test risk,0.78205701
+dial,5,1.0,0.5,,,,|theta - separate|,0.32731661
+dial,5,1.0,0.5,,,,|theta - pooled|,0.71504879
+dial,5,1.0,0.7,,,,test risk,0.75278081
+dial,5,1.0,0.7,,,,|theta - separate|,0.44039229
+dial,5,1.0,0.7,,,,|theta - pooled|,0.65074279
+dial,5,1.0,0.8,,,,test risk,0.73771541
+dial,5,1.0,0.8,,,,|theta - separate|,0.49903275
+dial,5,1.0,0.8,,,,|theta - pooled|,0.61503657
+dial,5,1.0,0.9,,,,test risk,0.71686687
+dial,5,1.0,0.9,,,,|theta - separate|,0.56366623
+dial,5,1.0,0.9,,,,|theta - pooled|,0.56189355
+dial,5,1.0,0.95,,,,test risk,0.69614733
+dial,5,1.0,0.95,,,,|theta - separate|,0.60663978
+dial,5,1.0,0.95,,,,|theta - pooled|,0.50355312
+dial,5,1.0,0.99,,,,test risk,0.64592643
+dial,5,1.0,0.99,,,,|theta - separate|,0.70626877
+dial,5,1.0,0.99,,,,|theta - pooled|,0.32078505
+dial,5,1.0,0.999,,,,test risk,0.61376452
+dial,5,1.0,0.999,,,,|theta - separate|,0.85859635
+dial,5,1.0,0.999,,,,|theta - pooled|,0.080108213
+dial,5,1.0,,,,,"test risk, pooled",0.61162542
+dial,6,0.0,0.0,,,,test risk,0.82639646
+dial,6,0.0,0.0,,,,|theta - separate|,0
+dial,6,0.0,0.0,,,,|theta - pooled|,1.8933115
+dial,6,0.0,0.05,,,,test risk,0.82912183
+dial,6,0.0,0.05,,,,|theta - separate|,0.046483485
+dial,6,0.0,0.05,,,,|theta - pooled|,1.870524
+dial,6,0.0,0.1,,,,test risk,0.83363889
+dial,6,0.0,0.1,,,,|theta - separate|,0.09275952
+dial,6,0.0,0.1,,,,|theta - pooled|,1.8501867
+dial,6,0.0,0.2,,,,test risk,0.84752857
+dial,6,0.0,0.2,,,,|theta - separate|,0.18157528
+dial,6,0.0,0.2,,,,|theta - pooled|,1.8106342
+dial,6,0.0,0.3,,,,test risk,0.86725364
+dial,6,0.0,0.3,,,,|theta - separate|,0.26718586
+dial,6,0.0,0.3,,,,|theta - pooled|,1.7719936
+dial,6,0.0,0.5,,,,test risk,0.92393609
+dial,6,0.0,0.5,,,,|theta - separate|,0.43920502
+dial,6,0.0,0.5,,,,|theta - pooled|,1.6955366
+dial,6,0.0,0.7,,,,test risk,1.0081614
+dial,6,0.0,0.7,,,,|theta - separate|,0.62745353
+dial,6,0.0,0.7,,,,|theta - pooled|,1.6157362
+dial,6,0.0,0.8,,,,test risk,1.0639978
+dial,6,0.0,0.8,,,,|theta - separate|,0.73378096
+dial,6,0.0,0.8,,,,|theta - pooled|,1.5688245
+dial,6,0.0,0.9,,,,test risk,1.132268
+dial,6,0.0,0.9,,,,|theta - separate|,0.85610398
+dial,6,0.0,0.9,,,,|theta - pooled|,1.497646
+dial,6,0.0,0.95,,,,test risk,1.1751993
+dial,6,0.0,0.95,,,,|theta - separate|,0.93664586
+dial,6,0.0,0.95,,,,|theta - pooled|,1.4177533
+dial,6,0.0,0.99,,,,test risk,1.2689324
+dial,6,0.0,0.99,,,,|theta - separate|,1.1220748
+dial,6,0.0,0.99,,,,|theta - pooled|,1.1315886
+dial,6,0.0,0.999,,,,test risk,1.6167305
+dial,6,0.0,0.999,,,,|theta - separate|,1.56873
+dial,6,0.0,0.999,,,,|theta - pooled|,0.46451794
+dial,6,0.0,,,,,"test risk, pooled",1.9732624
+dial,6,0.5,0.0,,,,test risk,0.9467209
+dial,6,0.5,0.0,,,,|theta - separate|,0
+dial,6,0.5,0.0,,,,|theta - pooled|,1.5934392
+dial,6,0.5,0.05,,,,test risk,0.93799299
+dial,6,0.5,0.05,,,,|theta - separate|,0.041928768
+dial,6,0.5,0.05,,,,|theta - pooled|,1.5688742
+dial,6,0.5,0.1,,,,test risk,0.93062516
+dial,6,0.5,0.1,,,,|theta - separate|,0.083980288
+dial,6,0.5,0.1,,,,|theta - pooled|,1.5459303
+dial,6,0.5,0.2,,,,test risk,0.91930863
+dial,6,0.5,0.2,,,,|theta - separate|,0.16683039
+dial,6,0.5,0.2,,,,|theta - pooled|,1.5003645
+dial,6,0.5,0.3,,,,test risk,0.91234527
+dial,6,0.5,0.3,,,,|theta - separate|,0.24960972
+dial,6,0.5,0.3,,,,|theta - pooled|,1.4548477
+dial,6,0.5,0.5,,,,test risk,0.91207037
+dial,6,0.5,0.5,,,,|theta - separate|,0.42300068
+dial,6,0.5,0.5,,,,|theta - pooled|,1.3631294
+dial,6,0.5,0.7,,,,test risk,0.93389905
+dial,6,0.5,0.7,,,,|theta - separate|,0.61837791
+dial,6,0.5,0.7,,,,|theta - pooled|,1.2684301
+dial,6,0.5,0.8,,,,test risk,0.95503132
+dial,6,0.5,0.8,,,,|theta - separate|,0.72915365
+dial,6,0.5,0.8,,,,|theta - pooled|,1.2156224
+dial,6,0.5,0.9,,,,test risk,0.98217524
+dial,6,0.5,0.9,,,,|theta - separate|,0.85488994
+dial,6,0.5,0.9,,,,|theta - pooled|,1.1413694
+dial,6,0.5,0.95,,,,test risk,0.99499243
+dial,6,0.5,0.95,,,,|theta - separate|,0.93385235
+dial,6,0.5,0.95,,,,|theta - pooled|,1.0631248
+dial,6,0.5,0.99,,,,test risk,1.0150484
+dial,6,0.5,0.99,,,,|theta - separate|,1.0926974
+dial,6,0.5,0.99,,,,|theta - pooled|,0.80165108
+dial,6,0.5,0.999,,,,test risk,1.1748416
+dial,6,0.5,0.999,,,,|theta - separate|,1.4070803
+dial,6,0.5,0.999,,,,|theta - pooled|,0.30286732
+dial,6,0.5,,,,,"test risk, pooled",1.3401383
+dial,6,0.9,0.0,,,,test risk,1.0508109
+dial,6,0.9,0.0,,,,|theta - separate|,0
+dial,6,0.9,0.0,,,,|theta - pooled|,1.2115436
+dial,6,0.9,0.05,,,,test risk,1.0357435
+dial,6,0.9,0.05,,,,|theta - separate|,0.037978383
+dial,6,0.9,0.05,,,,|theta - pooled|,1.1876554
+dial,6,0.9,0.1,,,,test risk,1.022265
+dial,6,0.9,0.1,,,,|theta - separate|,0.0758077
+dial,6,0.9,0.1,,,,|theta - pooled|,1.1654683
+dial,6,0.9,0.2,,,,test risk,0.99764721
+dial,6,0.9,0.2,,,,|theta - separate|,0.14925983
+dial,6,0.9,0.2,,,,|theta - pooled|,1.1219811
+dial,6,0.9,0.3,,,,test risk,0.97581168
+dial,6,0.9,0.3,,,,|theta - separate|,0.22111451
+dial,6,0.9,0.3,,,,|theta - pooled|,1.0792053
+dial,6,0.9,0.5,,,,test risk,0.93980317
+dial,6,0.9,0.5,,,,|theta - separate|,0.36725705
+dial,6,0.9,0.5,,,,|theta - pooled|,0.99454016
+dial,6,0.9,0.7,,,,test risk,0.91379829
+dial,6,0.9,0.7,,,,|theta - separate|,0.52659035
+dial,6,0.9,0.7,,,,|theta - pooled|,0.90866004
+dial,6,0.9,0.8,,,,test risk,0.90356214
+dial,6,0.9,0.8,,,,|theta - separate|,0.61507394
+dial,6,0.9,0.8,,,,|theta - pooled|,0.86115656
+dial,6,0.9,0.9,,,,test risk,0.88983083
+dial,6,0.9,0.9,,,,|theta - separate|,0.71448016
+dial,6,0.9,0.9,,,,|theta - pooled|,0.79444634
+dial,6,0.9,0.95,,,,test risk,0.87242523
+dial,6,0.9,0.95,,,,|theta - separate|,0.77702842
+dial,6,0.9,0.95,,,,|theta - pooled|,0.72436586
+dial,6,0.9,0.99,,,,test risk,0.82191305
+dial,6,0.9,0.99,,,,|theta - separate|,0.90357985
+dial,6,0.9,0.99,,,,|theta - pooled|,0.49664967
+dial,6,0.9,0.999,,,,test risk,0.81222923
+dial,6,0.9,0.999,,,,|theta - separate|,1.1214725
+dial,6,0.9,0.999,,,,|theta - pooled|,0.14510067
+dial,6,0.9,,,,,"test risk, pooled",0.83704338
+dial,6,1.0,0.0,,,,test risk,1.0800961
+dial,6,1.0,0.0,,,,|theta - separate|,0
+dial,6,1.0,0.0,,,,|theta - pooled|,1.0498686
+dial,6,1.0,0.05,,,,test risk,1.0646201
+dial,6,1.0,0.05,,,,|theta - separate|,0.036961409
+dial,6,1.0,0.05,,,,|theta - pooled|,1.0275192
+dial,6,1.0,0.1,,,,test risk,1.0510294
+dial,6,1.0,0.1,,,,|theta - separate|,0.073439996
+dial,6,1.0,0.1,,,,|theta - pooled|,1.007484
+dial,6,1.0,0.2,,,,test risk,1.0259462
+dial,6,1.0,0.2,,,,|theta - separate|,0.14243704
+dial,6,1.0,0.2,,,,|theta - pooled|,0.96941959
+dial,6,1.0,0.3,,,,test risk,1.0030921
+dial,6,1.0,0.3,,,,|theta - separate|,0.20730926
+dial,6,1.0,0.3,,,,|theta - pooled|,0.9333873
+dial,6,1.0,0.5,,,,test risk,0.96224694
+dial,6,1.0,0.5,,,,|theta - separate|,0.33191416
+dial,6,1.0,0.5,,,,|theta - pooled|,0.8652609
+dial,6,1.0,0.7,,,,test risk,0.92515188
+dial,6,1.0,0.7,,,,|theta - separate|,0.45935142
+dial,6,1.0,0.7,,,,|theta - pooled|,0.79836787
+dial,6,1.0,0.8,,,,test risk,0.9055715
+dial,6,1.0,0.8,,,,|theta - separate|,0.5275791
+dial,6,1.0,0.8,,,,|theta - pooled|,0.76069055
+dial,6,1.0,0.9,,,,test risk,0.87829881
+dial,6,1.0,0.9,,,,|theta - separate|,0.60354869
+dial,6,1.0,0.9,,,,|theta - pooled|,0.70486313
+dial,6,1.0,0.95,,,,test risk,0.85078271
+dial,6,1.0,0.95,,,,|theta - separate|,0.65317956
+dial,6,1.0,0.95,,,,|theta - pooled|,0.64364876
+dial,6,1.0,0.99,,,,test risk,0.77778413
+dial,6,1.0,0.99,,,,|theta - separate|,0.76580501
+dial,6,1.0,0.99,,,,|theta - pooled|,0.44191399
+dial,6,1.0,0.999,,,,test risk,0.71778392
+dial,6,1.0,0.999,,,,|theta - separate|,0.96777966
+dial,6,1.0,0.999,,,,|theta - pooled|,0.12364209
+dial,6,1.0,,,,,"test risk, pooled",0.71268813
+dial,7,0.0,0.0,,,,test risk,0.82606849
+dial,7,0.0,0.0,,,,|theta - separate|,0
+dial,7,0.0,0.0,,,,|theta - pooled|,1.3195569
+dial,7,0.0,0.05,,,,test risk,0.83007506
+dial,7,0.0,0.05,,,,|theta - separate|,0.041241584
+dial,7,0.0,0.05,,,,|theta - pooled|,1.2962494
+dial,7,0.0,0.1,,,,test risk,0.83480101
+dial,7,0.0,0.1,,,,|theta - separate|,0.081845606
+dial,7,0.0,0.1,,,,|theta - pooled|,1.2754905
+dial,7,0.0,0.2,,,,test risk,0.84648469
+dial,7,0.0,0.2,,,,|theta - separate|,0.15938721
+dial,7,0.0,0.2,,,,|theta - pooled|,1.2362129
+dial,7,0.0,0.3,,,,test risk,0.86087787
+dial,7,0.0,0.3,,,,|theta - separate|,0.2333313
+dial,7,0.0,0.3,,,,|theta - pooled|,1.1994223
+dial,7,0.0,0.5,,,,test risk,0.89804657
+dial,7,0.0,0.5,,,,|theta - separate|,0.37709645
+dial,7,0.0,0.5,,,,|theta - pooled|,1.1319631
+dial,7,0.0,0.7,,,,test risk,0.9488032
+dial,7,0.0,0.7,,,,|theta - separate|,0.52345914
+dial,7,0.0,0.7,,,,|theta - pooled|,1.0697043
+dial,7,0.0,0.8,,,,test risk,0.9809888
+dial,7,0.0,0.8,,,,|theta - separate|,0.6003053
+dial,7,0.0,0.8,,,,|theta - pooled|,1.0363621
+dial,7,0.0,0.9,,,,test risk,1.020648
+dial,7,0.0,0.9,,,,|theta - separate|,0.68324315
+dial,7,0.0,0.9,,,,|theta - pooled|,0.98733536
+dial,7,0.0,0.95,,,,test risk,1.0485011
+dial,7,0.0,0.95,,,,|theta - separate|,0.73416205
+dial,7,0.0,0.95,,,,|theta - pooled|,0.93117345
+dial,7,0.0,0.99,,,,test risk,1.1216043
+dial,7,0.0,0.99,,,,|theta - separate|,0.84697972
+dial,7,0.0,0.99,,,,|theta - pooled|,0.71534566
+dial,7,0.0,0.999,,,,test risk,1.3521676
+dial,7,0.0,0.999,,,,|theta - separate|,1.145738
+dial,7,0.0,0.999,,,,|theta - pooled|,0.24182408
+dial,7,0.0,,,,,"test risk, pooled",1.5116914
+dial,7,0.5,0.0,,,,test risk,0.88199728
+dial,7,0.5,0.0,,,,|theta - separate|,0
+dial,7,0.5,0.0,,,,|theta - pooled|,1.2015399
+dial,7,0.5,0.05,,,,test risk,0.87620982
+dial,7,0.5,0.05,,,,|theta - separate|,0.041288235
+dial,7,0.5,0.05,,,,|theta - pooled|,1.1794549
+dial,7,0.5,0.1,,,,test risk,0.87259299
+dial,7,0.5,0.1,,,,|theta - separate|,0.081481741
+dial,7,0.5,0.1,,,,|theta - pooled|,1.1608558
+dial,7,0.5,0.2,,,,test risk,0.86784493
+dial,7,0.5,0.2,,,,|theta - separate|,0.15571783
+dial,7,0.5,0.2,,,,|theta - pooled|,1.1267079
+dial,7,0.5,0.3,,,,test risk,0.86559415
+dial,7,0.5,0.3,,,,|theta - separate|,0.22314116
+dial,7,0.5,0.3,,,,|theta - pooled|,1.0956426
+dial,7,0.5,0.5,,,,test risk,0.86646913
+dial,7,0.5,0.5,,,,|theta - separate|,0.34623593
+dial,7,0.5,0.5,,,,|theta - pooled|,1.0394584
+dial,7,0.5,0.7,,,,test risk,0.87220739
+dial,7,0.5,0.7,,,,|theta - separate|,0.46489362
+dial,7,0.5,0.7,,,,|theta - pooled|,0.98529621
+dial,7,0.5,0.8,,,,test risk,0.87515432
+dial,7,0.5,0.8,,,,|theta - separate|,0.52631254
+dial,7,0.5,0.8,,,,|theta - pooled|,0.95336125
+dial,7,0.5,0.9,,,,test risk,0.87341302
+dial,7,0.5,0.9,,,,|theta - separate|,0.59445007
+dial,7,0.5,0.9,,,,|theta - pooled|,0.90193473
+dial,7,0.5,0.95,,,,test risk,0.86414731
+dial,7,0.5,0.95,,,,|theta - separate|,0.6413803
+dial,7,0.5,0.95,,,,|theta - pooled|,0.84114935
+dial,7,0.5,0.99,,,,test risk,0.83786073
+dial,7,0.5,0.99,,,,|theta - separate|,0.76841474
+dial,7,0.5,0.99,,,,|theta - pooled|,0.62037131
+dial,7,0.5,0.999,,,,test risk,0.88935102
+dial,7,0.5,0.999,,,,|theta - separate|,1.0591247
+dial,7,0.5,0.999,,,,|theta - pooled|,0.19353224
+dial,7,0.5,,,,,"test risk, pooled",0.94818926
+dial,7,0.9,0.0,,,,test risk,0.82977155
+dial,7,0.9,0.0,,,,|theta - separate|,0
+dial,7,0.9,0.0,,,,|theta - pooled|,1.1506707
+dial,7,0.9,0.05,,,,test risk,0.81530534
+dial,7,0.9,0.05,,,,|theta - separate|,0.04018919
+dial,7,0.9,0.05,,,,|theta - pooled|,1.1287643
+dial,7,0.9,0.1,,,,test risk,0.80357332
+dial,7,0.9,0.1,,,,|theta - separate|,0.079337857
+dial,7,0.9,0.1,,,,|theta - pooled|,1.110324
+dial,7,0.9,0.2,,,,test risk,0.78261457
+dial,7,0.9,0.2,,,,|theta - separate|,0.15149753
+dial,7,0.9,0.2,,,,|theta - pooled|,1.0762719
+dial,7,0.9,0.3,,,,test risk,0.76408699
+dial,7,0.9,0.3,,,,|theta - separate|,0.21692538
+dial,7,0.9,0.3,,,,|theta - pooled|,1.0449711
+dial,7,0.9,0.5,,,,test risk,0.73157751
+dial,7,0.9,0.5,,,,|theta - separate|,0.33679207
+dial,7,0.9,0.5,,,,|theta - pooled|,0.98723946
+dial,7,0.9,0.7,,,,test risk,0.70119987
+dial,7,0.9,0.7,,,,|theta - separate|,0.4542419
+dial,7,0.9,0.7,,,,|theta - pooled|,0.93018792
+dial,7,0.9,0.8,,,,test risk,0.68366178
+dial,7,0.9,0.8,,,,|theta - separate|,0.51624921
+dial,7,0.9,0.8,,,,|theta - pooled|,0.8964038
+dial,7,0.9,0.9,,,,test risk,0.65615231
+dial,7,0.9,0.9,,,,|theta - separate|,0.58623897
+dial,7,0.9,0.9,,,,|theta - pooled|,0.84293383
+dial,7,0.9,0.95,,,,test risk,0.62582681
+dial,7,0.9,0.95,,,,|theta - separate|,0.63517592
+dial,7,0.9,0.95,,,,|theta - pooled|,0.78161887
+dial,7,0.9,0.99,,,,test risk,0.54248102
+dial,7,0.9,0.99,,,,|theta - separate|,0.76330071
+dial,7,0.9,0.99,,,,|theta - pooled|,0.57405434
+dial,7,0.9,0.999,,,,test risk,0.46982134
+dial,7,0.9,0.999,,,,|theta - separate|,1.0198396
+dial,7,0.9,0.999,,,,|theta - pooled|,0.19854317
+dial,7,0.9,,,,,"test risk, pooled",0.46367208
+dial,7,1.0,0.0,,,,test risk,0.77631147
+dial,7,1.0,0.0,,,,|theta - separate|,0
+dial,7,1.0,0.0,,,,|theta - pooled|,1.1590731
+dial,7,1.0,0.05,,,,test risk,0.7593241
+dial,7,1.0,0.05,,,,|theta - separate|,0.039423209
+dial,7,1.0,0.05,,,,|theta - pooled|,1.1368766
+dial,7,1.0,0.1,,,,test risk,0.74496289
+dial,7,1.0,0.1,,,,|theta - separate|,0.078002903
+dial,7,1.0,0.1,,,,|theta - pooled|,1.1177677
+dial,7,1.0,0.2,,,,test risk,0.71867425
+dial,7,1.0,0.2,,,,|theta - separate|,0.14990849
+dial,7,1.0,0.2,,,,|theta - pooled|,1.0819144
+dial,7,1.0,0.3,,,,test risk,0.69484346
+dial,7,1.0,0.3,,,,|theta - separate|,0.21629507
+dial,7,1.0,0.3,,,,|theta - pooled|,1.0483541
+dial,7,1.0,0.5,,,,test risk,0.65217558
+dial,7,1.0,0.5,,,,|theta - separate|,0.34142264
+dial,7,1.0,0.5,,,,|theta - pooled|,0.98541502
+dial,7,1.0,0.7,,,,test risk,0.6127268
+dial,7,1.0,0.7,,,,|theta - separate|,0.46808466
+dial,7,1.0,0.7,,,,|theta - pooled|,0.92341562
+dial,7,1.0,0.8,,,,test risk,0.59127825
+dial,7,1.0,0.8,,,,|theta - separate|,0.53600933
+dial,7,1.0,0.8,,,,|theta - pooled|,0.88789119
+dial,7,1.0,0.9,,,,test risk,0.56039017
+dial,7,1.0,0.9,,,,|theta - separate|,0.61239671
+dial,7,1.0,0.9,,,,|theta - pooled|,0.83407824
+dial,7,1.0,0.95,,,,test risk,0.52839773
+dial,7,1.0,0.95,,,,|theta - separate|,0.66385994
+dial,7,1.0,0.95,,,,|theta - pooled|,0.77440894
+dial,7,1.0,0.99,,,,test risk,0.4401424
+dial,7,1.0,0.99,,,,|theta - separate|,0.78721681
+dial,7,1.0,0.99,,,,|theta - pooled|,0.57874279
+dial,7,1.0,0.999,,,,test risk,0.34440707
+dial,7,1.0,0.999,,,,|theta - separate|,1.0243443
+dial,7,1.0,0.999,,,,|theta - pooled|,0.21848849
+dial,7,1.0,,,,,"test risk, pooled",0.32849466
+dial,8,0.0,0.0,,,,test risk,0.74904255
+dial,8,0.0,0.0,,,,|theta - separate|,0
+dial,8,0.0,0.0,,,,|theta - pooled|,1.5465935
+dial,8,0.0,0.05,,,,test risk,0.7439246
+dial,8,0.0,0.05,,,,|theta - separate|,0.040122536
+dial,8,0.0,0.05,,,,|theta - pooled|,1.5267008
+dial,8,0.0,0.1,,,,test risk,0.73966934
+dial,8,0.0,0.1,,,,|theta - separate|,0.080208218
+dial,8,0.0,0.1,,,,|theta - pooled|,1.5086745
+dial,8,0.0,0.2,,,,test risk,0.73501659
+dial,8,0.0,0.2,,,,|theta - separate|,0.1577538
+dial,8,0.0,0.2,,,,|theta - pooled|,1.4743653
+dial,8,0.0,0.3,,,,test risk,0.73514765
+dial,8,0.0,0.3,,,,|theta - separate|,0.23276488
+dial,8,0.0,0.3,,,,|theta - pooled|,1.4421273
+dial,8,0.0,0.5,,,,test risk,0.74893043
+dial,8,0.0,0.5,,,,|theta - separate|,0.38068169
+dial,8,0.0,0.5,,,,|theta - pooled|,1.3831193
+dial,8,0.0,0.7,,,,test risk,0.78162221
+dial,8,0.0,0.7,,,,|theta - separate|,0.53245891
+dial,8,0.0,0.7,,,,|theta - pooled|,1.3289881
+dial,8,0.0,0.8,,,,test risk,0.80629487
+dial,8,0.0,0.8,,,,|theta - separate|,0.61210065
+dial,8,0.0,0.8,,,,|theta - pooled|,1.3000073
+dial,8,0.0,0.9,,,,test risk,0.83900713
+dial,8,0.0,0.9,,,,|theta - separate|,0.69799219
+dial,8,0.0,0.9,,,,|theta - pooled|,1.2573421
+dial,8,0.0,0.95,,,,test risk,0.86272078
+dial,8,0.0,0.95,,,,|theta - separate|,0.75110175
+dial,8,0.0,0.95,,,,|theta - pooled|,1.2090815
+dial,8,0.0,0.99,,,,test risk,0.91952254
+dial,8,0.0,0.99,,,,|theta - separate|,0.86732528
+dial,8,0.0,0.99,,,,|theta - pooled|,1.0289367
+dial,8,0.0,0.999,,,,test risk,1.0906805
+dial,8,0.0,0.999,,,,|theta - separate|,1.1914971
+dial,8,0.0,0.999,,,,|theta - pooled|,0.51213415
+dial,8,0.0,,,,,"test risk, pooled",1.3490589
+dial,8,0.5,0.0,,,,test risk,0.79557761
+dial,8,0.5,0.0,,,,|theta - separate|,0
+dial,8,0.5,0.0,,,,|theta - pooled|,1.6432116
+dial,8,0.5,0.05,,,,test risk,0.78455804
+dial,8,0.5,0.05,,,,|theta - separate|,0.042800179
+dial,8,0.5,0.05,,,,|theta - pooled|,1.6237459
+dial,8,0.5,0.1,,,,test risk,0.7756155
+dial,8,0.5,0.1,,,,|theta - separate|,0.08517478
+dial,8,0.5,0.1,,,,|theta - pooled|,1.6069598
+dial,8,0.5,0.2,,,,test risk,0.76139442
+dial,8,0.5,0.2,,,,|theta - separate|,0.16476375
+dial,8,0.5,0.2,,,,|theta - pooled|,1.5751695
+dial,8,0.5,0.3,,,,test risk,0.75127828
+dial,8,0.5,0.3,,,,|theta - separate|,0.23894239
+dial,8,0.5,0.3,,,,|theta - pooled|,1.5451262
+dial,8,0.5,0.5,,,,test risk,0.74098916
+dial,8,0.5,0.5,,,,|theta - separate|,0.38054956
+dial,8,0.5,0.5,,,,|theta - pooled|,1.4880471
+dial,8,0.5,0.7,,,,test risk,0.741929
+dial,8,0.5,0.7,,,,|theta - separate|,0.52602618
+dial,8,0.5,0.7,,,,|theta - pooled|,1.4301248
+dial,8,0.5,0.8,,,,test risk,0.7453378
+dial,8,0.5,0.8,,,,|theta - separate|,0.60500618
+dial,8,0.5,0.8,,,,|theta - pooled|,1.3954897
+dial,8,0.5,0.9,,,,test risk,0.74649407
+dial,8,0.5,0.9,,,,|theta - separate|,0.69524378
+dial,8,0.5,0.9,,,,|theta - pooled|,1.3409321
+dial,8,0.5,0.95,,,,test risk,0.73997205
+dial,8,0.5,0.95,,,,|theta - separate|,0.75797304
+dial,8,0.5,0.95,,,,|theta - pooled|,1.2790534
+dial,8,0.5,0.99,,,,test risk,0.7152213
+dial,8,0.5,0.99,,,,|theta - separate|,0.91715908
+dial,8,0.5,0.99,,,,|theta - pooled|,1.0673275
+dial,8,0.5,0.999,,,,test risk,0.73736868
+dial,8,0.5,0.999,,,,|theta - separate|,1.2848582
+dial,8,0.5,0.999,,,,|theta - pooled|,0.52552103
+dial,8,0.5,,,,,"test risk, pooled",0.89204297
+dial,8,0.9,0.0,,,,test risk,0.86270582
+dial,8,0.9,0.0,,,,|theta - separate|,0
+dial,8,0.9,0.0,,,,|theta - pooled|,1.4289529
+dial,8,0.9,0.05,,,,test risk,0.84684027
+dial,8,0.9,0.05,,,,|theta - separate|,0.041001081
+dial,8,0.9,0.05,,,,|theta - pooled|,1.4089519
+dial,8,0.9,0.1,,,,test risk,0.83355592
+dial,8,0.9,0.1,,,,|theta - separate|,0.081374105
+dial,8,0.9,0.1,,,,|theta - pooled|,1.3918479
+dial,8,0.9,0.2,,,,test risk,0.80969453
+dial,8,0.9,0.2,,,,|theta - separate|,0.15670044
+dial,8,0.9,0.2,,,,|theta - pooled|,1.3594982
+dial,8,0.9,0.3,,,,test risk,0.78864149
+dial,8,0.9,0.3,,,,|theta - separate|,0.22631685
+dial,8,0.9,0.3,,,,|theta - pooled|,1.3288799
+dial,8,0.9,0.5,,,,test risk,0.75238345
+dial,8,0.9,0.5,,,,|theta - separate|,0.35812752
+dial,8,0.9,0.5,,,,|theta - pooled|,1.2701976
+dial,8,0.9,0.7,,,,test risk,0.7202732
+dial,8,0.9,0.7,,,,|theta - separate|,0.49354404
+dial,8,0.9,0.7,,,,|theta - pooled|,1.2095205
+dial,8,0.9,0.8,,,,test risk,0.70271337
+dial,8,0.9,0.8,,,,|theta - separate|,0.56776927
+dial,8,0.9,0.8,,,,|theta - pooled|,1.1727946
+dial,8,0.9,0.9,,,,test risk,0.67539533
+dial,8,0.9,0.9,,,,|theta - separate|,0.65376909
+dial,8,0.9,0.9,,,,|theta - pooled|,1.1150271
+dial,8,0.9,0.95,,,,test risk,0.64453666
+dial,8,0.9,0.95,,,,|theta - separate|,0.714713
+dial,8,0.9,0.95,,,,|theta - pooled|,1.0503384
+dial,8,0.9,0.99,,,,test risk,0.55840086
+dial,8,0.9,0.99,,,,|theta - separate|,0.87000952
+dial,8,0.9,0.99,,,,|theta - pooled|,0.84023527
+dial,8,0.9,0.999,,,,test risk,0.47256445
+dial,8,0.9,0.999,,,,|theta - separate|,1.182192
+dial,8,0.9,0.999,,,,|theta - pooled|,0.39088629
+dial,8,0.9,,,,,"test risk, pooled",0.50051167
+dial,8,1.0,0.0,,,,test risk,0.89194627
+dial,8,1.0,0.0,,,,|theta - separate|,0
+dial,8,1.0,0.0,,,,|theta - pooled|,1.2248879
+dial,8,1.0,0.05,,,,test risk,0.87481728
+dial,8,1.0,0.05,,,,|theta - separate|,0.038814495
+dial,8,1.0,0.05,,,,|theta - pooled|,1.203729
+dial,8,1.0,0.1,,,,test risk,0.86020082
+dial,8,1.0,0.1,,,,|theta - separate|,0.0769802
+dial,8,1.0,0.1,,,,|theta - pooled|,1.1853751
+dial,8,1.0,0.2,,,,test risk,0.833102
+dial,8,1.0,0.2,,,,|theta - separate|,0.14857112
+dial,8,1.0,0.2,,,,|theta - pooled|,1.1505727
+dial,8,1.0,0.3,,,,test risk,0.80817341
+dial,8,1.0,0.3,,,,|theta - separate|,0.21524845
+dial,8,1.0,0.3,,,,|theta - pooled|,1.1176009
+dial,8,1.0,0.5,,,,test risk,0.76262674
+dial,8,1.0,0.5,,,,|theta - separate|,0.34241361
+dial,8,1.0,0.5,,,,|theta - pooled|,1.0546999
+dial,8,1.0,0.7,,,,test risk,0.71906707
+dial,8,1.0,0.7,,,,|theta - separate|,0.47305055
+dial,8,1.0,0.7,,,,|theta - pooled|,0.99081421
+dial,8,1.0,0.8,,,,test risk,0.69461611
+dial,8,1.0,0.8,,,,|theta - separate|,0.54417506
+dial,8,1.0,0.8,,,,|theta - pooled|,0.95307918
+dial,8,1.0,0.9,,,,test risk,0.65883385
+dial,8,1.0,0.9,,,,|theta - separate|,0.62561209
+dial,8,1.0,0.9,,,,|theta - pooled|,0.89499337
+dial,8,1.0,0.95,,,,test risk,0.62182931
+dial,8,1.0,0.95,,,,|theta - separate|,0.68182544
+dial,8,1.0,0.95,,,,|theta - pooled|,0.8306621
+dial,8,1.0,0.99,,,,test risk,0.52195431
+dial,8,1.0,0.99,,,,|theta - separate|,0.81920564
+dial,8,1.0,0.99,,,,|theta - pooled|,0.62479959
+dial,8,1.0,0.999,,,,test risk,0.41379889
+dial,8,1.0,0.999,,,,|theta - separate|,1.0731532
+dial,8,1.0,0.999,,,,|theta - pooled|,0.25672605
+dial,8,1.0,,,,,"test risk, pooled",0.39182947
+dial,9,0.0,0.0,,,,test risk,0.90192182
+dial,9,0.0,0.0,,,,|theta - separate|,0
+dial,9,0.0,0.0,,,,|theta - pooled|,1.0756663
+dial,9,0.0,0.05,,,,test risk,0.89949271
+dial,9,0.0,0.05,,,,|theta - separate|,0.034501286
+dial,9,0.0,0.05,,,,|theta - pooled|,1.0563921
+dial,9,0.0,0.1,,,,test risk,0.89798769
+dial,9,0.0,0.1,,,,|theta - separate|,0.068876634
+dial,9,0.0,0.1,,,,|theta - pooled|,1.0391228
+dial,9,0.0,0.2,,,,test risk,0.89797992
+dial,9,0.0,0.2,,,,|theta - separate|,0.13408621
+dial,9,0.0,0.2,,,,|theta - pooled|,1.0065874
+dial,9,0.0,0.3,,,,test risk,0.90149633
+dial,9,0.0,0.3,,,,|theta - separate|,0.19543223
+dial,9,0.0,0.3,,,,|theta - pooled|,0.97623703
+dial,9,0.0,0.5,,,,test risk,0.91777936
+dial,9,0.0,0.5,,,,|theta - separate|,0.31237978
+dial,9,0.0,0.5,,,,|theta - pooled|,0.92028309
+dial,9,0.0,0.7,,,,test risk,0.94637097
+dial,9,0.0,0.7,,,,|theta - separate|,0.42926731
+dial,9,0.0,0.7,,,,|theta - pooled|,0.86654747
+dial,9,0.0,0.8,,,,test risk,0.96619421
+dial,9,0.0,0.8,,,,|theta - separate|,0.49038054
+dial,9,0.0,0.8,,,,|theta - pooled|,0.83569342
+dial,9,0.0,0.9,,,,test risk,0.99222772
+dial,9,0.0,0.9,,,,|theta - separate|,0.55759213
+dial,9,0.0,0.9,,,,|theta - pooled|,0.78744726
+dial,9,0.0,0.95,,,,test risk,1.0124204
+dial,9,0.0,0.95,,,,|theta - separate|,0.60218162
+dial,9,0.0,0.95,,,,|theta - pooled|,0.73154403
+dial,9,0.0,0.99,,,,test risk,1.0701017
+dial,9,0.0,0.99,,,,|theta - separate|,0.71445183
+dial,9,0.0,0.99,,,,|theta - pooled|,0.53275256
+dial,9,0.0,0.999,,,,test risk,1.2101617
+dial,9,0.0,0.999,,,,|theta - separate|,0.95898476
+dial,9,0.0,0.999,,,,|theta - pooled|,0.16270959
+dial,9,0.0,,,,,"test risk, pooled",1.2847563
+dial,9,0.5,0.0,,,,test risk,0.72417898
+dial,9,0.5,0.0,,,,|theta - separate|,0
+dial,9,0.5,0.0,,,,|theta - pooled|,0.84714437
+dial,9,0.5,0.05,,,,test risk,0.71788969
+dial,9,0.5,0.05,,,,|theta - separate|,0.029442136
+dial,9,0.5,0.05,,,,|theta - pooled|,0.82822379
+dial,9,0.5,0.1,,,,test risk,0.71261287
+dial,9,0.5,0.1,,,,|theta - separate|,0.058590513
+dial,9,0.5,0.1,,,,|theta - pooled|,0.81099763
+dial,9,0.5,0.2,,,,test risk,0.70347545
+dial,9,0.5,0.2,,,,|theta - separate|,0.11480843
+dial,9,0.5,0.2,,,,|theta - pooled|,0.77809367
+dial,9,0.5,0.3,,,,test risk,0.69599416
+dial,9,0.5,0.3,,,,|theta - separate|,0.16898211
+dial,9,0.5,0.3,,,,|theta - pooled|,0.74701838
+dial,9,0.5,0.5,,,,test risk,0.68557935
+dial,9,0.5,0.5,,,,|theta - separate|,0.27509651
+dial,9,0.5,0.5,,,,|theta - pooled|,0.68988589
+dial,9,0.5,0.7,,,,test risk,0.68105621
+dial,9,0.5,0.7,,,,|theta - separate|,0.38279552
+dial,9,0.5,0.7,,,,|theta - pooled|,0.63804791
+dial,9,0.5,0.8,,,,test risk,0.68085075
+dial,9,0.5,0.8,,,,|theta - separate|,0.43874543
+dial,9,0.5,0.8,,,,|theta - pooled|,0.61129842
+dial,9,0.5,0.9,,,,test risk,0.68137211
+dial,9,0.5,0.9,,,,|theta - separate|,0.49852331
+dial,9,0.5,0.9,,,,|theta - pooled|,0.57377284
+dial,9,0.5,0.95,,,,test risk,0.68124329
+dial,9,0.5,0.95,,,,|theta - separate|,0.53487257
+dial,9,0.5,0.95,,,,|theta - pooled|,0.53284629
+dial,9,0.5,0.99,,,,test risk,0.68563812
+dial,9,0.5,0.99,,,,|theta - separate|,0.60992667
+dial,9,0.5,0.99,,,,|theta - pooled|,0.38819685
+dial,9,0.5,0.999,,,,test risk,0.73169656
+dial,9,0.5,0.999,,,,|theta - separate|,0.76935929
+dial,9,0.5,0.999,,,,|theta - pooled|,0.11574588
+dial,9,0.5,,,,,"test risk, pooled",0.76486891
+dial,9,0.9,0.0,,,,test risk,0.61505335
+dial,9,0.9,0.0,,,,|theta - separate|,0
+dial,9,0.9,0.0,,,,|theta - pooled|,0.81763642
+dial,9,0.9,0.05,,,,test risk,0.60315769
+dial,9,0.9,0.05,,,,|theta - separate|,0.032215644
+dial,9,0.9,0.05,,,,|theta - pooled|,0.79492452
+dial,9,0.9,0.1,,,,test risk,0.59265121
+dial,9,0.9,0.1,,,,|theta - separate|,0.063772289
+dial,9,0.9,0.1,,,,|theta - pooled|,0.77412913
+dial,9,0.9,0.2,,,,test risk,0.57312101
+dial,9,0.9,0.2,,,,|theta - separate|,0.12424184
+dial,9,0.9,0.2,,,,|theta - pooled|,0.73421194
+dial,9,0.9,0.3,,,,test risk,0.55520428
+dial,9,0.9,0.3,,,,|theta - separate|,0.18222682
+dial,9,0.9,0.3,,,,|theta - pooled|,0.69605535
+dial,9,0.9,0.5,,,,test risk,0.52338561
+dial,9,0.9,0.5,,,,|theta - separate|,0.29607
+dial,9,0.9,0.5,,,,|theta - pooled|,0.62411599
+dial,9,0.9,0.7,,,,test risk,0.49601523
+dial,9,0.9,0.7,,,,|theta - separate|,0.41353831
+dial,9,0.9,0.7,,,,|theta - pooled|,0.55732135
+dial,9,0.9,0.8,,,,test risk,0.48305721
+dial,9,0.9,0.8,,,,|theta - separate|,0.4756699
+dial,9,0.9,0.8,,,,|theta - pooled|,0.52387914
+dial,9,0.9,0.9,,,,test risk,0.46747337
+dial,9,0.9,0.9,,,,|theta - separate|,0.54257357
+dial,9,0.9,0.9,,,,|theta - pooled|,0.48099821
+dial,9,0.9,0.95,,,,test risk,0.45377535
+dial,9,0.9,0.95,,,,|theta - separate|,0.58239985
+dial,9,0.9,0.95,,,,|theta - pooled|,0.43865927
+dial,9,0.9,0.99,,,,test risk,0.4215102
+dial,9,0.9,0.99,,,,|theta - separate|,0.65271505
+dial,9,0.9,0.99,,,,|theta - pooled|,0.3043909
+dial,9,0.9,0.999,,,,test risk,0.40298548
+dial,9,0.9,0.999,,,,|theta - separate|,0.76788838
+dial,9,0.9,0.999,,,,|theta - pooled|,0.085444843
+dial,9,0.9,,,,,"test risk, pooled",0.40645081
+dial,9,1.0,0.0,,,,test risk,0.60155054
+dial,9,1.0,0.0,,,,|theta - separate|,0
+dial,9,1.0,0.0,,,,|theta - pooled|,0.88444782
+dial,9,1.0,0.05,,,,test risk,0.58720404
+dial,9,1.0,0.05,,,,|theta - separate|,0.03549206
+dial,9,1.0,0.05,,,,|theta - pooled|,0.85977232
+dial,9,1.0,0.1,,,,test risk,0.57446837
+dial,9,1.0,0.1,,,,|theta - separate|,0.070190148
+dial,9,1.0,0.1,,,,|theta - pooled|,0.8372583
+dial,9,1.0,0.2,,,,test risk,0.55105287
+dial,9,1.0,0.2,,,,|theta - separate|,0.1361572
+dial,9,1.0,0.2,,,,|theta - pooled|,0.79420081
+dial,9,1.0,0.3,,,,test risk,0.52984507
+dial,9,1.0,0.3,,,,|theta - separate|,0.19879802
+dial,9,1.0,0.3,,,,|theta - pooled|,0.75308137
+dial,9,1.0,0.5,,,,test risk,0.49265646
+dial,9,1.0,0.5,,,,|theta - separate|,0.32084995
+dial,9,1.0,0.5,,,,|theta - pooled|,0.67495609
+dial,9,1.0,0.7,,,,test risk,0.46109284
+dial,9,1.0,0.7,,,,|theta - separate|,0.44711776
+dial,9,1.0,0.7,,,,|theta - pooled|,0.60072859
+dial,9,1.0,0.8,,,,test risk,0.44630933
+dial,9,1.0,0.8,,,,|theta - separate|,0.51455148
+dial,9,1.0,0.8,,,,|theta - pooled|,0.56260495
+dial,9,1.0,0.9,,,,test risk,0.42849275
+dial,9,1.0,0.9,,,,|theta - separate|,0.58800877
+dial,9,1.0,0.9,,,,|theta - pooled|,0.51290797
+dial,9,1.0,0.95,,,,test risk,0.41252244
+dial,9,1.0,0.95,,,,|theta - separate|,0.63253581
+dial,9,1.0,0.95,,,,|theta - pooled|,0.46385736
+dial,9,1.0,0.99,,,,test risk,0.37357945
+dial,9,1.0,0.99,,,,|theta - separate|,0.71288018
+dial,9,1.0,0.99,,,,|theta - pooled|,0.31358359
+dial,9,1.0,0.999,,,,test risk,0.34333313
+dial,9,1.0,0.999,,,,|theta - separate|,0.83509949
+dial,9,1.0,0.999,,,,|theta - pooled|,0.08715348
+dial,9,1.0,,,,,"test risk, pooled",0.34080122
+dial,10,0.0,0.0,,,,test risk,0.76657915
+dial,10,0.0,0.0,,,,|theta - separate|,0
+dial,10,0.0,0.0,,,,|theta - pooled|,1.0692003
+dial,10,0.0,0.05,,,,test risk,0.76762313
+dial,10,0.0,0.05,,,,|theta - separate|,0.031323773
+dial,10,0.0,0.05,,,,|theta - pooled|,1.0499735
+dial,10,0.0,0.1,,,,test risk,0.7693443
+dial,10,0.0,0.1,,,,|theta - separate|,0.063002792
+dial,10,0.0,0.1,,,,|theta - pooled|,1.0321862
+dial,10,0.0,0.2,,,,test risk,0.77528594
+dial,10,0.0,0.2,,,,|theta - separate|,0.12526975
+dial,10,0.0,0.2,,,,|theta - pooled|,0.9973517
+dial,10,0.0,0.3,,,,test risk,0.78445537
+dial,10,0.0,0.3,,,,|theta - separate|,0.18674263
+dial,10,0.0,0.3,,,,|theta - pooled|,0.96346731
+dial,10,0.0,0.5,,,,test risk,0.81269037
+dial,10,0.0,0.5,,,,|theta - separate|,0.31121916
+dial,10,0.0,0.5,,,,|theta - pooled|,0.89855656
+dial,10,0.0,0.7,,,,test risk,0.85604349
+dial,10,0.0,0.7,,,,|theta - separate|,0.44286625
+dial,10,0.0,0.7,,,,|theta - pooled|,0.83594165
+dial,10,0.0,0.8,,,,test risk,0.88482604
+dial,10,0.0,0.8,,,,|theta - separate|,0.51347198
+dial,10,0.0,0.8,,,,|theta - pooled|,0.8018624
+dial,10,0.0,0.9,,,,test risk,0.92058367
+dial,10,0.0,0.9,,,,|theta - separate|,0.5909002
+dial,10,0.0,0.9,,,,|theta - pooled|,0.75266968
+dial,10,0.0,0.95,,,,test risk,0.94478429
+dial,10,0.0,0.95,,,,|theta - separate|,0.63952117
+dial,10,0.0,0.95,,,,|theta - pooled|,0.69902182
+dial,10,0.0,0.99,,,,test risk,0.99826882
+dial,10,0.0,0.99,,,,|theta - separate|,0.74382711
+dial,10,0.0,0.99,,,,|theta - pooled|,0.51510618
+dial,10,0.0,0.999,,,,test risk,1.1244456
+dial,10,0.0,0.999,,,,|theta - separate|,0.95804286
+dial,10,0.0,0.999,,,,|theta - pooled|,0.17059338
+dial,10,0.0,,,,,"test risk, pooled",1.199388
+dial,10,0.5,0.0,,,,test risk,0.87201576
+dial,10,0.5,0.0,,,,|theta - separate|,0
+dial,10,0.5,0.0,,,,|theta - pooled|,0.88072982
+dial,10,0.5,0.05,,,,test risk,0.86445127
+dial,10,0.5,0.05,,,,|theta - separate|,0.033156773
+dial,10,0.5,0.05,,,,|theta - pooled|,0.85939604
+dial,10,0.5,0.1,,,,test risk,0.85834479
+dial,10,0.5,0.1,,,,|theta - separate|,0.065608083
+dial,10,0.5,0.1,,,,|theta - pooled|,0.84019977
+dial,10,0.5,0.2,,,,test risk,0.84853072
+dial,10,0.5,0.2,,,,|theta - separate|,0.12715089
+dial,10,0.5,0.2,,,,|theta - pooled|,0.8039293
+dial,10,0.5,0.3,,,,test risk,0.84151554
+dial,10,0.5,0.3,,,,|theta - separate|,0.18527516
+dial,10,0.5,0.3,,,,|theta - pooled|,0.76993278
+dial,10,0.5,0.5,,,,test risk,0.83486667
+dial,10,0.5,0.5,,,,|theta - separate|,0.29705901
+dial,10,0.5,0.5,,,,|theta - pooled|,0.70724822
+dial,10,0.5,0.7,,,,test risk,0.83745234
+dial,10,0.5,0.7,,,,|theta - separate|,0.41009423
+dial,10,0.5,0.7,,,,|theta - pooled|,0.64934693
+dial,10,0.5,0.8,,,,test risk,0.84189397
+dial,10,0.5,0.8,,,,|theta - separate|,0.46940548
+dial,10,0.5,0.8,,,,|theta - pooled|,0.61913495
+dial,10,0.5,0.9,,,,test risk,0.84704766
+dial,10,0.5,0.9,,,,|theta - separate|,0.53351404
+dial,10,0.5,0.9,,,,|theta - pooled|,0.57708539
+dial,10,0.5,0.95,,,,test risk,0.84777585
+dial,10,0.5,0.95,,,,|theta - separate|,0.57284335
+dial,10,0.5,0.95,,,,|theta - pooled|,0.53197439
+dial,10,0.5,0.99,,,,test risk,0.8445423
+dial,10,0.5,0.99,,,,|theta - separate|,0.65310456
+dial,10,0.5,0.99,,,,|theta - pooled|,0.37692783
+dial,10,0.5,0.999,,,,test risk,0.86903344
+dial,10,0.5,0.999,,,,|theta - separate|,0.81044733
+dial,10,0.5,0.999,,,,|theta - pooled|,0.10755666
+dial,10,0.5,,,,,"test risk, pooled",0.88783826
+dial,10,0.9,0.0,,,,test risk,0.94851103
+dial,10,0.9,0.0,,,,|theta - separate|,0
+dial,10,0.9,0.0,,,,|theta - pooled|,1.000061
+dial,10,0.9,0.05,,,,test risk,0.93282793
+dial,10,0.9,0.05,,,,|theta - separate|,0.040050922
+dial,10,0.9,0.05,,,,|theta - pooled|,0.97631457
+dial,10,0.9,0.1,,,,test risk,0.9198472
+dial,10,0.9,0.1,,,,|theta - separate|,0.078764199
+dial,10,0.9,0.1,,,,|theta - pooled|,0.95608787
+dial,10,0.9,0.2,,,,test risk,0.89705526
+dial,10,0.9,0.2,,,,|theta - separate|,0.15005393
+dial,10,0.9,0.2,,,,|theta - pooled|,0.91941182
+dial,10,0.9,0.3,,,,test risk,0.8775775
+dial,10,0.9,0.3,,,,|theta - separate|,0.21446191
+dial,10,0.9,0.3,,,,|theta - pooled|,0.88667836
+dial,10,0.9,0.5,,,,test risk,0.84562374
+dial,10,0.9,0.5,,,,|theta - separate|,0.33048823
+dial,10,0.9,0.5,,,,|theta - pooled|,0.8293741
+dial,10,0.9,0.7,,,,test risk,0.81897346
+dial,10,0.9,0.7,,,,|theta - separate|,0.43944443
+dial,10,0.9,0.7,,,,|theta - pooled|,0.77708441
+dial,10,0.9,0.8,,,,test risk,0.80496311
+dial,10,0.9,0.8,,,,|theta - separate|,0.49453163
+dial,10,0.9,0.8,,,,|theta - pooled|,0.7478454
+dial,10,0.9,0.9,,,,test risk,0.78404103
+dial,10,0.9,0.9,,,,|theta - separate|,0.55442642
+dial,10,0.9,0.9,,,,|theta - pooled|,0.70270793
+dial,10,0.9,0.95,,,,test risk,0.76114553
+dial,10,0.9,0.95,,,,|theta - separate|,0.59442734
+dial,10,0.9,0.95,,,,|theta - pooled|,0.65106
+dial,10,0.9,0.99,,,,test risk,0.69569115
+dial,10,0.9,0.99,,,,|theta - separate|,0.69498282
+dial,10,0.9,0.99,,,,|theta - pooled|,0.47490337
+dial,10,0.9,0.999,,,,test risk,0.6291626
+dial,10,0.9,0.999,,,,|theta - separate|,0.89749586
+dial,10,0.9,0.999,,,,|theta - pooled|,0.16282616
+dial,10,0.9,,,,,"test risk, pooled",0.61699312
+dial,10,1.0,0.0,,,,test risk,0.96436234
+dial,10,1.0,0.0,,,,|theta - separate|,0
+dial,10,1.0,0.0,,,,|theta - pooled|,1.1279398
+dial,10,1.0,0.05,,,,test risk,0.94613632
+dial,10,1.0,0.05,,,,|theta - separate|,0.043602162
+dial,10,1.0,0.05,,,,|theta - pooled|,1.1034356
+dial,10,1.0,0.1,,,,test risk,0.93118198
+dial,10,1.0,0.1,,,,|theta - separate|,0.085780895
+dial,10,1.0,0.1,,,,|theta - pooled|,1.082916
+dial,10,1.0,0.2,,,,test risk,0.90499003
+dial,10,1.0,0.2,,,,|theta - separate|,0.16306581
+dial,10,1.0,0.2,,,,|theta - pooled|,1.0460073
+dial,10,1.0,0.3,,,,test risk,0.88259875
+dial,10,1.0,0.3,,,,|theta - separate|,0.2322798
+dial,10,1.0,0.3,,,,|theta - pooled|,1.0133891
+dial,10,1.0,0.5,,,,test risk,0.84540301
+dial,10,1.0,0.5,,,,|theta - separate|,0.35507631
+dial,10,1.0,0.5,,,,|theta - pooled|,0.95674984
+dial,10,1.0,0.7,,,,test risk,0.81285127
+dial,10,1.0,0.7,,,,|theta - separate|,0.46802981
+dial,10,1.0,0.7,,,,|theta - pooled|,0.90427597
+dial,10,1.0,0.8,,,,test risk,0.79465323
+dial,10,1.0,0.8,,,,|theta - separate|,0.52454318
+dial,10,1.0,0.8,,,,|theta - pooled|,0.87356792
+dial,10,1.0,0.9,,,,test risk,0.76654861
+dial,10,1.0,0.9,,,,|theta - separate|,0.58657043
+dial,10,1.0,0.9,,,,|theta - pooled|,0.82389748
+dial,10,1.0,0.95,,,,test risk,0.73572813
+dial,10,1.0,0.95,,,,|theta - separate|,0.63014763
+dial,10,1.0,0.95,,,,|theta - pooled|,0.76573208
+dial,10,1.0,0.99,,,,test risk,0.64769922
+dial,10,1.0,0.99,,,,|theta - separate|,0.750255
+dial,10,1.0,0.99,,,,|theta - pooled|,0.56767851
+dial,10,1.0,0.999,,,,test risk,0.5543861
+dial,10,1.0,0.999,,,,|theta - separate|,0.99580212
+dial,10,1.0,0.999,,,,|theta - pooled|,0.20571712
+dial,10,1.0,,,,,"test risk, pooled",0.54027959
+dial,11,0.0,0.0,,,,test risk,0.76476117
+dial,11,0.0,0.0,,,,|theta - separate|,0
+dial,11,0.0,0.0,,,,|theta - pooled|,1.4333711
+dial,11,0.0,0.05,,,,test risk,0.76621545
+dial,11,0.0,0.05,,,,|theta - separate|,0.038544794
+dial,11,0.0,0.05,,,,|theta - pooled|,1.4108681
+dial,11,0.0,0.1,,,,test risk,0.7683759
+dial,11,0.0,0.1,,,,|theta - separate|,0.07796136
+dial,11,0.0,0.1,,,,|theta - pooled|,1.3901416
+dial,11,0.0,0.2,,,,test risk,0.77459869
+dial,11,0.0,0.2,,,,|theta - separate|,0.1552774
+dial,11,0.0,0.2,,,,|theta - pooled|,1.3493156
+dial,11,0.0,0.3,,,,test risk,0.78331239
+dial,11,0.0,0.3,,,,|theta - separate|,0.23152036
+dial,11,0.0,0.3,,,,|theta - pooled|,1.3092067
+dial,11,0.0,0.5,,,,test risk,0.80979228
+dial,11,0.0,0.5,,,,|theta - separate|,0.3864972
+dial,11,0.0,0.5,,,,|theta - pooled|,1.2307868
+dial,11,0.0,0.7,,,,test risk,0.85336526
+dial,11,0.0,0.7,,,,|theta - separate|,0.55182779
+dial,11,0.0,0.7,,,,|theta - pooled|,1.1515223
+dial,11,0.0,0.8,,,,test risk,0.88496761
+dial,11,0.0,0.8,,,,|theta - separate|,0.64117655
+dial,11,0.0,0.8,,,,|theta - pooled|,1.1053374
+dial,11,0.0,0.9,,,,test risk,0.92973894
+dial,11,0.0,0.9,,,,|theta - separate|,0.74075282
+dial,11,0.0,0.9,,,,|theta - pooled|,1.0335021
+dial,11,0.0,0.95,,,,test risk,0.96888714
+dial,11,0.0,0.95,,,,|theta - separate|,0.80702632
+dial,11,0.0,0.95,,,,|theta - pooled|,0.95105265
+dial,11,0.0,0.99,,,,test risk,1.0960508
+dial,11,0.0,0.99,,,,|theta - separate|,0.97257984
+dial,11,0.0,0.99,,,,|theta - pooled|,0.66769849
+dial,11,0.0,0.999,,,,test risk,1.3798233
+dial,11,0.0,0.999,,,,|theta - separate|,1.2956598
+dial,11,0.0,0.999,,,,|theta - pooled|,0.19441476
+dial,11,0.0,,,,,"test risk, pooled",1.5121391
+dial,11,0.5,0.0,,,,test risk,0.72633481
+dial,11,0.5,0.0,,,,|theta - separate|,0
+dial,11,0.5,0.0,,,,|theta - pooled|,1.5310689
+dial,11,0.5,0.05,,,,test risk,0.71450169
+dial,11,0.5,0.05,,,,|theta - separate|,0.044522843
+dial,11,0.5,0.05,,,,|theta - pooled|,1.5078289
+dial,11,0.5,0.1,,,,test risk,0.70504219
+dial,11,0.5,0.1,,,,|theta - separate|,0.088426413
+dial,11,0.5,0.1,,,,|theta - pooled|,1.4875705
+dial,11,0.5,0.2,,,,test risk,0.68932362
+dial,11,0.5,0.2,,,,|theta - separate|,0.17100542
+dial,11,0.5,0.2,,,,|theta - pooled|,1.448764
+dial,11,0.5,0.3,,,,test risk,0.67699814
+dial,11,0.5,0.3,,,,|theta - separate|,0.24848143
+dial,11,0.5,0.3,,,,|theta - pooled|,1.4114425
+dial,11,0.5,0.5,,,,test risk,0.66083239
+dial,11,0.5,0.5,,,,|theta - separate|,0.39865996
+dial,11,0.5,0.5,,,,|theta - pooled|,1.3386738
+dial,11,0.5,0.7,,,,test risk,0.65579092
+dial,11,0.5,0.7,,,,|theta - separate|,0.55585586
+dial,11,0.5,0.7,,,,|theta - pooled|,1.2625358
+dial,11,0.5,0.8,,,,test risk,0.65725809
+dial,11,0.5,0.8,,,,|theta - separate|,0.64182074
+dial,11,0.5,0.8,,,,|theta - pooled|,1.215927
+dial,11,0.5,0.9,,,,test risk,0.65920786
+dial,11,0.5,0.9,,,,|theta - separate|,0.74017512
+dial,11,0.5,0.9,,,,|theta - pooled|,1.1405778
+dial,11,0.5,0.95,,,,test risk,0.65770452
+dial,11,0.5,0.95,,,,|theta - separate|,0.80914168
+dial,11,0.5,0.95,,,,|theta - pooled|,1.0523642
+dial,11,0.5,0.99,,,,test risk,0.66841502
+dial,11,0.5,0.99,,,,|theta - separate|,0.99570262
+dial,11,0.5,0.99,,,,|theta - pooled|,0.74523236
+dial,11,0.5,0.999,,,,test risk,0.7906405
+dial,11,0.5,0.999,,,,|theta - separate|,1.3701068
+dial,11,0.5,0.999,,,,|theta - pooled|,0.21847731
+dial,11,0.5,,,,,"test risk, pooled",0.87398041
+dial,11,0.9,0.0,,,,test risk,0.83205719
+dial,11,0.9,0.0,,,,|theta - separate|,0
+dial,11,0.9,0.0,,,,|theta - pooled|,1.3676842
+dial,11,0.9,0.05,,,,test risk,0.81364252
+dial,11,0.9,0.05,,,,|theta - separate|,0.045064184
+dial,11,0.9,0.05,,,,|theta - pooled|,1.3445872
+dial,11,0.9,0.1,,,,test risk,0.798485
+dial,11,0.9,0.1,,,,|theta - separate|,0.088650935
+dial,11,0.9,0.1,,,,|theta - pooled|,1.3251291
+dial,11,0.9,0.2,,,,test risk,0.77163465
+dial,11,0.9,0.2,,,,|theta - separate|,0.16865119
+dial,11,0.9,0.2,,,,|theta - pooled|,1.2889695
+dial,11,0.9,0.3,,,,test risk,0.74816013
+dial,11,0.9,0.3,,,,|theta - separate|,0.24107202
+dial,11,0.9,0.3,,,,|theta - pooled|,1.2552731
+dial,11,0.9,0.5,,,,test risk,0.70769572
+dial,11,0.9,0.5,,,,|theta - separate|,0.37471386
+dial,11,0.9,0.5,,,,|theta - pooled|,1.1912461
+dial,11,0.9,0.7,,,,test risk,0.67143707
+dial,11,0.9,0.7,,,,|theta - separate|,0.50855156
+dial,11,0.9,0.7,,,,|theta - pooled|,1.1244758
+dial,11,0.9,0.8,,,,test risk,0.65155738
+dial,11,0.9,0.8,,,,|theta - separate|,0.58082314
+dial,11,0.9,0.8,,,,|theta - pooled|,1.0828956
+dial,11,0.9,0.9,,,,test risk,0.62131096
+dial,11,0.9,0.9,,,,|theta - separate|,0.66424282
+dial,11,0.9,0.9,,,,|theta - pooled|,1.0146276
+dial,11,0.9,0.95,,,,test risk,0.58828677
+dial,11,0.9,0.95,,,,|theta - separate|,0.72470025
+dial,11,0.9,0.95,,,,|theta - pooled|,0.93447752
+dial,11,0.9,0.99,,,,test risk,0.50254253
+dial,11,0.9,0.99,,,,|theta - separate|,0.89387791
+dial,11,0.9,0.99,,,,|theta - pooled|,0.65841579
+dial,11,0.9,0.999,,,,test risk,0.46100323
+dial,11,0.9,0.999,,,,|theta - separate|,1.2270034
+dial,11,0.9,0.999,,,,|theta - pooled|,0.19019076
+dial,11,0.9,,,,,"test risk, pooled",0.47951316
+dial,11,1.0,0.0,,,,test risk,0.91534757
+dial,11,1.0,0.0,,,,|theta - separate|,0
+dial,11,1.0,0.0,,,,|theta - pooled|,1.2075923
+dial,11,1.0,0.05,,,,test risk,0.89697434
+dial,11,1.0,0.05,,,,|theta - separate|,0.043561275
+dial,11,1.0,0.05,,,,|theta - pooled|,1.1845503
+dial,11,1.0,0.1,,,,test risk,0.88189144
+dial,11,1.0,0.1,,,,|theta - separate|,0.085469728
+dial,11,1.0,0.1,,,,|theta - pooled|,1.1652942
+dial,11,1.0,0.2,,,,test risk,0.8549337
+dial,11,1.0,0.2,,,,|theta - separate|,0.16186274
+dial,11,1.0,0.2,,,,|theta - pooled|,1.1300608
+dial,11,1.0,0.3,,,,test risk,0.83103954
+dial,11,1.0,0.3,,,,|theta - separate|,0.23018197
+dial,11,1.0,0.3,,,,|theta - pooled|,1.0978866
+dial,11,1.0,0.5,,,,test risk,0.78859123
+dial,11,1.0,0.5,,,,|theta - separate|,0.35338514
+dial,11,1.0,0.5,,,,|theta - pooled|,1.0382726
+dial,11,1.0,0.7,,,,test risk,0.74772595
+dial,11,1.0,0.7,,,,|theta - separate|,0.47283195
+dial,11,1.0,0.7,,,,|theta - pooled|,0.97745291
+dial,11,1.0,0.8,,,,test risk,0.72366009
+dial,11,1.0,0.8,,,,|theta - separate|,0.53606074
+dial,11,1.0,0.8,,,,|theta - pooled|,0.93979605
+dial,11,1.0,0.9,,,,test risk,0.68622339
+dial,11,1.0,0.9,,,,|theta - separate|,0.60861309
+dial,11,1.0,0.9,,,,|theta - pooled|,0.87801282
+dial,11,1.0,0.95,,,,test risk,0.64573581
+dial,11,1.0,0.95,,,,|theta - separate|,0.66159227
+dial,11,1.0,0.95,,,,|theta - pooled|,0.80588075
+dial,11,1.0,0.99,,,,test risk,0.53450613
+dial,11,1.0,0.99,,,,|theta - separate|,0.80967669
+dial,11,1.0,0.99,,,,|theta - pooled|,0.56192058
+dial,11,1.0,0.999,,,,test risk,0.4376393
+dial,11,1.0,0.999,,,,|theta - separate|,1.0916108
+dial,11,1.0,0.999,,,,|theta - pooled|,0.15860089
+dial,11,1.0,,,,,"test risk, pooled",0.42925455
+dial,12,0.0,0.0,,,,test risk,0.88833354
+dial,12,0.0,0.0,,,,|theta - separate|,0
+dial,12,0.0,0.0,,,,|theta - pooled|,1.4741797
+dial,12,0.0,0.05,,,,test risk,0.89195168
+dial,12,0.0,0.05,,,,|theta - separate|,0.04090492
+dial,12,0.0,0.05,,,,|theta - pooled|,1.4505084
+dial,12,0.0,0.1,,,,test risk,0.89740652
+dial,12,0.0,0.1,,,,|theta - separate|,0.082453574
+dial,12,0.0,0.1,,,,|theta - pooled|,1.4282366
+dial,12,0.0,0.2,,,,test risk,0.91143279
+dial,12,0.0,0.2,,,,|theta - separate|,0.16407363
+dial,12,0.0,0.2,,,,|theta - pooled|,1.3845052
+dial,12,0.0,0.3,,,,test risk,0.92956424
+dial,12,0.0,0.3,,,,|theta - separate|,0.24455744
+dial,12,0.0,0.3,,,,|theta - pooled|,1.3416672
+dial,12,0.0,0.5,,,,test risk,0.97962959
+dial,12,0.0,0.5,,,,|theta - separate|,0.40836193
+dial,12,0.0,0.5,,,,|theta - pooled|,1.2579424
+dial,12,0.0,0.7,,,,test risk,1.0525257
+dial,12,0.0,0.7,,,,|theta - separate|,0.58524256
+dial,12,0.0,0.7,,,,|theta - pooled|,1.1742399
+dial,12,0.0,0.8,,,,test risk,1.0993566
+dial,12,0.0,0.8,,,,|theta - separate|,0.68229159
+dial,12,0.0,0.8,,,,|theta - pooled|,1.1275743
+dial,12,0.0,0.9,,,,test risk,1.1528544
+dial,12,0.0,0.9,,,,|theta - separate|,0.79034136
+dial,12,0.0,0.9,,,,|theta - pooled|,1.0597503
+dial,12,0.0,0.95,,,,test risk,1.1808584
+dial,12,0.0,0.95,,,,|theta - separate|,0.85836748
+dial,12,0.0,0.95,,,,|theta - pooled|,0.98544871
+dial,12,0.0,0.99,,,,test risk,1.2181349
+dial,12,0.0,0.99,,,,|theta - separate|,1.0037283
+dial,12,0.0,0.99,,,,|theta - pooled|,0.7234099
+dial,12,0.0,0.999,,,,test risk,1.3539032
+dial,12,0.0,0.999,,,,|theta - separate|,1.3184755
+dial,12,0.0,0.999,,,,|theta - pooled|,0.22007127
+dial,12,0.0,,,,,"test risk, pooled",1.4522182
+dial,12,0.5,0.0,,,,test risk,0.92731755
+dial,12,0.5,0.0,,,,|theta - separate|,0
+dial,12,0.5,0.0,,,,|theta - pooled|,1.235662
+dial,12,0.5,0.05,,,,test risk,0.92508078
+dial,12,0.5,0.05,,,,|theta - separate|,0.034065202
+dial,12,0.5,0.05,,,,|theta - pooled|,1.2172681
+dial,12,0.5,0.1,,,,test risk,0.92430437
+dial,12,0.5,0.1,,,,|theta - separate|,0.068001923
+dial,12,0.5,0.1,,,,|theta - pooled|,1.2003712
+dial,12,0.5,0.2,,,,test risk,0.92449712
+dial,12,0.5,0.2,,,,|theta - separate|,0.13351139
+dial,12,0.5,0.2,,,,|theta - pooled|,1.1676124
+dial,12,0.5,0.3,,,,test risk,0.92676331
+dial,12,0.5,0.3,,,,|theta - separate|,0.19702512
+dial,12,0.5,0.3,,,,|theta - pooled|,1.1357989
+dial,12,0.5,0.5,,,,test risk,0.93776669
+dial,12,0.5,0.5,,,,|theta - separate|,0.32478941
+dial,12,0.5,0.5,,,,|theta - pooled|,1.0736797
+dial,12,0.5,0.7,,,,test risk,0.95893689
+dial,12,0.5,0.7,,,,|theta - separate|,0.46289644
+dial,12,0.5,0.7,,,,|theta - pooled|,1.0108006
+dial,12,0.5,0.8,,,,test risk,0.9734375
+dial,12,0.5,0.8,,,,|theta - separate|,0.53935598
+dial,12,0.5,0.8,,,,|theta - pooled|,0.97504802
+dial,12,0.5,0.9,,,,test risk,0.9876313
+dial,12,0.5,0.9,,,,|theta - separate|,0.62532405
+dial,12,0.5,0.9,,,,|theta - pooled|,0.92191505
+dial,12,0.5,0.95,,,,test risk,0.98906541
+dial,12,0.5,0.95,,,,|theta - separate|,0.68008771
+dial,12,0.5,0.95,,,,|theta - pooled|,0.86232246
+dial,12,0.5,0.99,,,,test risk,0.97072072
+dial,12,0.5,0.99,,,,|theta - separate|,0.80226405
+dial,12,0.5,0.99,,,,|theta - pooled|,0.64560122
+dial,12,0.5,0.999,,,,test risk,1.0003226
+dial,12,0.5,0.999,,,,|theta - separate|,1.0854198
+dial,12,0.5,0.999,,,,|theta - pooled|,0.21187688
+dial,12,0.5,,,,,"test risk, pooled",1.0492719
+dial,12,0.9,0.0,,,,test risk,0.94643788
+dial,12,0.9,0.0,,,,|theta - separate|,0
+dial,12,0.9,0.0,,,,|theta - pooled|,1.0413133
+dial,12,0.9,0.05,,,,test risk,0.93659715
+dial,12,0.9,0.05,,,,|theta - separate|,0.032442771
+dial,12,0.9,0.05,,,,|theta - pooled|,1.0236127
+dial,12,0.9,0.1,,,,test risk,0.92846622
+dial,12,0.9,0.1,,,,|theta - separate|,0.064082446
+dial,12,0.9,0.1,,,,|theta - pooled|,1.0081534
+dial,12,0.9,0.2,,,,test risk,0.91369033
+dial,12,0.9,0.2,,,,|theta - separate|,0.12345195
+dial,12,0.9,0.2,,,,|theta - pooled|,0.97886268
+dial,12,0.9,0.3,,,,test risk,0.90037883
+dial,12,0.9,0.3,,,,|theta - separate|,0.17908378
+dial,12,0.9,0.3,,,,|theta - pooled|,0.95101328
+dial,12,0.9,0.5,,,,test risk,0.87699205
+dial,12,0.9,0.5,,,,|theta - separate|,0.28687675
+dial,12,0.9,0.5,,,,|theta - pooled|,0.89759619
+dial,12,0.9,0.7,,,,test risk,0.8565404
+dial,12,0.9,0.7,,,,|theta - separate|,0.39999184
+dial,12,0.9,0.7,,,,|theta - pooled|,0.84381813
+dial,12,0.9,0.8,,,,test risk,0.84579451
+dial,12,0.9,0.8,,,,|theta - separate|,0.46199926
+dial,12,0.9,0.8,,,,|theta - pooled|,0.81281756
+dial,12,0.9,0.9,,,,test risk,0.82910409
+dial,12,0.9,0.9,,,,|theta - separate|,0.532121
+dial,12,0.9,0.9,,,,|theta - pooled|,0.76573285
+dial,12,0.9,0.95,,,,test risk,0.80922582
+dial,12,0.9,0.95,,,,|theta - separate|,0.57837384
+dial,12,0.9,0.95,,,,|theta - pooled|,0.71241061
+dial,12,0.9,0.99,,,,test risk,0.74890041
+dial,12,0.9,0.99,,,,|theta - separate|,0.68851371
+dial,12,0.9,0.99,,,,|theta - pooled|,0.52480187
+dial,12,0.9,0.999,,,,test risk,0.70078859
+dial,12,0.9,0.999,,,,|theta - separate|,0.92218298
+dial,12,0.9,0.999,,,,|theta - pooled|,0.17632841
+dial,12,0.9,,,,,"test risk, pooled",0.70588084
+dial,12,1.0,0.0,,,,test risk,0.9461901
+dial,12,1.0,0.0,,,,|theta - separate|,0
+dial,12,1.0,0.0,,,,|theta - pooled|,1.0023789
+dial,12,1.0,0.05,,,,test risk,0.93323169
+dial,12,1.0,0.05,,,,|theta - separate|,0.033934081
+dial,12,1.0,0.05,,,,|theta - pooled|,0.98279618
+dial,12,1.0,0.1,,,,test risk,0.92227483
+dial,12,1.0,0.1,,,,|theta - separate|,0.066979117
+dial,12,1.0,0.1,,,,|theta - pooled|,0.96592845
+dial,12,1.0,0.2,,,,test risk,0.90213103
+dial,12,1.0,0.2,,,,|theta - separate|,0.12864189
+dial,12,1.0,0.2,,,,|theta - pooled|,0.93412331
+dial,12,1.0,0.3,,,,test risk,0.88372281
+dial,12,1.0,0.3,,,,|theta - separate|,0.18592709
+dial,12,1.0,0.3,,,,|theta - pooled|,0.90408058
+dial,12,1.0,0.5,,,,test risk,0.85042993
+dial,12,1.0,0.5,,,,|theta - separate|,0.2954016
+dial,12,1.0,0.5,,,,|theta - pooled|,0.84704371
+dial,12,1.0,0.7,,,,test risk,0.81947234
+dial,12,1.0,0.7,,,,|theta - separate|,0.40810819
+dial,12,1.0,0.7,,,,|theta - pooled|,0.79032289
+dial,12,1.0,0.8,,,,test risk,0.80267222
+dial,12,1.0,0.8,,,,|theta - separate|,0.46905002
+dial,12,1.0,0.8,,,,|theta - pooled|,0.7577664
+dial,12,1.0,0.9,,,,test risk,0.77849364
+dial,12,1.0,0.9,,,,|theta - separate|,0.53768416
+dial,12,1.0,0.9,,,,|theta - pooled|,0.70828962
+dial,12,1.0,0.95,,,,test risk,0.75326375
+dial,12,1.0,0.95,,,,|theta - separate|,0.58361469
+dial,12,1.0,0.95,,,,|theta - pooled|,0.65267488
+dial,12,1.0,0.99,,,,test risk,0.68349159
+dial,12,1.0,0.99,,,,|theta - separate|,0.69446463
+dial,12,1.0,0.99,,,,|theta - pooled|,0.46547612
+dial,12,1.0,0.999,,,,test risk,0.61895941
+dial,12,1.0,0.999,,,,|theta - separate|,0.90481609
+dial,12,1.0,0.999,,,,|theta - pooled|,0.15189302
+dial,12,1.0,,,,,"test risk, pooled",0.61126891
+dial,13,0.0,0.0,,,,test risk,0.92561121
+dial,13,0.0,0.0,,,,|theta - separate|,0
+dial,13,0.0,0.0,,,,|theta - pooled|,1.452692
+dial,13,0.0,0.05,,,,test risk,0.92189775
+dial,13,0.0,0.05,,,,|theta - separate|,0.037044018
+dial,13,0.0,0.05,,,,|theta - pooled|,1.4324575
+dial,13,0.0,0.1,,,,test risk,0.91944886
+dial,13,0.0,0.1,,,,|theta - separate|,0.074534307
+dial,13,0.0,0.1,,,,|theta - pooled|,1.4137463
+dial,13,0.0,0.2,,,,test risk,0.91743971
+dial,13,0.0,0.2,,,,|theta - separate|,0.14818883
+dial,13,0.0,0.2,,,,|theta - pooled|,1.3771289
+dial,13,0.0,0.3,,,,test risk,0.91909088
+dial,13,0.0,0.3,,,,|theta - separate|,0.22105549
+dial,13,0.0,0.3,,,,|theta - pooled|,1.3414375
+dial,13,0.0,0.5,,,,test risk,0.9336935
+dial,13,0.0,0.5,,,,|theta - separate|,0.36981635
+dial,13,0.0,0.5,,,,|theta - pooled|,1.2725338
+dial,13,0.0,0.7,,,,test risk,0.96581621
+dial,13,0.0,0.7,,,,|theta - separate|,0.5294688
+dial,13,0.0,0.7,,,,|theta - pooled|,1.2048083
+dial,13,0.0,0.8,,,,test risk,0.99005212
+dial,13,0.0,0.8,,,,|theta - separate|,0.61605238
+dial,13,0.0,0.8,,,,|theta - pooled|,1.1669271
+dial,13,0.0,0.9,,,,test risk,1.0218863
+dial,13,0.0,0.9,,,,|theta - separate|,0.71176989
+dial,13,0.0,0.9,,,,|theta - pooled|,1.1103839
+dial,13,0.0,0.95,,,,test risk,1.0447311
+dial,13,0.0,0.95,,,,|theta - separate|,0.77264816
+dial,13,0.0,0.95,,,,|theta - pooled|,1.0467421
+dial,13,0.0,0.99,,,,test risk,1.1134265
+dial,13,0.0,0.99,,,,|theta - separate|,0.91089911
+dial,13,0.0,0.99,,,,|theta - pooled|,0.81956737
+dial,13,0.0,0.999,,,,test risk,1.3686319
+dial,13,0.0,0.999,,,,|theta - separate|,1.2355603
+dial,13,0.0,0.999,,,,|theta - pooled|,0.31865411
+dial,13,0.0,,,,,"test risk, pooled",1.5903112
+dial,13,0.5,0.0,,,,test risk,0.83834133
+dial,13,0.5,0.0,,,,|theta - separate|,0
+dial,13,0.5,0.0,,,,|theta - pooled|,1.2094005
+dial,13,0.5,0.05,,,,test risk,0.82744297
+dial,13,0.5,0.05,,,,|theta - separate|,0.035276405
+dial,13,0.5,0.05,,,,|theta - pooled|,1.1885613
+dial,13,0.5,0.1,,,,test risk,0.81803782
+dial,13,0.5,0.1,,,,|theta - separate|,0.070480209
+dial,13,0.5,0.1,,,,|theta - pooled|,1.1693562
+dial,13,0.5,0.2,,,,test risk,0.80151242
+dial,13,0.5,0.2,,,,|theta - separate|,0.1391058
+dial,13,0.5,0.2,,,,|theta - pooled|,1.1319334
+dial,13,0.5,0.3,,,,test risk,0.78778742
+dial,13,0.5,0.3,,,,|theta - separate|,0.20644498
+dial,13,0.5,0.3,,,,|theta - pooled|,1.0955551
+dial,13,0.5,0.5,,,,test risk,0.76853244
+dial,13,0.5,0.5,,,,|theta - separate|,0.34289459
+dial,13,0.5,0.5,,,,|theta - pooled|,1.0253867
+dial,13,0.5,0.7,,,,test risk,0.76087344
+dial,13,0.5,0.7,,,,|theta - separate|,0.48882381
+dial,13,0.5,0.7,,,,|theta - pooled|,0.95689307
+dial,13,0.5,0.8,,,,test risk,0.76144626
+dial,13,0.5,0.8,,,,|theta - separate|,0.56800791
+dial,13,0.5,0.8,,,,|theta - pooled|,0.91950395
+dial,13,0.5,0.9,,,,test risk,0.76338441
+dial,13,0.5,0.9,,,,|theta - separate|,0.65546764
+dial,13,0.5,0.9,,,,|theta - pooled|,0.86583391
+dial,13,0.5,0.95,,,,test risk,0.76250234
+dial,13,0.5,0.95,,,,|theta - separate|,0.71038442
+dial,13,0.5,0.95,,,,|theta - pooled|,0.80754795
+dial,13,0.5,0.99,,,,test risk,0.76616454
+dial,13,0.5,0.99,,,,|theta - separate|,0.82727117
+dial,13,0.5,0.99,,,,|theta - pooled|,0.60846229
+dial,13,0.5,0.999,,,,test risk,0.86704017
+dial,13,0.5,0.999,,,,|theta - separate|,1.0691996
+dial,13,0.5,0.999,,,,|theta - pooled|,0.2206841
+dial,13,0.5,,,,,"test risk, pooled",0.96998162
+dial,13,0.9,0.0,,,,test risk,0.83647995
+dial,13,0.9,0.0,,,,|theta - separate|,0
+dial,13,0.9,0.0,,,,|theta - pooled|,1.0629465
+dial,13,0.9,0.05,,,,test risk,0.81826961
+dial,13,0.9,0.05,,,,|theta - separate|,0.038233595
+dial,13,0.9,0.05,,,,|theta - pooled|,1.0364874
+dial,13,0.9,0.1,,,,test risk,0.80187869
+dial,13,0.9,0.1,,,,|theta - separate|,0.075994057
+dial,13,0.9,0.1,,,,|theta - pooled|,1.0119654
+dial,13,0.9,0.2,,,,test risk,0.77153529
+dial,13,0.9,0.2,,,,|theta - separate|,0.14946692
+dial,13,0.9,0.2,,,,|theta - pooled|,0.96454677
+dial,13,0.9,0.3,,,,test risk,0.74410461
+dial,13,0.9,0.3,,,,|theta - separate|,0.22123057
+dial,13,0.9,0.3,,,,|theta - pooled|,0.91898895
+dial,13,0.9,0.5,,,,test risk,0.69726191
+dial,13,0.9,0.5,,,,|theta - separate|,0.36457151
+dial,13,0.9,0.5,,,,|theta - pooled|,0.8331637
+dial,13,0.9,0.7,,,,test risk,0.66026445
+dial,13,0.9,0.7,,,,|theta - separate|,0.51364352
+dial,13,0.9,0.7,,,,|theta - pooled|,0.75387064
+dial,13,0.9,0.8,,,,test risk,0.64426238
+dial,13,0.9,0.8,,,,|theta - separate|,0.59243075
+dial,13,0.9,0.8,,,,|theta - pooled|,0.71393273
+dial,13,0.9,0.9,,,,test risk,0.62557225
+dial,13,0.9,0.9,,,,|theta - separate|,0.67708321
+dial,13,0.9,0.9,,,,|theta - pooled|,0.66144029
+dial,13,0.9,0.95,,,,test risk,0.60806014
+dial,13,0.9,0.95,,,,|theta - separate|,0.72737402
+dial,13,0.9,0.95,,,,|theta - pooled|,0.6076161
+dial,13,0.9,0.99,,,,test risk,0.56270085
+dial,13,0.9,0.99,,,,|theta - separate|,0.81999419
+dial,13,0.9,0.99,,,,|theta - pooled|,0.42824765
+dial,13,0.9,0.999,,,,test risk,0.54281632
+dial,13,0.9,0.999,,,,|theta - separate|,0.9870919
+dial,13,0.9,0.999,,,,|theta - pooled|,0.12808078
+dial,13,0.9,,,,,"test risk, pooled",0.55774805
+dial,13,1.0,0.0,,,,test risk,0.86432898
+dial,13,1.0,0.0,,,,|theta - separate|,0
+dial,13,1.0,0.0,,,,|theta - pooled|,1.0601323
+dial,13,1.0,0.05,,,,test risk,0.84363897
+dial,13,1.0,0.05,,,,|theta - separate|,0.040612083
+dial,13,1.0,0.05,,,,|theta - pooled|,1.0304418
+dial,13,1.0,0.1,,,,test risk,0.82490961
+dial,13,1.0,0.1,,,,|theta - separate|,0.080681403
+dial,13,1.0,0.1,,,,|theta - pooled|,1.0028072
+dial,13,1.0,0.2,,,,test risk,0.79019296
+dial,13,1.0,0.2,,,,|theta - separate|,0.15875605
+dial,13,1.0,0.2,,,,|theta - pooled|,0.94945898
+dial,13,1.0,0.3,,,,test risk,0.75875055
+dial,13,1.0,0.3,,,,|theta - separate|,0.23503316
+dial,13,1.0,0.3,,,,|theta - pooled|,0.89841255
+dial,13,1.0,0.5,,,,test risk,0.70480191
+dial,13,1.0,0.5,,,,|theta - separate|,0.38669366
+dial,13,1.0,0.5,,,,|theta - pooled|,0.80330517
+dial,13,1.0,0.7,,,,test risk,0.66150605
+dial,13,1.0,0.7,,,,|theta - separate|,0.54241416
+dial,13,1.0,0.7,,,,|theta - pooled|,0.71792172
+dial,13,1.0,0.8,,,,test risk,0.64234175
+dial,13,1.0,0.8,,,,|theta - separate|,0.62356302
+dial,13,1.0,0.8,,,,|theta - pooled|,0.6766969
+dial,13,1.0,0.9,,,,test risk,0.6198648
+dial,13,1.0,0.9,,,,|theta - separate|,0.70943903
+dial,13,1.0,0.9,,,,|theta - pooled|,0.62489027
+dial,13,1.0,0.95,,,,test risk,0.59917492
+dial,13,1.0,0.95,,,,|theta - separate|,0.75903709
+dial,13,1.0,0.95,,,,|theta - pooled|,0.57307784
+dial,13,1.0,0.99,,,,test risk,0.54281238
+dial,13,1.0,0.99,,,,|theta - separate|,0.84430579
+dial,13,1.0,0.99,,,,|theta - pooled|,0.39916239
+dial,13,1.0,0.999,,,,test risk,0.49386434
+dial,13,1.0,0.999,,,,|theta - separate|,0.99478612
+dial,13,1.0,0.999,,,,|theta - pooled|,0.11174296
+dial,13,1.0,,,,,"test risk, pooled",0.48970218
+dial,14,0.0,0.0,,,,test risk,0.7348916
+dial,14,0.0,0.0,,,,|theta - separate|,0
+dial,14,0.0,0.0,,,,|theta - pooled|,1.1332415
+dial,14,0.0,0.05,,,,test risk,0.7376821
+dial,14,0.0,0.05,,,,|theta - separate|,0.038063624
+dial,14,0.0,0.05,,,,|theta - pooled|,1.1098113
+dial,14,0.0,0.1,,,,test risk,0.74119694
+dial,14,0.0,0.1,,,,|theta - separate|,0.075392428
+dial,14,0.0,0.1,,,,|theta - pooled|,1.0884428
+dial,14,0.0,0.2,,,,test risk,0.75076081
+dial,14,0.0,0.2,,,,|theta - separate|,0.14706113
+dial,14,0.0,0.2,,,,|theta - pooled|,1.0475899
+dial,14,0.0,0.3,,,,test risk,0.76339468
+dial,14,0.0,0.3,,,,|theta - separate|,0.21606272
+dial,14,0.0,0.3,,,,|theta - pooled|,1.0087258
+dial,14,0.0,0.5,,,,test risk,0.79788885
+dial,14,0.0,0.5,,,,|theta - separate|,0.35260377
+dial,14,0.0,0.5,,,,|theta - pooled|,0.93586713
+dial,14,0.0,0.7,,,,test risk,0.84704621
+dial,14,0.0,0.7,,,,|theta - separate|,0.49506961
+dial,14,0.0,0.7,,,,|theta - pooled|,0.86799609
+dial,14,0.0,0.8,,,,test risk,0.8789128
+dial,14,0.0,0.8,,,,|theta - separate|,0.57100558
+dial,14,0.0,0.8,,,,|theta - pooled|,0.83289218
+dial,14,0.0,0.9,,,,test risk,0.9184925
+dial,14,0.0,0.9,,,,|theta - separate|,0.65318702
+dial,14,0.0,0.9,,,,|theta - pooled|,0.78464015
+dial,14,0.0,0.95,,,,test risk,0.94564379
+dial,14,0.0,0.95,,,,|theta - separate|,0.70257925
+dial,14,0.0,0.95,,,,|theta - pooled|,0.73266047
+dial,14,0.0,0.99,,,,test risk,1.0054
+dial,14,0.0,0.99,,,,|theta - separate|,0.80000103
+dial,14,0.0,0.99,,,,|theta - pooled|,0.5452445
+dial,14,0.0,0.999,,,,test risk,1.1485708
+dial,14,0.0,0.999,,,,|theta - separate|,1.0176063
+dial,14,0.0,0.999,,,,|theta - pooled|,0.17458767
+dial,14,0.0,,,,,"test risk, pooled",1.23345
+dial,14,0.5,0.0,,,,test risk,0.81578962
+dial,14,0.5,0.0,,,,|theta - separate|,0
+dial,14,0.5,0.0,,,,|theta - pooled|,1.188189
+dial,14,0.5,0.05,,,,test risk,0.80917159
+dial,14,0.5,0.05,,,,|theta - separate|,0.039436401
+dial,14,0.5,0.05,,,,|theta - pooled|,1.167935
+dial,14,0.5,0.1,,,,test risk,0.8044226
+dial,14,0.5,0.1,,,,|theta - separate|,0.077833661
+dial,14,0.5,0.1,,,,|theta - pooled|,1.1508498
+dial,14,0.5,0.2,,,,test risk,0.79736696
+dial,14,0.5,0.2,,,,|theta - separate|,0.14898963
+dial,14,0.5,0.2,,,,|theta - pooled|,1.1194222
+dial,14,0.5,0.3,,,,test risk,0.79290553
+dial,14,0.5,0.3,,,,|theta - separate|,0.21377863
+dial,14,0.5,0.3,,,,|theta - pooled|,1.0908277
+dial,14,0.5,0.5,,,,test risk,0.78991319
+dial,14,0.5,0.5,,,,|theta - separate|,0.3321568
+dial,14,0.5,0.5,,,,|theta - pooled|,1.0391914
+dial,14,0.5,0.7,,,,test risk,0.79300348
+dial,14,0.5,0.7,,,,|theta - separate|,0.44615925
+dial,14,0.5,0.7,,,,|theta - pooled|,0.9895284
+dial,14,0.5,0.8,,,,test risk,0.79561668
+dial,14,0.5,0.8,,,,|theta - separate|,0.50506124
+dial,14,0.5,0.8,,,,|theta - pooled|,0.96031165
+dial,14,0.5,0.9,,,,test risk,0.79543794
+dial,14,0.5,0.9,,,,|theta - separate|,0.57009241
+dial,14,0.5,0.9,,,,|theta - pooled|,0.91334356
+dial,14,0.5,0.95,,,,test risk,0.7889955
+dial,14,0.5,0.95,,,,|theta - separate|,0.61434627
+dial,14,0.5,0.95,,,,|theta - pooled|,0.85774431
+dial,14,0.5,0.99,,,,test risk,0.76375198
+dial,14,0.5,0.99,,,,|theta - separate|,0.73336623
+dial,14,0.5,0.99,,,,|theta - pooled|,0.65224319
+dial,14,0.5,0.999,,,,test risk,0.7828077
+dial,14,0.5,0.999,,,,|theta - separate|,1.0259935
+dial,14,0.5,0.999,,,,|theta - pooled|,0.22095336
+dial,14,0.5,,,,,"test risk, pooled",0.83109714
+dial,14,0.9,0.0,,,,test risk,0.76169917
+dial,14,0.9,0.0,,,,|theta - separate|,0
+dial,14,0.9,0.0,,,,|theta - pooled|,1.1042538
+dial,14,0.9,0.05,,,,test risk,0.7487263
+dial,14,0.9,0.05,,,,|theta - separate|,0.038552812
+dial,14,0.9,0.05,,,,|theta - pooled|,1.0843998
+dial,14,0.9,0.1,,,,test risk,0.73811478
+dial,14,0.9,0.1,,,,|theta - separate|,0.076024305
+dial,14,0.9,0.1,,,,|theta - pooled|,1.0678811
+dial,14,0.9,0.2,,,,test risk,0.71932364
+dial,14,0.9,0.2,,,,|theta - separate|,0.14498529
+dial,14,0.9,0.2,,,,|theta - pooled|,1.0378238
+dial,14,0.9,0.3,,,,test risk,0.7030175
+dial,14,0.9,0.3,,,,|theta - separate|,0.20699199
+dial,14,0.9,0.3,,,,|theta - pooled|,1.0108578
+dial,14,0.9,0.5,,,,test risk,0.67531808
+dial,14,0.9,0.5,,,,|theta - separate|,0.31782613
+dial,14,0.9,0.5,,,,|theta - pooled|,0.96289263
+dial,14,0.9,0.7,,,,test risk,0.65053318
+dial,14,0.9,0.7,,,,|theta - separate|,0.42154389
+dial,14,0.9,0.7,,,,|theta - pooled|,0.91693733
+dial,14,0.9,0.8,,,,test risk,0.63664061
+dial,14,0.9,0.8,,,,|theta - separate|,0.47426538
+dial,14,0.9,0.8,,,,|theta - pooled|,0.88953545
+dial,14,0.9,0.9,,,,test risk,0.61521087
+dial,14,0.9,0.9,,,,|theta - separate|,0.53250508
+dial,14,0.9,0.9,,,,|theta - pooled|,0.84490373
+dial,14,0.9,0.95,,,,test risk,0.59155226
+dial,14,0.9,0.95,,,,|theta - separate|,0.57326693
+dial,14,0.9,0.95,,,,|theta - pooled|,0.79212669
+dial,14,0.9,0.99,,,,test risk,0.5218079
+dial,14,0.9,0.99,,,,|theta - separate|,0.68652051
+dial,14,0.9,0.99,,,,|theta - pooled|,0.60103341
+dial,14,0.9,0.999,,,,test risk,0.4555966
+dial,14,0.9,0.999,,,,|theta - separate|,0.95561541
+dial,14,0.9,0.999,,,,|theta - pooled|,0.20398801
+dial,14,0.9,,,,,"test risk, pooled",0.46145607
+dial,14,1.0,0.0,,,,test risk,0.69867286
+dial,14,1.0,0.0,,,,|theta - separate|,0
+dial,14,1.0,0.0,,,,|theta - pooled|,1.0240018
+dial,14,1.0,0.05,,,,test risk,0.6845996
+dial,14,1.0,0.05,,,,|theta - separate|,0.037482204
+dial,14,1.0,0.05,,,,|theta - pooled|,1.0031749
+dial,14,1.0,0.1,,,,test risk,0.67283435
+dial,14,1.0,0.1,,,,|theta - separate|,0.073955519
+dial,14,1.0,0.1,,,,|theta - pooled|,0.98542584
+dial,14,1.0,0.2,,,,test risk,0.65175937
+dial,14,1.0,0.2,,,,|theta - separate|,0.14158263
+dial,14,1.0,0.2,,,,|theta - pooled|,0.95280594
+dial,14,1.0,0.3,,,,test risk,0.6332552
+dial,14,1.0,0.3,,,,|theta - separate|,0.20314823
+dial,14,1.0,0.3,,,,|theta - pooled|,0.92321538
+dial,14,1.0,0.5,,,,test risk,0.60157989
+dial,14,1.0,0.5,,,,|theta - separate|,0.31538983
+dial,14,1.0,0.5,,,,|theta - pooled|,0.87023027
+dial,14,1.0,0.7,,,,test risk,0.57356723
+dial,14,1.0,0.7,,,,|theta - separate|,0.42285377
+dial,14,1.0,0.7,,,,|theta - pooled|,0.82052588
+dial,14,1.0,0.8,,,,test risk,0.55842194
+dial,14,1.0,0.8,,,,|theta - separate|,0.47799061
+dial,14,1.0,0.8,,,,|theta - pooled|,0.79235526
+dial,14,1.0,0.9,,,,test risk,0.53607769
+dial,14,1.0,0.9,,,,|theta - separate|,0.53834485
+dial,14,1.0,0.9,,,,|theta - pooled|,0.74886187
+dial,14,1.0,0.95,,,,test risk,0.51213953
+dial,14,1.0,0.95,,,,|theta - separate|,0.57865605
+dial,14,1.0,0.95,,,,|theta - pooled|,0.69927079
+dial,14,1.0,0.99,,,,test risk,0.44106119
+dial,14,1.0,0.99,,,,|theta - separate|,0.67898837
+dial,14,1.0,0.99,,,,|theta - pooled|,0.52511391
+dial,14,1.0,0.999,,,,test risk,0.3593769
+dial,14,1.0,0.999,,,,|theta - separate|,0.90250365
+dial,14,1.0,0.999,,,,|theta - pooled|,0.1751906
+dial,14,1.0,,,,,"test risk, pooled",0.34914632
+dial,15,0.0,0.0,,,,test risk,0.96340013
+dial,15,0.0,0.0,,,,|theta - separate|,0
+dial,15,0.0,0.0,,,,|theta - pooled|,1.4457386
+dial,15,0.0,0.05,,,,test risk,0.96609073
+dial,15,0.0,0.05,,,,|theta - separate|,0.040763167
+dial,15,0.0,0.05,,,,|theta - pooled|,1.422619
+dial,15,0.0,0.1,,,,test risk,0.9699591
+dial,15,0.0,0.1,,,,|theta - separate|,0.082022768
+dial,15,0.0,0.1,,,,|theta - pooled|,1.4016093
+dial,15,0.0,0.2,,,,test risk,0.97881336
+dial,15,0.0,0.2,,,,|theta - separate|,0.16172635
+dial,15,0.0,0.2,,,,|theta - pooled|,1.3606096
+dial,15,0.0,0.3,,,,test risk,0.98913083
+dial,15,0.0,0.3,,,,|theta - separate|,0.23884871
+dial,15,0.0,0.3,,,,|theta - pooled|,1.3206024
+dial,15,0.0,0.5,,,,test risk,1.016015
+dial,15,0.0,0.5,,,,|theta - separate|,0.39296206
+dial,15,0.0,0.5,,,,|theta - pooled|,1.2422793
+dial,15,0.0,0.7,,,,test risk,1.0558402
+dial,15,0.0,0.7,,,,|theta - separate|,0.55708578
+dial,15,0.0,0.7,,,,|theta - pooled|,1.1621015
+dial,15,0.0,0.8,,,,test risk,1.0825856
+dial,15,0.0,0.8,,,,|theta - separate|,0.6467857
+dial,15,0.0,0.8,,,,|theta - pooled|,1.1150402
+dial,15,0.0,0.9,,,,test risk,1.1153336
+dial,15,0.0,0.9,,,,|theta - separate|,0.74803551
+dial,15,0.0,0.9,,,,|theta - pooled|,1.0423184
+dial,15,0.0,0.95,,,,test risk,1.136605
+dial,15,0.0,0.95,,,,|theta - separate|,0.81601327
+dial,15,0.0,0.95,,,,|theta - pooled|,0.95999505
+dial,15,0.0,0.99,,,,test risk,1.1931361
+dial,15,0.0,0.99,,,,|theta - separate|,0.98232375
+dial,15,0.0,0.99,,,,|theta - pooled|,0.68157271
+dial,15,0.0,0.999,,,,test risk,1.3588299
+dial,15,0.0,0.999,,,,|theta - separate|,1.3024518
+dial,15,0.0,0.999,,,,|theta - pooled|,0.20854484
+dial,15,0.0,,,,,"test risk, pooled",1.4539906
+dial,15,0.5,0.0,,,,test risk,0.82543519
+dial,15,0.5,0.0,,,,|theta - separate|,0
+dial,15,0.5,0.0,,,,|theta - pooled|,1.3183682
+dial,15,0.5,0.05,,,,test risk,0.82023666
+dial,15,0.5,0.05,,,,|theta - separate|,0.039532012
+dial,15,0.5,0.05,,,,|theta - pooled|,1.296761
+dial,15,0.5,0.1,,,,test risk,0.81710478
+dial,15,0.5,0.1,,,,|theta - separate|,0.079306988
+dial,15,0.5,0.1,,,,|theta - pooled|,1.2777835
+dial,15,0.5,0.2,,,,test risk,0.81231408
+dial,15,0.5,0.2,,,,|theta - separate|,0.15445318
+dial,15,0.5,0.2,,,,|theta - pooled|,1.2411215
+dial,15,0.5,0.3,,,,test risk,0.80895873
+dial,15,0.5,0.3,,,,|theta - separate|,0.2248965
+dial,15,0.5,0.3,,,,|theta - pooled|,1.2055965
+dial,15,0.5,0.5,,,,test risk,0.80590198
+dial,15,0.5,0.5,,,,|theta - separate|,0.36060099
+dial,15,0.5,0.5,,,,|theta - pooled|,1.1354824
+dial,15,0.5,0.7,,,,test risk,0.80757565
+dial,15,0.5,0.7,,,,|theta - separate|,0.5022246
+dial,15,0.5,0.7,,,,|theta - pooled|,1.0602857
+dial,15,0.5,0.8,,,,test risk,0.80913936
+dial,15,0.5,0.8,,,,|theta - separate|,0.58027272
+dial,15,0.5,0.8,,,,|theta - pooled|,1.0132959
+dial,15,0.5,0.9,,,,test risk,0.8065599
+dial,15,0.5,0.9,,,,|theta - separate|,0.67102376
+dial,15,0.5,0.9,,,,|theta - pooled|,0.93702819
+dial,15,0.5,0.95,,,,test risk,0.79736228
+dial,15,0.5,0.95,,,,|theta - separate|,0.73641584
+dial,15,0.5,0.95,,,,|theta - pooled|,0.84891933
+dial,15,0.5,0.99,,,,test risk,0.78129872
+dial,15,0.5,0.99,,,,|theta - separate|,0.91232213
+dial,15,0.5,0.99,,,,|theta - pooled|,0.55691653
+dial,15,0.5,0.999,,,,test risk,0.84727434
+dial,15,0.5,0.999,,,,|theta - separate|,1.2148757
+dial,15,0.5,0.999,,,,|theta - pooled|,0.13393357
+dial,15,0.5,,,,,"test risk, pooled",0.89078688
+dial,15,0.9,0.0,,,,test risk,0.75720381
+dial,15,0.9,0.0,,,,|theta - separate|,0
+dial,15,0.9,0.0,,,,|theta - pooled|,1.1178407
+dial,15,0.9,0.05,,,,test risk,0.74570184
+dial,15,0.9,0.05,,,,|theta - separate|,0.038537005
+dial,15,0.9,0.05,,,,|theta - pooled|,1.0979041
+dial,15,0.9,0.1,,,,test risk,0.73685271
+dial,15,0.9,0.1,,,,|theta - separate|,0.076304624
+dial,15,0.9,0.1,,,,|theta - pooled|,1.0813679
+dial,15,0.9,0.2,,,,test risk,0.72136441
+dial,15,0.9,0.2,,,,|theta - separate|,0.14540762
+dial,15,0.9,0.2,,,,|theta - pooled|,1.0507467
+dial,15,0.9,0.3,,,,test risk,0.7079108
+dial,15,0.9,0.3,,,,|theta - separate|,0.20705878
+dial,15,0.9,0.3,,,,|theta - pooled|,1.0223696
+dial,15,0.9,0.5,,,,test risk,0.68424352
+dial,15,0.9,0.5,,,,|theta - separate|,0.31747291
+dial,15,0.9,0.5,,,,|theta - pooled|,0.96826212
+dial,15,0.9,0.7,,,,test risk,0.66099961
+dial,15,0.9,0.7,,,,|theta - separate|,0.42517755
+dial,15,0.9,0.7,,,,|theta - pooled|,0.910038
+dial,15,0.9,0.8,,,,test risk,0.64667343
+dial,15,0.9,0.8,,,,|theta - separate|,0.48364809
+dial,15,0.9,0.8,,,,|theta - pooled|,0.87257884
+dial,15,0.9,0.9,,,,test risk,0.62298825
+dial,15,0.9,0.9,,,,|theta - separate|,0.55292147
+dial,15,0.9,0.9,,,,|theta - pooled|,0.81040699
+dial,15,0.9,0.95,,,,test risk,0.59641357
+dial,15,0.9,0.95,,,,|theta - separate|,0.60543469
+dial,15,0.9,0.95,,,,|theta - pooled|,0.73817803
+dial,15,0.9,0.99,,,,test risk,0.52881034
+dial,15,0.9,0.99,,,,|theta - separate|,0.75467401
+dial,15,0.9,0.99,,,,|theta - pooled|,0.50003519
+dial,15,0.9,0.999,,,,test risk,0.48847775
+dial,15,0.9,0.999,,,,|theta - separate|,1.0182332
+dial,15,0.9,0.999,,,,|theta - pooled|,0.13629728
+dial,15,0.9,,,,,"test risk, pooled",0.49004905
+dial,15,1.0,0.0,,,,test risk,0.75770453
+dial,15,1.0,0.0,,,,|theta - separate|,0
+dial,15,1.0,0.0,,,,|theta - pooled|,1.0204109
+dial,15,1.0,0.05,,,,test risk,0.74462999
+dial,15,1.0,0.05,,,,|theta - separate|,0.03829186
+dial,15,1.0,0.05,,,,|theta - pooled|,1.0010069
+dial,15,1.0,0.1,,,,test risk,0.73430276
+dial,15,1.0,0.1,,,,|theta - separate|,0.075212848
+dial,15,1.0,0.1,,,,|theta - pooled|,0.98541009
+dial,15,1.0,0.2,,,,test risk,0.71623106
+dial,15,1.0,0.2,,,,|theta - separate|,0.14178026
+dial,15,1.0,0.2,,,,|theta - pooled|,0.95750611
+dial,15,1.0,0.3,,,,test risk,0.70060287
+dial,15,1.0,0.3,,,,|theta - separate|,0.19973323
+dial,15,1.0,0.3,,,,|theta - pooled|,0.93270219
+dial,15,1.0,0.5,,,,test risk,0.67317557
+dial,15,1.0,0.5,,,,|theta - separate|,0.29903468
+dial,15,1.0,0.5,,,,|theta - pooled|,0.88749732
+dial,15,1.0,0.7,,,,test risk,0.64603708
+dial,15,1.0,0.7,,,,|theta - separate|,0.39052772
+dial,15,1.0,0.7,,,,|theta - pooled|,0.84037849
+dial,15,1.0,0.8,,,,test risk,0.62951156
+dial,15,1.0,0.8,,,,|theta - separate|,0.43884691
+dial,15,1.0,0.8,,,,|theta - pooled|,0.81034525
+dial,15,1.0,0.9,,,,test risk,0.6035317
+dial,15,1.0,0.9,,,,|theta - separate|,0.49576514
+dial,15,1.0,0.9,,,,|theta - pooled|,0.76073641
+dial,15,1.0,0.95,,,,test risk,0.57552868
+dial,15,1.0,0.95,,,,|theta - separate|,0.53904502
+dial,15,1.0,0.95,,,,|theta - pooled|,0.70335682
+dial,15,1.0,0.99,,,,test risk,0.49776388
+dial,15,1.0,0.99,,,,|theta - separate|,0.66222584
+dial,15,1.0,0.99,,,,|theta - pooled|,0.51128897
+dial,15,1.0,0.999,,,,test risk,0.41979853
+dial,15,1.0,0.999,,,,|theta - separate|,0.90417676
+dial,15,1.0,0.999,,,,|theta - pooled|,0.16589262
+dial,15,1.0,,,,,"test risk, pooled",0.41062508
+dial,16,0.0,0.0,,,,test risk,0.72182057
+dial,16,0.0,0.0,,,,|theta - separate|,0
+dial,16,0.0,0.0,,,,|theta - pooled|,1.9312867
+dial,16,0.0,0.05,,,,test risk,0.72947062
+dial,16,0.0,0.05,,,,|theta - separate|,0.043857617
+dial,16,0.0,0.05,,,,|theta - pooled|,1.9105969
+dial,16,0.0,0.1,,,,test risk,0.73806417
+dial,16,0.0,0.1,,,,|theta - separate|,0.088361592
+dial,16,0.0,0.1,,,,|theta - pooled|,1.8916543
+dial,16,0.0,0.2,,,,test risk,0.75877111
+dial,16,0.0,0.2,,,,|theta - separate|,0.17542026
+dial,16,0.0,0.2,,,,|theta - pooled|,1.8550908
+dial,16,0.0,0.3,,,,test risk,0.78408959
+dial,16,0.0,0.3,,,,|theta - separate|,0.26081523
+dial,16,0.0,0.3,,,,|theta - pooled|,1.8201198
+dial,16,0.0,0.5,,,,test risk,0.8499482
+dial,16,0.0,0.5,,,,|theta - separate|,0.43248057
+dial,16,0.0,0.5,,,,|theta - pooled|,1.7544492
+dial,16,0.0,0.7,,,,test risk,0.94142741
+dial,16,0.0,0.7,,,,|theta - separate|,0.61265087
+dial,16,0.0,0.7,,,,|theta - pooled|,1.6918701
+dial,16,0.0,0.8,,,,test risk,1.0005371
+dial,16,0.0,0.8,,,,|theta - separate|,0.7084804
+dial,16,0.0,0.8,,,,|theta - pooled|,1.6570473
+dial,16,0.0,0.9,,,,test risk,1.075562
+dial,16,0.0,0.9,,,,|theta - separate|,0.81236428
+dial,16,0.0,0.9,,,,|theta - pooled|,1.6036379
+dial,16,0.0,0.95,,,,test risk,1.130834
+dial,16,0.0,0.95,,,,|theta - separate|,0.87640495
+dial,16,0.0,0.95,,,,|theta - pooled|,1.5403142
+dial,16,0.0,0.99,,,,test risk,1.2746131
+dial,16,0.0,0.99,,,,|theta - separate|,1.0223726
+dial,16,0.0,0.99,,,,|theta - pooled|,1.279863
+dial,16,0.0,0.999,,,,test risk,1.7788648
+dial,16,0.0,0.999,,,,|theta - separate|,1.518126
+dial,16,0.0,0.999,,,,|theta - pooled|,0.52792853
+dial,16,0.0,,,,,"test risk, pooled",2.2901878
+dial,16,0.5,0.0,,,,test risk,0.70727937
+dial,16,0.5,0.0,,,,|theta - separate|,0
+dial,16,0.5,0.0,,,,|theta - pooled|,1.5685802
+dial,16,0.5,0.05,,,,test risk,0.70621816
+dial,16,0.5,0.05,,,,|theta - separate|,0.038657613
+dial,16,0.5,0.05,,,,|theta - pooled|,1.5529485
+dial,16,0.5,0.1,,,,test risk,0.70673543
+dial,16,0.5,0.1,,,,|theta - separate|,0.076833689
+dial,16,0.5,0.1,,,,|theta - pooled|,1.5399416
+dial,16,0.5,0.2,,,,test risk,0.71047096
+dial,16,0.5,0.2,,,,|theta - separate|,0.14740906
+dial,16,0.5,0.2,,,,|theta - pooled|,1.5159513
+dial,16,0.5,0.3,,,,test risk,0.71702875
+dial,16,0.5,0.3,,,,|theta - separate|,0.21147545
+dial,16,0.5,0.3,,,,|theta - pooled|,1.493929
+dial,16,0.5,0.5,,,,test risk,0.73685102
+dial,16,0.5,0.5,,,,|theta - separate|,0.32849825
+dial,16,0.5,0.5,,,,|theta - pooled|,1.4530895
+dial,16,0.5,0.7,,,,test risk,0.76505025
+dial,16,0.5,0.7,,,,|theta - separate|,0.44209326
+dial,16,0.5,0.7,,,,|theta - pooled|,1.4108897
+dial,16,0.5,0.8,,,,test risk,0.78237635
+dial,16,0.5,0.8,,,,|theta - separate|,0.50160939
+dial,16,0.5,0.8,,,,|theta - pooled|,1.3836517
+dial,16,0.5,0.9,,,,test risk,0.80169989
+dial,16,0.5,0.9,,,,|theta - separate|,0.56898649
+dial,16,0.5,0.9,,,,|theta - pooled|,1.3360511
+dial,16,0.5,0.95,,,,test risk,0.81271449
+dial,16,0.5,0.95,,,,|theta - separate|,0.61782941
+dial,16,0.5,0.95,,,,|theta - pooled|,1.276159
+dial,16,0.5,0.99,,,,test risk,0.84690056
+dial,16,0.5,0.99,,,,|theta - separate|,0.77135239
+dial,16,0.5,0.99,,,,|theta - pooled|,1.0358642
+dial,16,0.5,0.999,,,,test risk,1.0860115
+dial,16,0.5,0.999,,,,|theta - separate|,1.2383849
+dial,16,0.5,0.999,,,,|theta - pooled|,0.41010645
+dial,16,0.5,,,,,"test risk, pooled",1.3637883
+dial,16,0.9,0.0,,,,test risk,0.70743496
+dial,16,0.9,0.0,,,,|theta - separate|,0
+dial,16,0.9,0.0,,,,|theta - pooled|,1.1084056
+dial,16,0.9,0.05,,,,test risk,0.69924759
+dial,16,0.9,0.05,,,,|theta - separate|,0.032583477
+dial,16,0.9,0.05,,,,|theta - pooled|,1.0941306
+dial,16,0.9,0.1,,,,test risk,0.69282254
+dial,16,0.9,0.1,,,,|theta - separate|,0.064325404
+dial,16,0.9,0.1,,,,|theta - pooled|,1.0827462
+dial,16,0.9,0.2,,,,test risk,0.68179459
+dial,16,0.9,0.2,,,,|theta - separate|,0.12192078
+dial,16,0.9,0.2,,,,|theta - pooled|,1.0622464
+dial,16,0.9,0.3,,,,test risk,0.67248251
+dial,16,0.9,0.3,,,,|theta - separate|,0.17269759
+dial,16,0.9,0.3,,,,|theta - pooled|,1.0439123
+dial,16,0.9,0.5,,,,test risk,0.65681454
+dial,16,0.9,0.5,,,,|theta - separate|,0.26116999
+dial,16,0.9,0.5,,,,|theta - pooled|,1.0106037
+dial,16,0.9,0.7,,,,test risk,0.64216495
+dial,16,0.9,0.7,,,,|theta - separate|,0.34229991
+dial,16,0.9,0.7,,,,|theta - pooled|,0.97576532
+dial,16,0.9,0.8,,,,test risk,0.63317911
+dial,16,0.9,0.8,,,,|theta - separate|,0.38379538
+dial,16,0.9,0.8,,,,|theta - pooled|,0.95241392
+dial,16,0.9,0.9,,,,test risk,0.61801001
+dial,16,0.9,0.9,,,,|theta - separate|,0.43172801
+dial,16,0.9,0.9,,,,|theta - pooled|,0.91047909
+dial,16,0.9,0.95,,,,test risk,0.6004777
+dial,16,0.9,0.95,,,,|theta - separate|,0.46972605
+dial,16,0.9,0.95,,,,|theta - pooled|,0.85770563
+dial,16,0.9,0.99,,,,test risk,0.55395469
+dial,16,0.9,0.99,,,,|theta - separate|,0.6010886
+dial,16,0.9,0.99,,,,|theta - pooled|,0.65907955
+dial,16,0.9,0.999,,,,test risk,0.56085132
+dial,16,0.9,0.999,,,,|theta - separate|,0.92616915
+dial,16,0.9,0.999,,,,|theta - pooled|,0.23706315
+dial,16,0.9,,,,,"test risk, pooled",0.62157674
+dial,16,1.0,0.0,,,,test risk,0.71238575
+dial,16,1.0,0.0,,,,|theta - separate|,0
+dial,16,1.0,0.0,,,,|theta - pooled|,0.91129068
+dial,16,1.0,0.05,,,,test risk,0.70235136
+dial,16,1.0,0.05,,,,|theta - separate|,0.030269194
+dial,16,1.0,0.05,,,,|theta - pooled|,0.89462145
+dial,16,1.0,0.1,,,,test risk,0.69399019
+dial,16,1.0,0.1,,,,|theta - separate|,0.059961965
+dial,16,1.0,0.1,,,,|theta - pooled|,0.88049078
+dial,16,1.0,0.2,,,,test risk,0.67877707
+dial,16,1.0,0.2,,,,|theta - separate|,0.11533625
+dial,16,1.0,0.2,,,,|theta - pooled|,0.85418069
+dial,16,1.0,0.3,,,,test risk,0.66513863
+dial,16,1.0,0.3,,,,|theta - separate|,0.16631424
+dial,16,1.0,0.3,,,,|theta - pooled|,0.82988514
+dial,16,1.0,0.5,,,,test risk,0.64115595
+dial,16,1.0,0.5,,,,|theta - separate|,0.26099487
+dial,16,1.0,0.5,,,,|theta - pooled|,0.78534151
+dial,16,1.0,0.7,,,,test risk,0.6190338
+dial,16,1.0,0.7,,,,|theta - separate|,0.35348167
+dial,16,1.0,0.7,,,,|theta - pooled|,0.74188602
+dial,16,1.0,0.8,,,,test risk,0.60643453
+dial,16,1.0,0.8,,,,|theta - separate|,0.40149844
+dial,16,1.0,0.8,,,,|theta - pooled|,0.71595884
+dial,16,1.0,0.9,,,,test risk,0.58683746
+dial,16,1.0,0.9,,,,|theta - separate|,0.45484218
+dial,16,1.0,0.9,,,,|theta - pooled|,0.67365113
+dial,16,1.0,0.95,,,,test risk,0.56502635
+dial,16,1.0,0.95,,,,|theta - separate|,0.49198879
+dial,16,1.0,0.95,,,,|theta - pooled|,0.62319541
+dial,16,1.0,0.99,,,,test risk,0.50122829
+dial,16,1.0,0.99,,,,|theta - separate|,0.59633037
+dial,16,1.0,0.99,,,,|theta - pooled|,0.44382242
+dial,16,1.0,0.999,,,,test risk,0.44169566
+dial,16,1.0,0.999,,,,|theta - separate|,0.81503822
+dial,16,1.0,0.999,,,,|theta - pooled|,0.13557446
+dial,16,1.0,,,,,"test risk, pooled",0.43556885
+dial,17,0.0,0.0,,,,test risk,0.74326729
+dial,17,0.0,0.0,,,,|theta - separate|,0
+dial,17,0.0,0.0,,,,|theta - pooled|,1.8497882
+dial,17,0.0,0.05,,,,test risk,0.74635593
+dial,17,0.0,0.05,,,,|theta - separate|,0.042573542
+dial,17,0.0,0.05,,,,|theta - pooled|,1.8310933
+dial,17,0.0,0.1,,,,test risk,0.7501678
+dial,17,0.0,0.1,,,,|theta - separate|,0.085281285
+dial,17,0.0,0.1,,,,|theta - pooled|,1.8149786
+dial,17,0.0,0.2,,,,test risk,0.76018544
+dial,17,0.0,0.2,,,,|theta - separate|,0.16653586
+dial,17,0.0,0.2,,,,|theta - pooled|,1.7843346
+dial,17,0.0,0.3,,,,test risk,0.77297685
+dial,17,0.0,0.3,,,,|theta - separate|,0.24346977
+dial,17,0.0,0.3,,,,|theta - pooled|,1.7553951
+dial,17,0.0,0.5,,,,test risk,0.80683416
+dial,17,0.0,0.5,,,,|theta - separate|,0.39164921
+dial,17,0.0,0.5,,,,|theta - pooled|,1.7010437
+dial,17,0.0,0.7,,,,test risk,0.85402531
+dial,17,0.0,0.7,,,,|theta - separate|,0.54102719
+dial,17,0.0,0.7,,,,|theta - pooled|,1.6460773
+dial,17,0.0,0.8,,,,test risk,0.88441151
+dial,17,0.0,0.8,,,,|theta - separate|,0.61941651
+dial,17,0.0,0.8,,,,|theta - pooled|,1.6116947
+dial,17,0.0,0.9,,,,test risk,0.92308827
+dial,17,0.0,0.9,,,,|theta - separate|,0.70643294
+dial,17,0.0,0.9,,,,|theta - pooled|,1.5525945
+dial,17,0.0,0.95,,,,test risk,0.95358361
+dial,17,0.0,0.95,,,,|theta - separate|,0.76665927
+dial,17,0.0,0.95,,,,|theta - pooled|,1.4782885
+dial,17,0.0,0.99,,,,test risk,1.0673179
+dial,17,0.0,0.99,,,,|theta - separate|,0.94925018
+dial,17,0.0,0.99,,,,|theta - pooled|,1.1797111
+dial,17,0.0,0.999,,,,test risk,1.5450887
+dial,17,0.0,0.999,,,,|theta - separate|,1.4946127
+dial,17,0.0,0.999,,,,|theta - pooled|,0.44277051
+dial,17,0.0,,,,,"test risk, pooled",1.9599511
+dial,17,0.5,0.0,,,,test risk,0.82715939
+dial,17,0.5,0.0,,,,|theta - separate|,0
+dial,17,0.5,0.0,,,,|theta - pooled|,1.4584641
+dial,17,0.5,0.05,,,,test risk,0.81839576
+dial,17,0.5,0.05,,,,|theta - separate|,0.044257142
+dial,17,0.5,0.05,,,,|theta - pooled|,1.4332829
+dial,17,0.5,0.1,,,,test risk,0.81104723
+dial,17,0.5,0.1,,,,|theta - separate|,0.08868936
+dial,17,0.5,0.1,,,,|theta - pooled|,1.4101843
+dial,17,0.5,0.2,,,,test risk,0.79892491
+dial,17,0.5,0.2,,,,|theta - separate|,0.1747526
+dial,17,0.5,0.2,,,,|theta - pooled|,1.3658515
+dial,17,0.5,0.3,,,,test risk,0.7900273
+dial,17,0.5,0.3,,,,|theta - separate|,0.25781137
+dial,17,0.5,0.3,,,,|theta - pooled|,1.3238089
+dial,17,0.5,0.5,,,,test risk,0.78177815
+dial,17,0.5,0.5,,,,|theta - separate|,0.42062599
+dial,17,0.5,0.5,,,,|theta - pooled|,1.245666
+dial,17,0.5,0.7,,,,test risk,0.78671533
+dial,17,0.5,0.7,,,,|theta - separate|,0.58663559
+dial,17,0.5,0.7,,,,|theta - pooled|,1.1718557
+dial,17,0.5,0.8,,,,test risk,0.7937468
+dial,17,0.5,0.8,,,,|theta - separate|,0.67365602
+dial,17,0.5,0.8,,,,|theta - pooled|,1.1311061
+dial,17,0.5,0.9,,,,test risk,0.80154428
+dial,17,0.5,0.9,,,,|theta - separate|,0.76817564
+dial,17,0.5,0.9,,,,|theta - pooled|,1.0699792
+dial,17,0.5,0.95,,,,test risk,0.80353375
+dial,17,0.5,0.95,,,,|theta - separate|,0.82827123
+dial,17,0.5,0.95,,,,|theta - pooled|,1.000961
+dial,17,0.5,0.99,,,,test risk,0.82459382
+dial,17,0.5,0.99,,,,|theta - separate|,0.96698214
+dial,17,0.5,0.99,,,,|theta - pooled|,0.75619799
+dial,17,0.5,0.999,,,,test risk,1.0245095
+dial,17,0.5,0.999,,,,|theta - separate|,1.2808515
+dial,17,0.5,0.999,,,,|theta - pooled|,0.26190519
+dial,17,0.5,,,,,"test risk, pooled",1.1972249
+dial,17,0.9,0.0,,,,test risk,0.76313925
+dial,17,0.9,0.0,,,,|theta - separate|,0
+dial,17,0.9,0.0,,,,|theta - pooled|,1.109828
+dial,17,0.9,0.05,,,,test risk,0.74819841
+dial,17,0.9,0.05,,,,|theta - separate|,0.041025801
+dial,17,0.9,0.05,,,,|theta - pooled|,1.0837877
+dial,17,0.9,0.1,,,,test risk,0.73524651
+dial,17,0.9,0.1,,,,|theta - separate|,0.081868778
+dial,17,0.9,0.1,,,,|theta - pooled|,1.0599988
+dial,17,0.9,0.2,,,,test risk,0.71185158
+dial,17,0.9,0.2,,,,|theta - separate|,0.16002322
+dial,17,0.9,0.2,,,,|theta - pooled|,1.0146237
+dial,17,0.9,0.3,,,,test risk,0.69142826
+dial,17,0.9,0.3,,,,|theta - separate|,0.23410703
+dial,17,0.9,0.3,,,,|theta - pooled|,0.97186481
+dial,17,0.9,0.5,,,,test risk,0.6580893
+dial,17,0.9,0.5,,,,|theta - separate|,0.3759137
+dial,17,0.9,0.5,,,,|theta - pooled|,0.89261856
+dial,17,0.9,0.7,,,,test risk,0.63226568
+dial,17,0.9,0.7,,,,|theta - separate|,0.51739685
+dial,17,0.9,0.7,,,,|theta - pooled|,0.81759275
+dial,17,0.9,0.8,,,,test risk,0.6197761
+dial,17,0.9,0.8,,,,|theta - separate|,0.59096322
+dial,17,0.9,0.8,,,,|theta - pooled|,0.77631148
+dial,17,0.9,0.9,,,,test risk,0.60097899
+dial,17,0.9,0.9,,,,|theta - separate|,0.67105278
+dial,17,0.9,0.9,,,,|theta - pooled|,0.71562101
+dial,17,0.9,0.95,,,,test risk,0.57968986
+dial,17,0.9,0.95,,,,|theta - separate|,0.72273134
+dial,17,0.9,0.95,,,,|theta - pooled|,0.64980398
+dial,17,0.9,0.99,,,,test risk,0.52646018
+dial,17,0.9,0.99,,,,|theta - separate|,0.837689
+dial,17,0.9,0.99,,,,|theta - pooled|,0.43995439
+dial,17,0.9,0.999,,,,test risk,0.5120584
+dial,17,0.9,0.999,,,,|theta - separate|,1.0327332
+dial,17,0.9,0.999,,,,|theta - pooled|,0.1198273
+dial,17,0.9,,,,,"test risk, pooled",0.52857808
+dial,17,1.0,0.0,,,,test risk,0.69249511
+dial,17,1.0,0.0,,,,|theta - separate|,0
+dial,17,1.0,0.0,,,,|theta - pooled|,1.032627
+dial,17,1.0,0.05,,,,test risk,0.67738689
+dial,17,1.0,0.05,,,,|theta - separate|,0.038087638
+dial,17,1.0,0.05,,,,|theta - pooled|,1.0104424
+dial,17,1.0,0.1,,,,test risk,0.66441955
+dial,17,1.0,0.1,,,,|theta - separate|,0.075692304
+dial,17,1.0,0.1,,,,|theta - pooled|,0.99100544
+dial,17,1.0,0.2,,,,test risk,0.64088954
+dial,17,1.0,0.2,,,,|theta - separate|,0.14623718
+dial,17,1.0,0.2,,,,|theta - pooled|,0.95472601
+dial,17,1.0,0.3,,,,test risk,0.62001208
+dial,17,1.0,0.3,,,,|theta - separate|,0.21127228
+dial,17,1.0,0.3,,,,|theta - pooled|,0.92134107
+dial,17,1.0,0.5,,,,test risk,0.58398207
+dial,17,1.0,0.5,,,,|theta - separate|,0.3312431
+dial,17,1.0,0.5,,,,|theta - pooled|,0.86068539
+dial,17,1.0,0.7,,,,test risk,0.5517359
+dial,17,1.0,0.7,,,,|theta - separate|,0.44676018
+dial,17,1.0,0.7,,,,|theta - pooled|,0.80252154
+dial,17,1.0,0.8,,,,test risk,0.53401721
+dial,17,1.0,0.8,,,,|theta - separate|,0.50610511
+dial,17,1.0,0.8,,,,|theta - pooled|,0.76869028
+dial,17,1.0,0.9,,,,test risk,0.50778347
+dial,17,1.0,0.9,,,,|theta - separate|,0.57164244
+dial,17,1.0,0.9,,,,|theta - pooled|,0.71566999
+dial,17,1.0,0.95,,,,test risk,0.48047722
+dial,17,1.0,0.95,,,,|theta - separate|,0.61681161
+dial,17,1.0,0.95,,,,|theta - pooled|,0.65594573
+dial,17,1.0,0.99,,,,test risk,0.40861244
+dial,17,1.0,0.99,,,,|theta - separate|,0.73132912
+dial,17,1.0,0.99,,,,|theta - pooled|,0.46332544
+dial,17,1.0,0.999,,,,test risk,0.3439507
+dial,17,1.0,0.999,,,,|theta - separate|,0.93893818
+dial,17,1.0,0.999,,,,|theta - pooled|,0.14382357
+dial,17,1.0,,,,,"test risk, pooled",0.33705562
+dial,18,0.0,0.0,,,,test risk,0.82580726
+dial,18,0.0,0.0,,,,|theta - separate|,0
+dial,18,0.0,0.0,,,,|theta - pooled|,1.2238243
+dial,18,0.0,0.05,,,,test risk,0.8273131
+dial,18,0.0,0.05,,,,|theta - separate|,0.040741052
+dial,18,0.0,0.05,,,,|theta - pooled|,1.1974478
+dial,18,0.0,0.1,,,,test risk,0.82960018
+dial,18,0.0,0.1,,,,|theta - separate|,0.080736286
+dial,18,0.0,0.1,,,,|theta - pooled|,1.1735342
+dial,18,0.0,0.2,,,,test risk,0.83639762
+dial,18,0.0,0.2,,,,|theta - separate|,0.15803204
+dial,18,0.0,0.2,,,,|theta - pooled|,1.1268573
+dial,18,0.0,0.3,,,,test risk,0.84604149
+dial,18,0.0,0.3,,,,|theta - separate|,0.23332887
+dial,18,0.0,0.3,,,,|theta - pooled|,1.081219
+dial,18,0.0,0.5,,,,test risk,0.87520006
+dial,18,0.0,0.5,,,,|theta - separate|,0.38572638
+dial,18,0.0,0.5,,,,|theta - pooled|,0.99232058
+dial,18,0.0,0.7,,,,test risk,0.92261488
+dial,18,0.0,0.7,,,,|theta - separate|,0.5505015
+dial,18,0.0,0.7,,,,|theta - pooled|,0.90618751
+dial,18,0.0,0.8,,,,test risk,0.95639618
+dial,18,0.0,0.8,,,,|theta - separate|,0.64091972
+dial,18,0.0,0.8,,,,|theta - pooled|,0.86193552
+dial,18,0.0,0.9,,,,test risk,1.0012104
+dial,18,0.0,0.9,,,,|theta - separate|,0.7404337
+dial,18,0.0,0.9,,,,|theta - pooled|,0.8049355
+dial,18,0.0,0.95,,,,test risk,1.0336717
+dial,18,0.0,0.95,,,,|theta - separate|,0.80000285
+dial,18,0.0,0.95,,,,|theta - pooled|,0.74851391
+dial,18,0.0,0.99,,,,test risk,1.1067729
+dial,18,0.0,0.99,,,,|theta - separate|,0.90472924
+dial,18,0.0,0.99,,,,|theta - pooled|,0.55934568
+dial,18,0.0,0.999,,,,test risk,1.2786648
+dial,18,0.0,0.999,,,,|theta - separate|,1.1103968
+dial,18,0.0,0.999,,,,|theta - pooled|,0.18128026
+dial,18,0.0,,,,,"test risk, pooled",1.3843185
+dial,18,0.5,0.0,,,,test risk,0.68613487
+dial,18,0.5,0.0,,,,|theta - separate|,0
+dial,18,0.5,0.0,,,,|theta - pooled|,0.93854979
+dial,18,0.5,0.05,,,,test risk,0.68046532
+dial,18,0.5,0.05,,,,|theta - separate|,0.036367767
+dial,18,0.5,0.05,,,,|theta - pooled|,0.91572931
+dial,18,0.5,0.1,,,,test risk,0.67655244
+dial,18,0.5,0.1,,,,|theta - separate|,0.071749947
+dial,18,0.5,0.1,,,,|theta - pooled|,0.895615
+dial,18,0.5,0.2,,,,test risk,0.67154896
+dial,18,0.5,0.2,,,,|theta - separate|,0.13781584
+dial,18,0.5,0.2,,,,|theta - pooled|,0.85762941
+dial,18,0.5,0.3,,,,test risk,0.66964356
+dial,18,0.5,0.3,,,,|theta - separate|,0.19912112
+dial,18,0.5,0.3,,,,|theta - pooled|,0.82182438
+dial,18,0.5,0.5,,,,test risk,0.67359285
+dial,18,0.5,0.5,,,,|theta - separate|,0.31559743
+dial,18,0.5,0.5,,,,|theta - pooled|,0.75435193
+dial,18,0.5,0.7,,,,test risk,0.68707509
+dial,18,0.5,0.7,,,,|theta - separate|,0.43400099
+dial,18,0.5,0.7,,,,|theta - pooled|,0.68870144
+dial,18,0.5,0.8,,,,test risk,0.69690369
+dial,18,0.5,0.8,,,,|theta - separate|,0.49718158
+dial,18,0.5,0.8,,,,|theta - pooled|,0.65238969
+dial,18,0.5,0.9,,,,test risk,0.70676113
+dial,18,0.5,0.9,,,,|theta - separate|,0.56724859
+dial,18,0.5,0.9,,,,|theta - pooled|,0.59986393
+dial,18,0.5,0.95,,,,test risk,0.70897468
+dial,18,0.5,0.95,,,,|theta - separate|,0.61284862
+dial,18,0.5,0.95,,,,|theta - pooled|,0.54395513
+dial,18,0.5,0.99,,,,test risk,0.70911628
+dial,18,0.5,0.99,,,,|theta - separate|,0.71223945
+dial,18,0.5,0.99,,,,|theta - pooled|,0.37060235
+dial,18,0.5,0.999,,,,test risk,0.75542253
+dial,18,0.5,0.999,,,,|theta - separate|,0.8727474
+dial,18,0.5,0.999,,,,|theta - pooled|,0.10734683
+dial,18,0.5,,,,,"test risk, pooled",0.79197567
+dial,18,0.9,0.0,,,,test risk,0.6603053
+dial,18,0.9,0.0,,,,|theta - separate|,0
+dial,18,0.9,0.0,,,,|theta - pooled|,0.93029574
+dial,18,0.9,0.05,,,,test risk,0.64541757
+dial,18,0.9,0.05,,,,|theta - separate|,0.040209785
+dial,18,0.9,0.05,,,,|theta - pooled|,0.9051405
+dial,18,0.9,0.1,,,,test risk,0.63335463
+dial,18,0.9,0.1,,,,|theta - separate|,0.079067016
+dial,18,0.9,0.1,,,,|theta - pooled|,0.88373373
+dial,18,0.9,0.2,,,,test risk,0.61263001
+dial,18,0.9,0.2,,,,|theta - separate|,0.15018108
+dial,18,0.9,0.2,,,,|theta - pooled|,0.84463742
+dial,18,0.9,0.3,,,,test risk,0.59537639
+dial,18,0.9,0.3,,,,|theta - separate|,0.2139676
+dial,18,0.9,0.3,,,,|theta - pooled|,0.80928511
+dial,18,0.9,0.5,,,,test risk,0.56791987
+dial,18,0.9,0.5,,,,|theta - separate|,0.3283916
+dial,18,0.9,0.5,,,,|theta - pooled|,0.74566551
+dial,18,0.9,0.7,,,,test risk,0.54545044
+dial,18,0.9,0.7,,,,|theta - separate|,0.43641687
+dial,18,0.9,0.7,,,,|theta - pooled|,0.68458176
+dial,18,0.9,0.8,,,,test risk,0.5332259
+dial,18,0.9,0.8,,,,|theta - separate|,0.49171821
+dial,18,0.9,0.8,,,,|theta - pooled|,0.64883438
+dial,18,0.9,0.9,,,,test risk,0.51369192
+dial,18,0.9,0.9,,,,|theta - separate|,0.55328062
+dial,18,0.9,0.9,,,,|theta - pooled|,0.59250843
+dial,18,0.9,0.95,,,,test risk,0.49174754
+dial,18,0.9,0.95,,,,|theta - separate|,0.59673018
+dial,18,0.9,0.95,,,,|theta - pooled|,0.52904196
+dial,18,0.9,0.99,,,,test risk,0.43603721
+dial,18,0.9,0.99,,,,|theta - separate|,0.70812939
+dial,18,0.9,0.99,,,,|theta - pooled|,0.33274116
+dial,18,0.9,0.999,,,,test risk,0.40119474
+dial,18,0.9,0.999,,,,|theta - separate|,0.87608412
+dial,18,0.9,0.999,,,,|theta - pooled|,0.08050143
+dial,18,0.9,,,,,"test risk, pooled",0.39994955
+dial,18,1.0,0.0,,,,test risk,0.68964304
+dial,18,1.0,0.0,,,,|theta - separate|,0
+dial,18,1.0,0.0,,,,|theta - pooled|,1.0299465
+dial,18,1.0,0.05,,,,test risk,0.67100167
+dial,18,1.0,0.05,,,,|theta - separate|,0.043879092
+dial,18,1.0,0.05,,,,|theta - pooled|,1.0024299
+dial,18,1.0,0.1,,,,test risk,0.65557201
+dial,18,1.0,0.1,,,,|theta - separate|,0.086278905
+dial,18,1.0,0.1,,,,|theta - pooled|,0.97906935
+dial,18,1.0,0.2,,,,test risk,0.62830027
+dial,18,1.0,0.2,,,,|theta - separate|,0.16407955
+dial,18,1.0,0.2,,,,|theta - pooled|,0.93635548
+dial,18,1.0,0.3,,,,test risk,0.60466426
+dial,18,1.0,0.3,,,,|theta - separate|,0.23409782
+dial,18,1.0,0.3,,,,|theta - pooled|,0.89769346
+dial,18,1.0,0.5,,,,test risk,0.56467363
+dial,18,1.0,0.5,,,,|theta - separate|,0.36017812
+dial,18,1.0,0.5,,,,|theta - pooled|,0.82817972
+dial,18,1.0,0.7,,,,test risk,0.52954727
+dial,18,1.0,0.7,,,,|theta - separate|,0.47968036
+dial,18,1.0,0.7,,,,|theta - pooled|,0.76190719
+dial,18,1.0,0.8,,,,test risk,0.51060488
+dial,18,1.0,0.8,,,,|theta - separate|,0.54103097
+dial,18,1.0,0.8,,,,|theta - pooled|,0.7236542
+dial,18,1.0,0.9,,,,test risk,0.48312887
+dial,18,1.0,0.9,,,,|theta - separate|,0.60924172
+dial,18,1.0,0.9,,,,|theta - pooled|,0.66426455
+dial,18,1.0,0.95,,,,test risk,0.4551618
+dial,18,1.0,0.95,,,,|theta - separate|,0.65668074
+dial,18,1.0,0.95,,,,|theta - pooled|,0.59778439
+dial,18,1.0,0.99,,,,test risk,0.38653671
+dial,18,1.0,0.99,,,,|theta - separate|,0.77543881
+dial,18,1.0,0.99,,,,|theta - pooled|,0.38919262
+dial,18,1.0,0.999,,,,test risk,0.33945696
+dial,18,1.0,0.999,,,,|theta - separate|,0.9635929
+dial,18,1.0,0.999,,,,|theta - pooled|,0.10115155
+dial,18,1.0,,,,,"test risk, pooled",0.33604641
+dial,19,0.0,0.0,,,,test risk,0.78436169
+dial,19,0.0,0.0,,,,|theta - separate|,0
+dial,19,0.0,0.0,,,,|theta - pooled|,1.4161172
+dial,19,0.0,0.05,,,,test risk,0.78712396
+dial,19,0.0,0.05,,,,|theta - separate|,0.036238609
+dial,19,0.0,0.05,,,,|theta - pooled|,1.3970412
+dial,19,0.0,0.1,,,,test risk,0.79069706
+dial,19,0.0,0.1,,,,|theta - separate|,0.072467082
+dial,19,0.0,0.1,,,,|theta - pooled|,1.3796562
+dial,19,0.0,0.2,,,,test risk,0.79940391
+dial,19,0.0,0.2,,,,|theta - separate|,0.14263351
+dial,19,0.0,0.2,,,,|theta - pooled|,1.3455667
+dial,19,0.0,0.3,,,,test risk,0.81013367
+dial,19,0.0,0.3,,,,|theta - separate|,0.2111463
+dial,19,0.0,0.3,,,,|theta - pooled|,1.3120115
+dial,19,0.0,0.5,,,,test risk,0.83917074
+dial,19,0.0,0.5,,,,|theta - separate|,0.35091293
+dial,19,0.0,0.5,,,,|theta - pooled|,1.2454281
+dial,19,0.0,0.7,,,,test risk,0.88295381
+dial,19,0.0,0.7,,,,|theta - separate|,0.50494547
+dial,19,0.0,0.7,,,,|theta - pooled|,1.1768561
+dial,19,0.0,0.8,,,,test risk,0.91270889
+dial,19,0.0,0.8,,,,|theta - separate|,0.59138448
+dial,19,0.0,0.8,,,,|theta - pooled|,1.1375395
+dial,19,0.0,0.9,,,,test risk,0.94940705
+dial,19,0.0,0.9,,,,|theta - separate|,0.68945259
+dial,19,0.0,0.9,,,,|theta - pooled|,1.0792204
+dial,19,0.0,0.95,,,,test risk,0.9725089
+dial,19,0.0,0.95,,,,|theta - separate|,0.75248151
+dial,19,0.0,0.95,,,,|theta - pooled|,1.0144917
+dial,19,0.0,0.99,,,,test risk,1.0256549
+dial,19,0.0,0.99,,,,|theta - separate|,0.89163343
+dial,19,0.0,0.99,,,,|theta - pooled|,0.78171606
+dial,19,0.0,0.999,,,,test risk,1.2241469
+dial,19,0.0,0.999,,,,|theta - separate|,1.2190593
+dial,19,0.0,0.999,,,,|theta - pooled|,0.27778698
+dial,19,0.0,,,,,"test risk, pooled",1.3845805
+dial,19,0.5,0.0,,,,test risk,0.89607565
+dial,19,0.5,0.0,,,,|theta - separate|,0
+dial,19,0.5,0.0,,,,|theta - pooled|,1.2008739
+dial,19,0.5,0.05,,,,test risk,0.89019367
+dial,19,0.5,0.05,,,,|theta - separate|,0.035534296
+dial,19,0.5,0.05,,,,|theta - pooled|,1.1842964
+dial,19,0.5,0.1,,,,test risk,0.88596401
+dial,19,0.5,0.1,,,,|theta - separate|,0.0700373
+dial,19,0.5,0.1,,,,|theta - pooled|,1.1706043
+dial,19,0.5,0.2,,,,test risk,0.87962902
+dial,19,0.5,0.2,,,,|theta - separate|,0.13336704
+dial,19,0.5,0.2,,,,|theta - pooled|,1.1454333
+dial,19,0.5,0.3,,,,test risk,0.87553039
+dial,19,0.5,0.3,,,,|theta - separate|,0.19056903
+dial,19,0.5,0.3,,,,|theta - pooled|,1.1223968
+dial,19,0.5,0.5,,,,test risk,0.87253543
+dial,19,0.5,0.5,,,,|theta - separate|,0.29458281
+dial,19,0.5,0.5,,,,|theta - pooled|,1.0798708
+dial,19,0.5,0.7,,,,test risk,0.87486563
+dial,19,0.5,0.7,,,,|theta - separate|,0.39467643
+dial,19,0.5,0.7,,,,|theta - pooled|,1.0359924
+dial,19,0.5,0.8,,,,test risk,0.87674876
+dial,19,0.5,0.8,,,,|theta - separate|,0.44679386
+dial,19,0.5,0.8,,,,|theta - pooled|,1.0074695
+dial,19,0.5,0.9,,,,test risk,0.87540656
+dial,19,0.5,0.9,,,,|theta - separate|,0.50606684
+dial,19,0.5,0.9,,,,|theta - pooled|,0.95728622
+dial,19,0.5,0.95,,,,test risk,0.86802062
+dial,19,0.5,0.95,,,,|theta - separate|,0.5501989
+dial,19,0.5,0.95,,,,|theta - pooled|,0.89425881
+dial,19,0.5,0.99,,,,test risk,0.84488993
+dial,19,0.5,0.99,,,,|theta - separate|,0.69434801
+dial,19,0.5,0.99,,,,|theta - pooled|,0.65338378
+dial,19,0.5,0.999,,,,test risk,0.89694889
+dial,19,0.5,0.999,,,,|theta - separate|,1.0444161
+dial,19,0.5,0.999,,,,|theta - pooled|,0.19013556
+dial,19,0.5,,,,,"test risk, pooled",0.95752435
+dial,19,0.9,0.0,,,,test risk,1.0777423
+dial,19,0.9,0.0,,,,|theta - separate|,0
+dial,19,0.9,0.0,,,,|theta - pooled|,1.167055
+dial,19,0.9,0.05,,,,test risk,1.0635455
+dial,19,0.9,0.05,,,,|theta - separate|,0.03803304
+dial,19,0.9,0.05,,,,|theta - pooled|,1.1483381
+dial,19,0.9,0.1,,,,test risk,1.0516895
+dial,19,0.9,0.1,,,,|theta - separate|,0.074898458
+dial,19,0.9,0.1,,,,|theta - pooled|,1.1327746
+dial,19,0.9,0.2,,,,test risk,1.0304865
+dial,19,0.9,0.2,,,,|theta - separate|,0.14259256
+dial,19,0.9,0.2,,,,|theta - pooled|,1.1044449
+dial,19,0.9,0.3,,,,test risk,1.011823
+dial,19,0.9,0.3,,,,|theta - separate|,0.20359754
+dial,19,0.9,0.3,,,,|theta - pooled|,1.0789405
+dial,19,0.9,0.5,,,,test risk,0.97943372
+dial,19,0.9,0.5,,,,|theta - separate|,0.31349196
+dial,19,0.9,0.5,,,,|theta - pooled|,1.0332582
+dial,19,0.9,0.7,,,,test risk,0.94948064
+dial,19,0.9,0.7,,,,|theta - separate|,0.41702818
+dial,19,0.9,0.7,,,,|theta - pooled|,0.9886124
+dial,19,0.9,0.8,,,,test risk,0.93231145
+dial,19,0.9,0.8,,,,|theta - separate|,0.46969735
+dial,19,0.9,0.8,,,,|theta - pooled|,0.96100878
+dial,19,0.9,0.9,,,,test risk,0.90595251
+dial,19,0.9,0.9,,,,|theta - separate|,0.52811237
+dial,19,0.9,0.9,,,,|theta - pooled|,0.91410777
+dial,19,0.9,0.95,,,,test risk,0.87721986
+dial,19,0.9,0.95,,,,|theta - separate|,0.56994021
+dial,19,0.9,0.95,,,,|theta - pooled|,0.85652597
+dial,19,0.9,0.99,,,,test risk,0.79178065
+dial,19,0.9,0.99,,,,|theta - separate|,0.69736138
+dial,19,0.9,0.99,,,,|theta - pooled|,0.64093022
+dial,19,0.9,0.999,,,,test risk,0.70380195
+dial,19,0.9,0.999,,,,|theta - separate|,1.0083563
+dial,19,0.9,0.999,,,,|theta - pooled|,0.21112104
+dial,19,0.9,,,,,"test risk, pooled",0.69528907
+dial,19,1.0,0.0,,,,test risk,1.1616154
+dial,19,1.0,0.0,,,,|theta - separate|,0
+dial,19,1.0,0.0,,,,|theta - pooled|,1.2232716
+dial,19,1.0,0.05,,,,test risk,1.1447568
+dial,19,1.0,0.05,,,,|theta - separate|,0.039823523
+dial,19,1.0,0.05,,,,|theta - pooled|,1.2024215
+dial,19,1.0,0.1,,,,test risk,1.1304175
+dial,19,1.0,0.1,,,,|theta - separate|,0.078707694
+dial,19,1.0,0.1,,,,|theta - pooled|,1.1843985
+dial,19,1.0,0.2,,,,test risk,1.1043165
+dial,19,1.0,0.2,,,,|theta - separate|,0.15126931
+dial,19,1.0,0.2,,,,|theta - pooled|,1.1508678
+dial,19,1.0,0.3,,,,test risk,1.0808858
+dial,19,1.0,0.3,,,,|theta - separate|,0.21824519
+dial,19,1.0,0.3,,,,|theta - pooled|,1.1199127
+dial,19,1.0,0.5,,,,test risk,1.0395777
+dial,19,1.0,0.5,,,,|theta - separate|,0.34360289
+dial,19,1.0,0.5,,,,|theta - pooled|,1.0631464
+dial,19,1.0,0.7,,,,test risk,1.00192
+dial,19,1.0,0.7,,,,|theta - separate|,0.46805413
+dial,19,1.0,0.7,,,,|theta - pooled|,1.0086165
+dial,19,1.0,0.8,,,,test risk,0.98133996
+dial,19,1.0,0.8,,,,|theta - separate|,0.53352269
+dial,19,1.0,0.8,,,,|theta - pooled|,0.97753109
+dial,19,1.0,0.9,,,,test risk,0.9509833
+dial,19,1.0,0.9,,,,|theta - separate|,0.60595581
+dial,19,1.0,0.9,,,,|theta - pooled|,0.92978334
+dial,19,1.0,0.95,,,,test risk,0.91818212
+dial,19,1.0,0.95,,,,|theta - separate|,0.65376631
+dial,19,1.0,0.95,,,,|theta - pooled|,0.87526769
+dial,19,1.0,0.99,,,,test risk,0.81662946
+dial,19,1.0,0.99,,,,|theta - separate|,0.77032832
+dial,19,1.0,0.99,,,,|theta - pooled|,0.67929046
+dial,19,1.0,0.999,,,,test risk,0.68410333
+dial,19,1.0,0.999,,,,|theta - separate|,1.0484279
+dial,19,1.0,0.999,,,,|theta - pooled|,0.25269974
+dial,19,1.0,,,,,"test risk, pooled",0.66281761
+network,0,,0.0,,32,,rms gap to kernel regression,0.060830757
+network,0,,0.0,,32,,rms change from start,0.43866229
+network,0,,0.0,,32,,final training loss,1.7920205e-11
+network,0,,0.7,,32,,rms gap to kernel regression,0.069954411
+network,0,,0.7,,32,,rms change from start,0.45898486
+network,0,,0.7,,32,,final training loss,5.583164e-11
+network,0,,0.0,,128,,rms gap to kernel regression,0.041899658
+network,0,,0.0,,128,,rms change from start,1.1922324
+network,0,,0.0,,128,,final training loss,2.27608e-12
+network,0,,0.7,,128,,rms gap to kernel regression,0.048367195
+network,0,,0.7,,128,,rms change from start,1.2491083
+network,0,,0.7,,128,,final training loss,9.2767914e-11
+network,0,,0.0,,512,,rms gap to kernel regression,0.0087983246
+network,0,,0.0,,512,,rms change from start,0.9431126
+network,0,,0.0,,512,,final training loss,4.0878289e-11
+network,0,,0.7,,512,,rms gap to kernel regression,0.01067967
+network,0,,0.7,,512,,rms change from start,1.0291597
+network,0,,0.7,,512,,final training loss,1.0940177e-11
+network,0,,0.0,,2048,,rms gap to kernel regression,0.0028213512
+network,0,,0.0,,2048,,rms change from start,0.83738862
+network,0,,0.0,,2048,,final training loss,9.5743395e-11
+network,0,,0.7,,2048,,rms gap to kernel regression,0.0030271218
+network,0,,0.7,,2048,,rms change from start,0.88976896
+network,0,,0.7,,2048,,final training loss,3.9788804e-11
+network,1,,0.0,,32,,rms gap to kernel regression,0.081121951
+network,1,,0.0,,32,,rms change from start,1.1809752
+network,1,,0.0,,32,,final training loss,6.4701998e-11
+network,1,,0.7,,32,,rms gap to kernel regression,0.069010965
+network,1,,0.7,,32,,rms change from start,1.29308
+network,1,,0.7,,32,,final training loss,6.8128744e-11
+network,1,,0.0,,128,,rms gap to kernel regression,0.013130955
+network,1,,0.0,,128,,rms change from start,0.73107707
+network,1,,0.0,,128,,final training loss,4.8953176e-11
+network,1,,0.7,,128,,rms gap to kernel regression,0.017819365
+network,1,,0.7,,128,,rms change from start,0.75068604
+network,1,,0.7,,128,,final training loss,7.2075121e-11
+network,1,,0.0,,512,,rms gap to kernel regression,0.0042207017
+network,1,,0.0,,512,,rms change from start,0.72784843
+network,1,,0.0,,512,,final training loss,5.2683566e-11
+network,1,,0.7,,512,,rms gap to kernel regression,0.0036579242
+network,1,,0.7,,512,,rms change from start,0.75800631
+network,1,,0.7,,512,,final training loss,4.8817174e-11
+network,1,,0.0,,2048,,rms gap to kernel regression,0.0012435656
+network,1,,0.0,,2048,,rms change from start,0.67025371
+network,1,,0.0,,2048,,final training loss,9.830306e-11
+network,1,,0.7,,2048,,rms gap to kernel regression,0.0017490523
+network,1,,0.7,,2048,,rms change from start,0.7296726
+network,1,,0.7,,2048,,final training loss,4.1345754e-11
+network,2,,0.0,,32,,rms gap to kernel regression,0.086315102
+network,2,,0.0,,32,,rms change from start,0.63539059
+network,2,,0.0,,32,,final training loss,6.8058387e-11
+network,2,,0.7,,32,,rms gap to kernel regression,0.10160778
+network,2,,0.7,,32,,rms change from start,0.59877842
+network,2,,0.7,,32,,final training loss,6.8925408e-11
+network,2,,0.0,,128,,rms gap to kernel regression,0.034518358
+network,2,,0.0,,128,,rms change from start,0.53952569
+network,2,,0.0,,128,,final training loss,9.3015901e-11
+network,2,,0.7,,128,,rms gap to kernel regression,0.042381222
+network,2,,0.7,,128,,rms change from start,0.51075332
+network,2,,0.7,,128,,final training loss,7.1825934e-11
+network,2,,0.0,,512,,rms gap to kernel regression,0.010354543
+network,2,,0.0,,512,,rms change from start,0.98224179
+network,2,,0.0,,512,,final training loss,9.0815747e-11
+network,2,,0.7,,512,,rms gap to kernel regression,0.019166033
+network,2,,0.7,,512,,rms change from start,0.98776413
+network,2,,0.7,,512,,final training loss,8.1002997e-11
+network,2,,0.0,,2048,,rms gap to kernel regression,0.0029326031
+network,2,,0.0,,2048,,rms change from start,0.79531308
+network,2,,0.0,,2048,,final training loss,5.5424454e-11
+network,2,,0.7,,2048,,rms gap to kernel regression,0.0035179913
+network,2,,0.7,,2048,,rms change from start,0.78165362
+network,2,,0.7,,2048,,final training loss,9.6411533e-11
+network,3,,0.0,,32,,rms gap to kernel regression,0.13851725
+network,3,,0.0,,32,,rms change from start,1.0244954
+network,3,,0.0,,32,,final training loss,5.3819078e-11
+network,3,,0.7,,32,,rms gap to kernel regression,0.16924995
+network,3,,0.7,,32,,rms change from start,1.0481552
+network,3,,0.7,,32,,final training loss,6.7108148e-11
+network,3,,0.0,,128,,rms gap to kernel regression,0.054407692
+network,3,,0.0,,128,,rms change from start,0.86043408
+network,3,,0.0,,128,,final training loss,3.7946335e-11
+network,3,,0.7,,128,,rms gap to kernel regression,0.080390818
+network,3,,0.7,,128,,rms change from start,0.8496742
+network,3,,0.7,,128,,final training loss,5.3067384e-11
+network,3,,0.0,,512,,rms gap to kernel regression,0.010001196
+network,3,,0.0,,512,,rms change from start,0.91994944
+network,3,,0.0,,512,,final training loss,4.6546153e-11
+network,3,,0.7,,512,,rms gap to kernel regression,0.013791567
+network,3,,0.7,,512,,rms change from start,0.95700215
+network,3,,0.7,,512,,final training loss,8.3068458e-11
+network,3,,0.0,,2048,,rms gap to kernel regression,0.0044147897
+network,3,,0.0,,2048,,rms change from start,0.57626357
+network,3,,0.0,,2048,,final training loss,7.5134524e-11
+network,3,,0.7,,2048,,rms gap to kernel regression,0.0047038675
+network,3,,0.7,,2048,,rms change from start,0.52668087
+network,3,,0.7,,2048,,final training loss,5.4861673e-11
+network,4,,0.0,,32,,rms gap to kernel regression,0.10924561
+network,4,,0.0,,32,,rms change from start,1.1826197
+network,4,,0.0,,32,,final training loss,6.1305769e-11
+network,4,,0.7,,32,,rms gap to kernel regression,0.085587686
+network,4,,0.7,,32,,rms change from start,1.3260334
+network,4,,0.7,,32,,final training loss,6.2693165e-11
+network,4,,0.0,,128,,rms gap to kernel regression,0.024756438
+network,4,,0.0,,128,,rms change from start,0.92415796
+network,4,,0.0,,128,,final training loss,6.1275157e-11
+network,4,,0.7,,128,,rms gap to kernel regression,0.01904593
+network,4,,0.7,,128,,rms change from start,0.96932873
+network,4,,0.7,,128,,final training loss,3.3531694e-11
+network,4,,0.0,,512,,rms gap to kernel regression,0.005059383
+network,4,,0.0,,512,,rms change from start,1.06756
+network,4,,0.0,,512,,final training loss,3.4539146e-11
+network,4,,0.7,,512,,rms gap to kernel regression,0.0061058033
+network,4,,0.7,,512,,rms change from start,1.1443458
+network,4,,0.7,,512,,final training loss,5.6336805e-11
+network,4,,0.0,,2048,,rms gap to kernel regression,0.001658981
+network,4,,0.0,,2048,,rms change from start,1.1828244
+network,4,,0.0,,2048,,final training loss,3.9974972e-11
+network,4,,0.7,,2048,,rms gap to kernel regression,0.0021226753
+network,4,,0.7,,2048,,rms change from start,1.2681317
+network,4,,0.7,,2048,,final training loss,3.7121046e-11
