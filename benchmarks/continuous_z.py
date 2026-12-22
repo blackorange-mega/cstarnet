@@ -1,4 +1,4 @@
-"""Phase C4: a continuous z, and models for values of z never trained on.
+"""A continuous z, and models for values of z never trained on.
 
 A C*-net over C(Z) is a function z -> network, so it can produce a network for a z between (or
 beyond) the training nodes. Here z is an acquisition setting: the noise level of the image, a

@@ -1,4 +1,4 @@
-"""Phase C2: does the noncommutative (matrix-algebra) net help beyond extra capacity?
+"""Does the noncommutative (matrix-algebra) net help beyond extra capacity?
 
 d related tasks: classify 8x8 digits (scikit-learn) rotated by 0, 90, 180 and 270 degrees,
 with few training images per task. Models (all MatrixAlgebraMLP, one hidden layer):

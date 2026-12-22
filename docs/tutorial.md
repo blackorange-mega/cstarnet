@@ -8,12 +8,16 @@ datasets.
 ## 1. Put each group at a point z
 
 Each group gets a node z_k in a space Z. Distances matter: groups that should share more go
-closer together. With no natural geometry, put them on a line.
+closer together. If the groups have an order (a dose, an age, a noise level), use it:
 
 ```python
 import torch
-nodes = torch.tensor([[0.0], [1.0], [2.0]])      # axial, coronal, sagittal
+nodes = torch.tensor([[0.0], [1.0], [2.0]])      # an ordered quantity, one value per group
 ```
+
+Hospitals, scanners or viewing planes have no order. Then put all groups at the same distance from each
+other, with `KernelBasis.equidistant` (next step). (The CT benchmark above predates this function and has its
+planes on a line.)
 
 ## 2. Choose how strongly the groups are coupled
 
@@ -23,14 +27,17 @@ coupling directly and let the library find γ:
 
 ```python
 from cstarnet import KernelBasis
-basis = KernelBasis.with_coupling(nodes, coupling=0.7, mu=0.1)
+basis = KernelBasis.with_coupling(nodes, coupling=0.7, mu=0.1)    # ordered groups
 print(basis.gamma, basis.coupling())             # ~0.1, 0.70
+unordered = KernelBasis.equidistant(3, coupling=0.7)              # groups without an order
 ```
 
 `coupling()` is the largest off-diagonal entry of P over its smallest diagonal entry: 0 means
-the groups train independently, values near 1 mean they are almost forced to agree. In our
-MedMNIST runs the best value was high (0.9–1) with 25 images per group and about 0.7 with 100;
-treat it as a hyperparameter and choose it on validation data.
+the groups train independently, values near 1 mean they are almost forced to agree. For linear
+models the best value is the correlation between the groups, and `choose_coupling` estimates it from the
+training data, without a validation set. For networks this is a guide; see
+[Concepts](concepts.md#how-strong-should-the-coupling-be) for an example. If you have validation data, you
+can also treat the coupling as a hyperparameter.
 
 ## 3. Wrap any network
 
@@ -82,6 +89,7 @@ Always report, on the same seeds and with the same number of labels:
 
 - separate models (coupling 0);
 - one pooled model trained on all groups;
+- a shared network with one output layer per group;
 - pooled training followed by fine-tuning on each group;
 - an explicit penalty on the distance between the groups' weights.
 

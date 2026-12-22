@@ -1,4 +1,4 @@
-"""Phase C3: organ CT slices seen from three planes (OrganAMNIST, OrganCMNIST, OrganSMNIST).
+"""Organ CT slices seen from three planes (OrganAMNIST, OrganCMNIST, OrganSMNIST).
 
 The three MedMNIST datasets hold the same 11 abdominal organs, cut along the axial (A),
 coronal (C) and sagittal (S) planes. The viewing plane is the variable z: three related tasks

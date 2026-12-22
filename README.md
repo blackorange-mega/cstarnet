@@ -15,8 +15,9 @@ networks are coupled through the matrix product.
 - **Wrap an existing network**: `CStarNet(base, basis)` turns a `torch.nn.Module` into a C\*-net over
   C(Z), trained with any PyTorch optimizer (Hashimoto, Wang & Matsui,
   [ICML 2022](https://arxiv.org/abs/2206.09513)). See [what works](#what-works-inside-a-c-net).
-- **Measure and set the coupling** between the members (`KernelBasis.coupling()`,
-  `KernelBasis.with_coupling()`), the quantity that decides whether the members interact at all.
+- **Measure, set and choose the coupling** between the members (`KernelBasis.coupling()`,
+  `KernelBasis.with_coupling()`, `KernelBasis.equidistant()`), the quantity that decides whether the members
+  interact at all. `choose_coupling` estimates it from the training data, without a validation set.
 - **Noncommutative nets** over d × d matrices (full, block or diagonal structure) and over group
   C\*-algebras, which are permutation-equivariant for the symmetric group
   (Hataya & Hashimoto, [2023](https://arxiv.org/abs/2302.01191)).
@@ -24,7 +25,7 @@ networks are coupled through the matrix product.
   `shared_parameter_count()` to tell interaction from architecture, and benchmark scripts with
   separate, pooled, shared-trunk, explicitly regularised and fine-tuned models.
 - **Tested**: exact limits against hand-written references, on Linux, Windows and macOS, from
-  PyTorch 2.0 to the current release.
+  PyTorch 2.0 to the current release, and on an NVIDIA GPU.
 
 ## Install
 
@@ -42,7 +43,7 @@ import torch
 from torch import nn
 from cstarnet import CStarNet, KernelBasis
 
-nodes = torch.tensor([[0.0], [1.0], [2.0]])                  # one point z per group
+nodes = torch.tensor([[0.0], [1.0], [2.0]])                  # one point z per group (ordered groups)
 basis = KernelBasis.with_coupling(nodes, 0.7)                 # how much the groups share
 net = CStarNet(nn.Sequential(nn.Linear(10, 32), nn.ReLU(), nn.Linear(32, 1)), basis)
 opt = torch.optim.Adam(net.parameters(), lr=1e-3)
@@ -87,6 +88,8 @@ Scripts and per-seed results are in [`benchmarks/`](benchmarks/). In short:
 | Benchmark | Finding |
 | --- | --- |
 | What the coupling does | It leaves the optima of separate training unchanged and biases training towards weights that vary smoothly with z |
+| Best coupling | For linear models it is the correlation between the groups, and the training data can tell it |
+| Pretrained ResNet-18 on six medical centres (Fed-ISIC2019) | Better than separate networks; level with one pooled network and with a shared trunk |
 | Organ CT from three planes (MedMNIST), equal label budgets | Better than separate networks in every setting (+0.5 to +2.6 points); level with a tuned explicit penalty for an MLP with 50 or 100 images per plane; pooled training better for a CNN with 25 |
 | Noncommutative net on digits | +4.5 to +8.2 points over separate networks of the same width, but a control that shares nothing gains as much |
 | Continuous z (noise level) | Between training values, θ(z) beats the nearest trained model and a hypernetwork; beyond them use `clamp` or `center` |

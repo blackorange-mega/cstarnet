@@ -7,7 +7,9 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 - `choose_coupling`: the coupling with the highest likelihood on the training data, without validation data or training runs.
 - `KernelBasis.equidistant`: nodes for groups that have no order.
 - Benchmarks `coupling_choice.py` (`COUPLING_CHOICE.md`) and `fed_isic.py` (`FED_ISIC.md`).
-- The test suite of 0.4.0 passed on a GPU (Tesla T4, PyTorch 2.11).
+### Changed
+- Tutorial and README: groups without an order go at equal distances, not on a line.
+- The code in the README and the documentation is run by the test suite.
 
 ## [0.4.0] — 2026-12-22
 ### Fixed
