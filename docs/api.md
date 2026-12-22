@@ -12,9 +12,19 @@
 
 ::: cstarnet.MatrixAlgebraLinear
 
+::: cstarnet.UnsharedMatrixAlgebraMLP
+
 ::: cstarnet.DiagonalActivation
 
 ::: cstarnet.structure_mask
+
+## Nets over a group C*-algebra
+
+::: cstarnet.GroupAlgebraMLP
+
+::: cstarnet.GroupAlgebraLinear
+
+::: cstarnet.FiniteGroup
 
 ## Baselines
 

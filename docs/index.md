@@ -7,9 +7,11 @@ element of a C\*-algebra:
   networks indexed by z, trained so that nearby members share information
   (Hashimoto, Wang & Matsui, ICML 2022);
 - over **d × d matrices**, d networks are coupled through the matrix product
-  (Hataya & Hashimoto, 2023).
+  (Hataya & Hashimoto, 2023);
+- over the **group C\*-algebra** of a finite group, layers are group convolutions and the network
+  is equivariant (same paper).
 
-`cstarnet` implements both for any `torch.nn.Module`, together with a hypernetwork baseline, a
+`cstarnet` implements all three, together with a hypernetwork baseline, a
 diagnostic of how strongly the nodes are coupled, and a helper that sets the coupling directly.
 
 ```bash
