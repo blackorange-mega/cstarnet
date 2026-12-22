@@ -12,3 +12,7 @@ paper/arxiv/*.out
 paper/arxiv/*.fls
 paper/arxiv/*.fdb_latexmk
 paper/arxiv/*.blg
+
+# paper drafts are kept outside the repository
+paper/
+papers/

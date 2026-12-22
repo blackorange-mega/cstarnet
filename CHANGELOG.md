@@ -17,7 +17,7 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 - `docs/tutorial.md`.
 - Experiments: C3 medical benchmark on OrganA/C/SMNIST (`examples/medmnist_views.py`, `MEDMNIST.md`),
   C1 ablation (`examples/results/ABLATION.md`), C2 capacity study (`NC_CAPACITY.md`).
-- Lint (ruff) in CI; JOSS paper draft in `paper/`.
+- Lint (ruff) in CI.
 - `CStarNet.module_at(z, clamp=True)`; warning for coefficient storage with strong coupling.
 - Multi-task baselines and continuous-z experiment in `examples/`; C4 results.
 - Documentation site, release workflow (PyPI trusted publishing), community files.

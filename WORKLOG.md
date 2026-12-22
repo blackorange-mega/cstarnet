@@ -174,3 +174,5 @@ the strongest coupling (γ = 0.01), and C4: continuous z (noise level as a dose 
   with a PyPI trusted-publishing workflow, governance and community files.
 
 **Release v0.2.0 (2026-12-22).** GitHub release published; the release workflow uploaded it to PyPI (`pip install cstarnet`) by trusted publishing; Zenodo archived it with DOI 10.5281/zenodo.25507829. CI reduced to one macOS job after macOS runners were not acquired.
+
+**Repository layout (2026-12-22).** Paper drafts (research paper, software paper, submission notes) moved out of the public repository at the author's request and kept privately; the `paper/` folder was removed from the whole Git history. Mentions of `paper/` above refer to those private drafts.

@@ -137,7 +137,7 @@ Documentation: https://blackorange-mega.github.io/cstarnet/ (tutorial, API refer
 
 [ROADMAP.md](ROADMAP.md) (phases), [WORKLOG.md](WORKLOG.md) (dated research
 log of every decision and result), [CHANGELOG.md](CHANGELOG.md),
-[CONTRIBUTING.md](CONTRIBUTING.md), [paper/](paper/) (software-paper draft).
+[CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Citing
 
