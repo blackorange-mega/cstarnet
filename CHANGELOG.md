@@ -3,6 +3,8 @@
 All notable changes are listed here. Format: [Keep a Changelog](https://keepachangelog.com/), versions: [SemVer](https://semver.org/).
 
 ## [Unreleased]
+### Changed
+- GitHub Actions updated (checkout v7, setup-python v7, upload-artifact v7, download-artifact v8).
 
 ## [0.3.0] — 2026-12-22
 ### Added
