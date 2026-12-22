@@ -93,6 +93,7 @@ Scripts and per-seed results are in [`benchmarks/`](benchmarks/). In short:
 | Groups with a known relatedness (CIFAR-10, PathMNIST) | The coupling chosen from the training data follows it; level with pooling on identical tasks and with separate networks on unrelated ones; a shared trunk is better when label maps differ much |
 | Organ CT from three planes (MedMNIST), equal label budgets | Better than separate networks in every setting (+0.5 to +2.6 points); level with a tuned explicit penalty for an MLP with 50 or 100 images per plane; pooled training better for a CNN with 25 |
 | Noncommutative net on digits | +4.5 to +8.2 points over separate networks of the same width, but a control that shares nothing gains as much |
+| Noncommutative net with 40 sub-networks (MNIST and two relatives) | The published advantage appears at the published learning rates and disappears when both models use the same one; with the best rate for each, separate networks are better; sharing helps against the unshared control |
 | Continuous z (noise level) | Between training values, θ(z) beats the nearest trained model and a hypernetwork; beyond them use `clamp` or `center` |
 | Density estimation (original Sec. 5.1) | With the original node layout the projector does not couple the nodes; no gain over independent flows in our setting |
 

@@ -39,4 +39,4 @@ sub-network has extra linear hidden units), and hardly from interaction. Sharing
 set of weights instead of four.
 
 **Limits.** One small dataset, four sub-networks, one architecture, no tuning. The original experiments use up to
-40 sub-networks on larger images; interaction may matter more there.
+40 sub-networks on larger images; see `NC_FORTY.md`.

@@ -13,6 +13,7 @@ Per-seed results are in [`results/`](results/).
 | `medmnist_confirm.py` | Abdominal CT from three planes, confirmatory: equal label budgets, settings fixed beforehand | [`MEDMNIST_CONFIRM.md`](results/MEDMNIST_CONFIRM.md) |
 | `medmnist_views.py` | The same data, exploratory: coupling sweep, validation-chosen coupling, CNN, multi-task baselines | [`MEDMNIST.md`](results/MEDMNIST.md) |
 | `nc_sharing.py` | Is the noncommutative net's gain interaction or architecture? | [`NC_SHARING.md`](results/NC_SHARING.md) |
+| `nc_rates.py`, `nc_forty.py` | The same with up to 40 sub-networks on images, and the role of the learning rate (GPU) | [`NC_FORTY.md`](results/NC_FORTY.md) |
 | `nc_capacity.py` | An earlier version with one hidden layer, which cannot answer that question | [`NC_CAPACITY.md`](results/NC_CAPACITY.md) |
 | `continuous_z.py` | A continuous z (noise level) and networks for unseen z | [`CONTINUOUS_Z.md`](results/CONTINUOUS_Z.md) |
 | `density_estimation.py` | Does the C\*-net beat independent flows on density estimation? Ablation of P, λ, γ, storage, and a hypernetwork | [`DENSITY.md`](results/DENSITY.md), [`ABLATION.md`](results/ABLATION.md) |
