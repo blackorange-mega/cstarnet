@@ -34,5 +34,5 @@ twine upload dist/*          # needs a PyPI account and an API token (typed by y
 ## 4. Papers
 
 - Paper drafts are kept outside this repository. A software paper for JOSS must be added as
-  `paper/paper.md` and `paper/paper.bib` before submission. JOSS asks for a public repository with an OSI
+  `paper/paper.md` and `paper/paper.bib` before submission (`paper/` is in .gitignore, so add them with `git add -f`). JOSS asks for a public repository with an OSI
   license, tests, documentation and a history of development; submit at joss.theoj.org.
