@@ -6,15 +6,19 @@ input is placed at (j, j), its output is read from (j, j). Off-diagonal entries
 of the weights couple the sub-models through the algebra's product, with no
 extra regularisation term.
 
-How the coupling works (worth knowing when reading results): weights multiply
-from the left, so with diagonal inputs column j of every hidden matrix depends
-only on sub-model j's input; a sub-model's prediction never uses another
-sub-model's data at test time. The sub-models interact during training
-because (i) the middle layers' weight entries are shared by all sub-models
-and (ii) the off-diagonal penalty ties the rows together. Each sub-model also
-gets d times more hidden units (the entries (c, j) of column j), so part of any
-gain over the diagonal (commutative) net can be extra capacity rather than
-interaction; compare against wider independent models to tell them apart.
+How the coupling works (worth knowing when reading results): weights multiply from the left, so
+with diagonal inputs column j of every hidden matrix depends only on sub-model j's input; a
+sub-model's prediction never uses another sub-model's data at test time (Remark 5 of the paper).
+The sub-models interact only during training, through parameters that several of them use:
+
+* Column j reads column j of the first layer's weights, and output (j, j) reads row j of the last
+  layer's weights. These belong to sub-model j alone. Only the layers in between are shared, so a
+  net with ONE hidden layer has no shared parameter at all and trains exactly like d separate
+  models (unless the off-diagonal penalty ties them). ``shared_parameter_count()`` reports this.
+* Each sub-model also gets extra hidden units, the entries (c, j) with c != j of column j. They
+  are linear, because the activation acts on the diagonal only. Part of any gain over the diagonal
+  (commutative) net can come from them rather than from interaction. To tell the two apart,
+  compare with ``unshared()``, which gives every sub-model its own copy of the full net.
 
 Structures (the mask on every weight and bias):
     "diagonal" : commutative; the sub-models are independent.
@@ -25,12 +29,13 @@ The activation acts on the diagonal entries only, and the training loss should
 add ``offdiag_weight * offdiag`` (returned by the model), which pushes the
 off-diagonal entries of the output towards zero, as in the paper.
 
-Memory grows as d^2 per scalar parameter, which limits d (paper, Sec. 6).
+Memory grows as d^2 per scalar parameter, which limits d.
 """
 from __future__ import annotations
 
+import copy
 import math
-from typing import Callable, Optional, Sequence
+from typing import Callable, List, Optional, Sequence, Tuple
 
 import torch
 from torch import nn
@@ -59,6 +64,8 @@ class MatrixAlgebraLinear(nn.Module):
 
     Input and output have shape (batch, n, d, d).
     """
+
+    mask: torch.Tensor
 
     def __init__(self, n_in: int, n_out: int, d: int, mask: torch.Tensor,
                  offdiag_scale: float = 1.0) -> None:
@@ -116,7 +123,7 @@ class MatrixAlgebraMLP(nn.Module):
             raise ValueError("sizes needs an input and an output width")
         mask = structure_mask(d, structure, blocks)
         self.d = d
-        layers = []
+        layers: List[nn.Module] = []
         for i, (a, b) in enumerate(zip(sizes[:-1], sizes[1:])):
             layers.append(MatrixAlgebraLinear(a, b, d, mask, offdiag_scale))
             if i < len(sizes) - 2:
@@ -128,7 +135,7 @@ class MatrixAlgebraMLP(nn.Module):
         """(batch, d, n) -> (batch, n, d, d), sub-model j's input on (j, j)."""
         return torch.diag_embed(x.transpose(1, 2))
 
-    def forward(self, x: torch.Tensor):
+    def forward(self, x: torch.Tensor) -> Tuple[torch.Tensor, torch.Tensor]:
         if x.dim() != 3 or x.shape[1] != self.d:
             raise ValueError(f"x must have shape (batch, {self.d}, n_in)")
         h = self.layers(self.embed(x))                        # (batch, n_out, d, d)
@@ -143,6 +150,57 @@ class MatrixAlgebraMLP(nn.Module):
         total = 0
         for m in self.modules():
             if isinstance(m, MatrixAlgebraLinear):
-                k = int(m.mask.sum())
+                k = int(m.mask.sum().item())
                 total += m.n_out * m.n_in * k + m.n_out * k
         return total
+
+    @torch.no_grad()
+    def shared_parameter_count(self) -> int:
+        """Number of trainable entries that influence the predictions of two or more sub-models.
+
+        0 means the sub-models cannot interact through the network: always so for the diagonal
+        structure and for nets with a single hidden layer. (The off-diagonal penalty, if used,
+        still ties them.)
+        """
+        linears = [m for m in self.modules() if isinstance(m, MatrixAlgebraLinear)]
+        eye = torch.eye(self.d, dtype=torch.bool)
+        # alive[j] marks the entries (c, j) of column j that can be non-zero after each layer
+        column = eye.clone()
+        before = []
+        for m in linears:
+            before.append(column)
+            mask = m.mask.cpu() > 0
+            column = ((mask.float() @ column.float()) > 0) | mask      # product plus bias
+        # needed[j] marks the entries (c, j) that output (j, j) depends on, from the last layer back
+        needed, total = eye.clone(), 0
+        for m, col in zip(reversed(linears), reversed(before)):
+            mask = m.mask.cpu() > 0
+            # entry (a, c) of a weight is used by sub-model j if (a, j) is needed and (c, j) alive
+            users = torch.einsum("aj,cj->ac", needed.float(), col.float()) * mask
+            bias_users = needed.float() * mask                          # entry (a, j): sub-model j only
+            total += m.n_out * m.n_in * int((users > 1).sum()) + m.n_out * int((bias_users > 1).sum())
+            needed = (mask.float().T @ needed.float()) > 0
+        return total
+
+    def unshared(self) -> "UnsharedMatrixAlgebraMLP":
+        """The control for interaction: d copies of this net, sub-model j read from copy j."""
+        return UnsharedMatrixAlgebraMLP(self)
+
+
+class UnsharedMatrixAlgebraMLP(nn.Module):
+    """d separate copies of a ``MatrixAlgebraMLP``; prediction j comes from copy j alone.
+
+    Each sub-model computes the same kind of function as in the shared net, with the same
+    initial values, but no parameter is used by two sub-models. A gain of the shared net over this
+    one is due to interaction; a gain of this one over separate models is due to architecture.
+    """
+
+    def __init__(self, net: MatrixAlgebraMLP) -> None:
+        super().__init__()
+        self.d = net.d
+        self.copies = nn.ModuleList([copy.deepcopy(net) for _ in range(net.d)])
+
+    def forward(self, x: torch.Tensor) -> Tuple[torch.Tensor, torch.Tensor]:
+        outs = [c(x) for c in self.copies]
+        y = torch.stack([o[0][:, j] for j, o in enumerate(outs)], dim=1)
+        return y, x.new_zeros(())

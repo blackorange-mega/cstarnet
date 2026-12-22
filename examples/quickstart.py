@@ -30,8 +30,8 @@ def train(coupling: float | None, steps: int = 2000, seed: int = 0) -> float:
     z, x, y, x_test, y_test = make_data(seed=seed)
     torch.manual_seed(seed)
     base = nn.Sequential(nn.Linear(1, 32), nn.Tanh(), nn.Linear(32, 1))
-    basis = (KernelBasis(z.double(), mu=0.0) if coupling is None
-             else KernelBasis.with_coupling(z.double(), coupling, mu=0.1))
+    basis = (KernelBasis(z, mu=0.0) if coupling is None
+             else KernelBasis.with_coupling(z, coupling, mu=0.1))
     net = CStarNet(base, basis)                            # one copy of `base` per group
     opt = torch.optim.Adam(net.parameters(), lr=1e-2)
     for _ in range(steps):
