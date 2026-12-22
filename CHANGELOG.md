@@ -3,6 +3,8 @@
 All notable changes are listed here. Format: [Keep a Changelog](https://keepachangelog.com/), versions: [SemVer](https://semver.org/).
 
 ## [Unreleased]
+
+## [0.3.0] — 2026-12-22
 ### Added
 - `examples/quickstart.py` and `examples/noncommutative.py`, run in the test suite (38 tests).
 - `benchmarks/README.md`; documentation pages for concepts and the changelog.
