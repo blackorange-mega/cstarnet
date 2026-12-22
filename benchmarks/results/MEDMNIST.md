@@ -1,5 +1,10 @@
 # Phase C3: organ CT seen from three planes (MedMNIST)
 
+> These are the exploratory runs. Some of their comparisons favour the C\*-net: run 2 reports the best
+> coupling with hindsight, and in runs 3 to 6 the C\*-net uses a validation set that the other methods do
+> not get. The confirmatory run with equal label budgets and settings fixed in advance is in
+> [`MEDMNIST_CONFIRM.md`](MEDMNIST_CONFIRM.md); prefer its numbers.
+
 Script: `benchmarks/medmnist_views.py`. Data: OrganAMNIST, OrganCMNIST, OrganSMNIST (28×28, 11
 abdominal organs; axial, coronal and sagittal CT slices), MedMNIST+ v3.0, Zenodo record
 10.5281/zenodo.10519652, CC BY 4.0. z = plane (nodes 0, 1, 2). Base network: MLP 784 → 64 → 11,

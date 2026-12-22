@@ -1,5 +1,13 @@
 # Phase C2: noncommutative net vs capacity-matched independent nets
 
+> **Correction (2026-12-22).** This experiment cannot show what it was meant to show. Its nets have one
+> hidden layer, and in that architecture no weight is used by two sub-networks
+> (`MatrixAlgebraMLP.shared_parameter_count()` returns 0), so without the off-diagonal penalty the
+> "full" net trains exactly like separate networks of a different architecture. The numbers below are
+> correct, but they say nothing about interaction. `NC_SHARING.md` repeats the comparison with three
+> hidden layers and with a control that shares nothing. The rows `nc-full` in `MEDMNIST.md` (run 1) have
+> the same limitation.
+
 Script: `benchmarks/nc_capacity.py`. Data: scikit-learn 8×8 digits; task k = digits rotated by
 k·90°, d = 4 tasks; n_train images per task, 500 test images per task. One hidden layer
 (h = 16), Adam lr 1e-2, weight decay 1e-4, 600 full-batch steps. 10 seeds; a seed fixes the
@@ -31,4 +39,5 @@ interaction between the tasks. Pooling all tasks into one net of width d·h is w
 are related but not interchangeable.
 
 **Limits.** One dataset, one architecture, one β, no tuning per model. The NC paper's own
-experiments (image classification with CNNs) were not re-run here.
+experiments (image classification with four-layer MLPs, implicit image representations) were not re-run
+here.

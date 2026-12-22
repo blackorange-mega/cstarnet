@@ -15,6 +15,8 @@ Methods (base: MLP 784 -> 64 -> 11):
   pooled       one model trained on all noise levels
   cstar-near   C*-net, the trained model of the nearest node
   cstar        C*-net, the network theta(z) at the test z itself (kernel ridge through the nodes)
+  cstar-clamp  as cstar, with z clipped to the range of the nodes (module_at(..., clamp=True))
+  cstar-center as cstar, tending to the mean network away from the nodes (center=True)
   hyper        hypernetwork theta(z) = theta_0 + g(z), at the test z itself
 """
 from __future__ import annotations
@@ -64,7 +66,7 @@ def run(method: str, seed: int, n_train: int, data_dir: str, coupling: float = 0
     nodes = torch.tensor(NODES)[:, None]
     l = len(NODES)
 
-    if method in ("nearest", "cstar", "cstar-near"):
+    if method in ("nearest", "cstar", "cstar-near", "cstar-clamp", "cstar-center"):
         basis = (KernelBasis(nodes, mu=0.0) if method == "nearest"
                  else KernelBasis.with_coupling(nodes, coupling, mu=mu))
         net = CStarNet(mlp(), basis, lam=0.0, init="copy", storage=storage)
@@ -103,6 +105,8 @@ def run(method: str, seed: int, n_train: int, data_dir: str, coupling: float = 0
                 model = net
             elif method in ("nearest", "cstar-near"):
                 model = net.module_at_node(int(np.argmin(np.abs(NODES - z))))
+            elif method in ("cstar-clamp", "cstar-center"):
+                model = net.module_at(torch.tensor([float(z)]), **{method[6:]: True})
             else:                                   # cstar, hyper: the network at z itself
                 model = net.module_at(torch.tensor([float(z)]))
             acc[float(z)] = float((model(x).argmax(-1) == yt_t).float().mean())

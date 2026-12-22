@@ -18,10 +18,14 @@ Methods (base network: MLP 784 -> h -> 11):
   indep-wide    MatrixAlgebraMLP d = 3, diagonal, hidden 3h (capacity-matched to nc-full)
   shared-trunk  multi-task baseline: shared layers, one output layer per plane
   finetune      multi-task baseline: pooled training for half the steps, then per-plane fine-tuning
+  cstar-warm    as finetune, but the second half trains a C*-net (coupled fine-tuning)
+  soft          multi-task baseline: explicit penalty rho * sum_k |theta_k - mean theta|^2 on the
+                three models (regularised multi-task learning, Evgeniou & Pontil 2004)
 """
 from __future__ import annotations
 
 import copy
+import functools
 import os
 
 import numpy as np
@@ -33,6 +37,7 @@ from cstarnet import CStarNet, HyperNet, KernelBasis, MatrixAlgebraMLP
 PLANES = ("organamnist", "organcmnist", "organsmnist")
 
 
+@functools.lru_cache(maxsize=None)
 def _read_plane(data: str, name: str, split: str):
     """(images, labels) of one plane and split, from a folder of MedMNIST files or a subset file."""
     if data.endswith(".npz"):                       # keys like organamnist_train_images
@@ -90,10 +95,14 @@ def cnn(h: int = 16) -> nn.Module:
 
 def run(method: str, seed: int, n_train: int, data_dir: str, h: int = 64, steps: int = 1500,
         lr: float = 1e-3, mu: float = 0.1, lam: float = 0.3, gamma: float = 0.1,
-        base: str = "mlp", n_test: int = 2000, n_val: int = 0) -> dict:
+        base: str = "mlp", n_test: int = 2000, n_val: int = 0, coupling: float = None,
+        rho: float = 1e-3, checkpoints: tuple = ()) -> dict:
     """Train one method; return mean test accuracy over planes (and validation accuracy if n_val > 0).
 
     ``base``: "mlp" (784 -> h -> 11) or "cnn" (``cnn(h)``; NC methods need "mlp").
+    ``coupling`` sets the coupling of the C*-net directly and overrides ``gamma``; ``rho`` is the
+    weight of the explicit penalty of "soft"; ``checkpoints`` lists steps at which the test
+    accuracy is recorded as well.
     """
     data = load_planes(data_dir, seed, n_train, n_test=n_test, n_val=n_val)
     xtr, ytr, xte, yte = data[:4]
@@ -102,13 +111,26 @@ def run(method: str, seed: int, n_train: int, data_dir: str, h: int = 64, steps:
     nodes = torch.tensor([[0.0], [1.0], [2.0]])
     make = {"mlp": mlp, "cnn": cnn}[base]
 
+    def cstar_basis():
+        if coupling is None:
+            return KernelBasis(nodes, gamma=gamma, mu=mu)
+        return KernelBasis.with_coupling(nodes, coupling, mu=mu)
+
+    offset = 0                                              # steps done before the main loop
     if method in ("independent", "cstar"):
-        m, l_ = (0.0, 0.0) if method == "independent" else (mu, lam)
-        net = CStarNet(make(h), KernelBasis(nodes.double(), gamma=gamma, mu=m), lam=l_, init="copy")
+        basis = KernelBasis(nodes, mu=0.0) if method == "independent" else cstar_basis()
+        net = CStarNet(make(h), basis, lam=0.0 if method == "independent" else lam, init="copy")
         def logits(x):
             return net(per_node=(x,))                          # (3, n, 11)
         def step(loss_per_node):
             net.backward(loss_per_node)
+    elif method == "soft":
+        net = CStarNet(make(h), KernelBasis(nodes, mu=0.0), init="copy")
+        def logits(x):
+            return net(per_node=(x,))
+        def step(loss_per_node):
+            pull = sum((p - p.mean(0, keepdim=True)).pow(2).sum() for p in net.parameters())
+            (loss_per_node.sum() + rho * pull).backward()
     elif method == "hyper":
         net = HyperNet(make(h), nodes)
         def logits(x):
@@ -136,8 +158,8 @@ def run(method: str, seed: int, n_train: int, data_dir: str, h: int = 64, steps:
             return torch.stack([net["heads"][k](f[k]) for k in range(x.shape[0])])
         def step(loss_per_node):
             loss_per_node.sum().backward()
-    elif method == "finetune":
-        # pooled training for half the steps, then each plane fine-tunes its own copy
+    elif method in ("finetune", "cstar-warm"):
+        # pooled training for half the steps, then each plane fine-tunes its own copy, alone or coupled
         pooled = make(h)
         opt0 = torch.optim.Adam(pooled.parameters(), lr=lr)
         for _ in range(steps // 2):
@@ -145,8 +167,10 @@ def run(method: str, seed: int, n_train: int, data_dir: str, h: int = 64, steps:
             out = pooled(xtr.reshape(-1, xtr.shape[-1])).reshape(xtr.shape[0], xtr.shape[1], -1)
             torch.stack([ce(out[k], ytr[k]) for k in range(3)]).sum().backward()
             opt0.step()
-        steps = steps - steps // 2
-        net = CStarNet(pooled, KernelBasis(nodes.double(), mu=0.0), lam=0.0, init="copy")
+        offset = steps // 2
+        steps = steps - offset
+        basis = KernelBasis(nodes, mu=0.0) if method == "finetune" else cstar_basis()
+        net = CStarNet(pooled, basis, init="copy")
         def logits(x):
             return net(per_node=(x,))
         def step(loss_per_node):
@@ -163,18 +187,21 @@ def run(method: str, seed: int, n_train: int, data_dir: str, h: int = 64, steps:
     else:
         raise ValueError(method)
 
+    def accuracy(x, y):
+        with torch.no_grad():
+            preds = torch.cat([logits(x[:, i:i + 1000]).argmax(-1) for i in range(0, x.shape[1], 1000)], 1)
+        return (preds == y).float().mean(1)
+
     opt = torch.optim.Adam(net.parameters(), lr=lr)
-    for _ in range(steps):
+    curve = {}
+    for t in range(offset + 1, offset + steps + 1):
         opt.zero_grad()
         out = logits(xtr)
         per_node = torch.stack([ce(out[k], ytr[k]) for k in range(3)])
         step(per_node)
         opt.step()
-
-    def accuracy(x, y):
-        with torch.no_grad():
-            preds = torch.cat([logits(x[:, i:i + 1000]).argmax(-1) for i in range(0, x.shape[1], 1000)], 1)
-        return (preds == y).float().mean(1)
+        if t in checkpoints:
+            curve[t] = {"acc": float(accuracy(xte, yte).mean()), "loss": float(per_node.detach().mean())}
 
     acc = accuracy(xte, yte)
     if isinstance(net, MatrixAlgebraMLP):
@@ -182,6 +209,8 @@ def run(method: str, seed: int, n_train: int, data_dir: str, h: int = 64, steps:
     else:
         n_params = sum(p.numel() for p in net.parameters())
     res = {"acc": float(acc.mean()), "acc_per_plane": acc.tolist(), "params": int(n_params)}
+    if checkpoints:
+        res["curve"] = curve
     if n_val > 0:
         res["val_acc"] = float(accuracy(*data[4:]).mean())
     return res
