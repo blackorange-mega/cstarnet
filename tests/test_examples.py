@@ -2,6 +2,8 @@
 import importlib.util
 from pathlib import Path
 
+import torch
+
 EXAMPLES = Path(__file__).resolve().parents[1] / "examples"
 
 
@@ -20,5 +22,13 @@ def test_quickstart_runs():
 
 def test_noncommutative_example_runs():
     nc = _load("noncommutative")
-    acc, n_params = nc.accuracy("full", 4, steps=20)
-    assert 0.0 <= acc <= 1.0 and n_params > 0
+    acc, shared = nc.accuracy("full", 4, steps=20)
+    assert 0.0 <= acc <= 1.0 and shared == 4 * 4 * 9
+    assert nc.accuracy("unshared", 4, steps=20)[1] == 0
+
+
+def test_group_algebra_example_is_invariant():
+    ga = _load("group_algebra")
+    torch.manual_seed(0)
+    error, change = ga.train(ga.Invariant(4), steps=20)
+    assert change < 1e-5 and error > 0

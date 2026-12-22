@@ -116,3 +116,49 @@ def test_bad_input_shape():
     net = MatrixAlgebraMLP([4, 2], 3)
     with pytest.raises(ValueError):
         net(torch.randn(5, 4))
+
+
+def _shared_by_brute_force(net, n_in):
+    support = torch.zeros(sum(p.numel() for p in net.parameters()), dtype=torch.long)
+    x = torch.randn(16, net.d, n_in)
+    for j in range(net.d):
+        support += torch.cat([s.flatten() for s in _grad_support(net, j, x)]).long()
+    return int((support > 1).sum())
+
+
+@pytest.mark.parametrize("structure,blocks", [("full", None), ("block", [2, 1, 1]), ("diagonal", None)])
+@pytest.mark.parametrize("sizes", [[4, 2], [4, 5, 2], [4, 5, 6, 2], [4, 5, 6, 7, 2]])
+def test_shared_parameter_count(sizes, structure, blocks):
+    torch.manual_seed(4)
+    net = MatrixAlgebraMLP(sizes, 4, structure, blocks)
+    count = net.shared_parameter_count()
+    assert count == _shared_by_brute_force(net, 4)
+    if len(sizes) <= 3 or structure == "diagonal":
+        assert count == 0                                          # one hidden layer never couples
+
+
+def test_one_hidden_layer_trains_like_separate_nets():
+    torch.manual_seed(5)
+    net = MatrixAlgebraMLP([4, 8, 2], 3)
+    control = net.unshared()
+    x, y = torch.randn(16, 3, 4), torch.randn(16, 3, 2)
+    for m in (net, control):
+        opt = torch.optim.Adam(m.parameters(), lr=1e-2)
+        for _ in range(20):
+            opt.zero_grad()
+            ((m(x)[0] - y) ** 2).mean().backward()
+            opt.step()
+    assert torch.allclose(net(x)[0], control(x)[0], atol=1e-10)
+
+
+def test_two_hidden_layers_do_not():
+    torch.manual_seed(5)
+    net = MatrixAlgebraMLP([4, 8, 8, 2], 3)
+    control = net.unshared()
+    x, y = torch.randn(16, 3, 4), torch.randn(16, 3, 2)
+    assert torch.allclose(net(x)[0], control(x)[0], atol=1e-12)    # same function at the start
+    for m in (net, control):
+        opt = torch.optim.SGD(m.parameters(), lr=0.1)
+        ((m(x)[0] - y) ** 2).mean().backward()
+        opt.step()
+    assert not torch.allclose(net(x)[0], control(x)[0])
