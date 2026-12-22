@@ -15,5 +15,5 @@ consensus; if consensus is not reached, the lead maintainer decides.
 **Support.** The project is tested against the two most recent PyTorch releases and the Python
 versions in the CI matrix, and is maintained for at least 12 months from each minor release.
 
-**Research integrity.** Every reported number comes from a script in `examples/` with per-seed
-results in `examples/results/`; corrections are logged in `WORKLOG.md`.
+**Research integrity.** Every reported number comes from a script in `benchmarks/` with per-seed
+results in `benchmarks/results/`; corrections are stated on the result pages and in `CHANGELOG.md`.

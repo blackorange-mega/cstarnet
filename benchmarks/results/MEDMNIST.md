@@ -1,9 +1,12 @@
 # Phase C3: organ CT seen from three planes (MedMNIST)
 
-Script: `examples/medmnist_views.py`. Data: OrganAMNIST, OrganCMNIST, OrganSMNIST (28×28, 11
+Script: `benchmarks/medmnist_views.py`. Data: OrganAMNIST, OrganCMNIST, OrganSMNIST (28×28, 11
 abdominal organs; axial, coronal and sagittal CT slices), MedMNIST+ v3.0, Zenodo record
 10.5281/zenodo.10519652, CC BY 4.0. z = plane (nodes 0, 1, 2). Base network: MLP 784 → 64 → 11,
-Adam lr 1e-3, 1500 full-batch steps. Provenance in WORKLOG.md.
+Adam lr 1e-3, 1500 full-batch steps. Files used (MD5 as listed on Zenodo):
+organamnist.npz 68e3f8846a6bd62f0c9bf841c0d9eacc, organcmnist.npz b9ceb9546e10131b32923c5bbeaea2b1,
+organsmnist.npz 9ab87b696fb54e2a387ebe992d6ed5f1. Run 1 used a fixed subset of these files
+(1,500 train and 1,000 test images per plane, drawn with seed 20261221).
 
 ## Run 1: seven methods (fixed subset, 5 seeds)
 

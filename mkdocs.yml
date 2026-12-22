@@ -6,8 +6,10 @@ theme:
 nav:
   - Home: index.md
   - Tutorial: tutorial.md
+  - Concepts: concepts.md
   - API reference: api.md
-  - Results: results.md
+  - Benchmarks: results.md
+  - Changelog: changelog.md
 plugins:
   - search
   - mkdocstrings:
@@ -18,6 +20,9 @@ plugins:
             docstring_style: google
 markdown_extensions:
   - admonition
+  - pymdownx.snippets:
+      base_path: ["."]
+      check_paths: true
   - pymdownx.arithmatex:
       generic: true
 extra_javascript:

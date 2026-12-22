@@ -1,6 +1,6 @@
 # Phase C4: continuous z and unseen z (noise level in CT)
 
-Script: `examples/continuous_z.py`. OrganAMNIST (axial CT, 28×28, 11 organs). z = noise standard
+Script: `benchmarks/continuous_z.py`. OrganAMNIST (axial CT, 28×28, 11 organs). z = noise standard
 deviation / 0.1, a stand-in for radiation dose. Training: 5 nodes, z = 0, 1, 2, 3, 4 (σ = 0 to 0.4),
 n images per node (disjoint draws). Test: 1,000 test images with fresh noise at each z, at the
 5 nodes, at 4 points between them (z = 0.5, 1.5, 2.5, 3.5) and at one beyond (z = 5). MLP

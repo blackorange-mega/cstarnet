@@ -1,9 +1,29 @@
 # Contributing
 
-1. Fork, then create a branch from `main`.
-2. Install in editable mode with the test extras: `pip install -e ".[examples,test]"`.
-3. Add a test for every change in behaviour; run `pytest tests`.
-4. Keep the mapping to the papers explicit: cite the equation or section that a
-   function implements in its docstring.
-5. Record design decisions and experiment results in `WORKLOG.md` (date, what, why, result, files).
-6. Open a pull request describing the change and the tests that cover it.
+Thank you for considering a contribution. Bug reports, examples, new algebras and benchmark
+results are all welcome.
+
+## Development setup
+
+```bash
+git clone https://github.com/blackorange-mega/cstarnet
+cd cstarnet
+pip install -e ".[dev,examples]"
+pre-commit install          # runs ruff on every commit
+```
+
+## Before opening a pull request
+
+1. Add or update tests for every change in behaviour: `pytest -q`.
+2. Lint: `ruff check cstarnet tests examples benchmarks`.
+3. Document public functions with docstrings (Google style); cite the equation or section of
+   the paper that a function implements.
+4. Add a line to `CHANGELOG.md` under *Unreleased*.
+5. For a new benchmark: put the script in `benchmarks/`, write per-seed results to
+   `benchmarks/results/`, and compare against separate, pooled and fine-tuned baselines on the
+   same seeds.
+
+## Reporting bugs
+
+Open an issue with a minimal script that reproduces the problem and the versions of cstarnet,
+PyTorch, Python and your operating system.

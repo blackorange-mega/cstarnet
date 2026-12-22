@@ -1,6 +1,6 @@
 # Phase C2: noncommutative net vs capacity-matched independent nets
 
-Script: `examples/nc_capacity.py`. Data: scikit-learn 8×8 digits; task k = digits rotated by
+Script: `benchmarks/nc_capacity.py`. Data: scikit-learn 8×8 digits; task k = digits rotated by
 k·90°, d = 4 tasks; n_train images per task, 500 test images per task. One hidden layer
 (h = 16), Adam lr 1e-2, weight decay 1e-4, 600 full-batch steps. 10 seeds; a seed fixes the
 data split and the initialisation, so differences between models are paired by seed.

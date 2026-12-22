@@ -208,6 +208,7 @@ def test_coefficients_mu_zero_equals_independent_training():
     assert torch.allclose(net_v(x), net_c(x), atol=1e-8)
 
 
+@pytest.mark.filterwarnings("ignore:storage='coefficients' with strong coupling")
 def test_coefficients_step_matches_formula():
     b = KernelBasis(nodes_1d(4), gamma=2.0, mu=0.2)
     net = CStarNet(small_mlp(), b, lam=0.5, init="independent", storage="coefficients")

@@ -3,10 +3,20 @@
 All notable changes are listed here. Format: [Keep a Changelog](https://keepachangelog.com/), versions: [SemVer](https://semver.org/).
 
 ## [Unreleased]
+### Added
+- `examples/quickstart.py` and `examples/noncommutative.py`, run in the test suite (38 tests).
+- `benchmarks/README.md`; documentation pages for concepts and the changelog.
+- `py.typed` marker, pre-commit configuration, Dependabot for GitHub Actions and pip.
+### Changed
+- Benchmark scripts and results moved from `examples/` to `benchmarks/`.
+- README rewritten; design notes moved to the documentation.
+- Citation uses the Zenodo concept DOI 10.5281/zenodo.25507828, which always resolves to the latest version.
+### Removed
+- Internal planning notes (roadmap, research log, publishing notes) from the repository.
 
 ## [0.2.0] — 2026-12-22
 ### Added
-- Project files: ROADMAP, WORKLOG, CONTRIBUTING, CITATION.cff, CI on Linux/Windows/macOS × Python 3.10–3.13.
+- Project files: CONTRIBUTING, CITATION.cff, CI on Linux/Windows/macOS × Python 3.10–3.13.
 - `CStarNet(storage="coefficients")`: parameters stored as coefficients c, θ(z) = Σ c_i k(z, z_i),
   so θ lies exactly in V as in the paper; gradient step c ← c − η (G+μI)^{-1}(g + λ∫P g).
 - `MatrixAlgebraMLP`, `MatrixAlgebraLinear`, `DiagonalActivation`, `structure_mask`:
@@ -15,11 +25,11 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 - Ablation options in the density example (`mu`, `lam`, `gamma`, `storage`, `model`).
 - `KernelBasis.coupling()` diagnostic and `KernelBasis.with_coupling()` (γ for a target coupling).
 - `docs/tutorial.md`.
-- Experiments: C3 medical benchmark on OrganA/C/SMNIST (`examples/medmnist_views.py`, `MEDMNIST.md`),
-  C1 ablation (`examples/results/ABLATION.md`), C2 capacity study (`NC_CAPACITY.md`).
+- Benchmarks: medical benchmark on OrganA/C/SMNIST (`medmnist_views.py`), ablation of the density
+  experiment, capacity study of the noncommutative net.
 - Lint (ruff) in CI.
 - `CStarNet.module_at(z, clamp=True)`; warning for coefficient storage with strong coupling.
-- Multi-task baselines and continuous-z experiment in `examples/`; C4 results.
+- Multi-task baselines and continuous-z benchmark.
 - Documentation site, release workflow (PyPI trusted publishing), community files.
 - Tests: 36 in total.
 ### Changed

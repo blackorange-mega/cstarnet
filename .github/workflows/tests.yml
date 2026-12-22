@@ -18,7 +18,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install ruff
-      - run: ruff check cstarnet tests examples
+      - run: ruff check cstarnet tests examples benchmarks
 
   test:
     runs-on: ${{ matrix.os }}

@@ -2,7 +2,7 @@
 
 This tutorial trains one network per group (hospital, scanner, viewing plane, …) and lets the
 groups share what they have in common through a C\*-algebra net. It follows
-`examples/medmnist_views.py`, where the groups are the three CT planes of MedMNIST's organ
+`benchmarks/medmnist_views.py`, where the groups are the three CT planes of MedMNIST's organ
 datasets.
 
 ## 1. Put each group at a point z
@@ -71,4 +71,4 @@ Always report, on the same seeds:
 - the C\*-net at the coupling chosen on validation data;
 - for noncommutative nets, independent models of the same parameter count.
 
-The examples in `examples/` do all four.
+The benchmark scripts in `benchmarks/` do all four.

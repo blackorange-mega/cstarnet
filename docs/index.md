@@ -19,4 +19,4 @@ pip install cstarnet
 Start with the [tutorial](tutorial.md). The [results](results.md) page summarises what the
 experiments in the repository found, including where the method does and does not help.
 
-Cite the software as: Ghasedi, A. (2026). *cstarnet: C\*-algebra nets in PyTorch* (v0.2.0). Zenodo. https://doi.org/10.5281/zenodo.25507829
+Cite the software as: Ghasedi, A. *cstarnet: C\*-algebra nets in PyTorch*. Zenodo. https://doi.org/10.5281/zenodo.25507828 (this DOI always points to the latest version).

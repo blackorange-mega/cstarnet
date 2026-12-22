@@ -1,6 +1,6 @@
 # Phase C1: what couples the nodes? Ablation on density estimation
 
-Script: `examples/density_estimation.py` (`run(..., mu, lam, gamma, storage, model)`). Swiss roll,
+Script: `benchmarks/density_estimation.py` (`run(..., mu, lam, gamma, storage, model)`). Swiss roll,
 MAF (5 layers), 100 train / 900 test points, 9 nodes (paper layout), Adam lr 1e-3, 3000 epochs,
 5 seeds (a seed fixes the split and the initialisation, so comparisons are paired).
 Run on 2026-12-21; raw rows in `ablation_runs.csv`, summary in `ablation_summary.csv`.

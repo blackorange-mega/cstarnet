@@ -1,14 +1,14 @@
-# Results
+# Benchmarks
 
-Every number comes from a script in `examples/` and per-seed rows in `examples/results/`; the dated
-`WORKLOG.md` records when and why each run was made.
+Every number comes from a script in [`benchmarks/`](https://github.com/blackorange-mega/cstarnet/tree/main/benchmarks)
+with per-seed results in `benchmarks/results/`; comparisons are paired by seed.
 
 | Experiment | Finding | Details |
 | --- | --- | --- |
-| Density estimation (paper's Sec. 5.1) | With the paper's node layout and γ = 10, P does not couple the nodes; no gain over independent flows | `examples/results/ABLATION.md` |
-| Noncommutative net, rotated digits | The gain over same-width nets disappears against capacity-matched nets | `examples/results/NC_CAPACITY.md` |
-| Organ CT from three planes (MedMNIST) | With real coupling the C\*-net beats separate and shared-trunk models; pooled training followed by fine-tuning is stronger with very little data or a CNN | `examples/results/MEDMNIST.md` |
-| Continuous z (noise level) | Between training values θ(z) beats the nearest trained model and a hypernetwork; no extrapolation; pooling best when z is a nuisance | `examples/results/CONTINUOUS_Z.md` |
+| Density estimation (paper's Sec. 5.1) | With the paper's node layout and γ = 10, P does not couple the nodes; no gain over independent flows | `benchmarks/results/ABLATION.md` |
+| Noncommutative net, rotated digits | The gain over same-width nets disappears against capacity-matched nets | `benchmarks/results/NC_CAPACITY.md` |
+| Organ CT from three planes (MedMNIST) | With real coupling the C\*-net beats separate and shared-trunk models; pooled training followed by fine-tuning is stronger with very little data or a CNN | `benchmarks/results/MEDMNIST.md` |
+| Continuous z (noise level) | Between training values θ(z) beats the nearest trained model and a hypernetwork; no extrapolation; pooling best when z is a nuisance | `benchmarks/results/CONTINUOUS_Z.md` |
 
 Practical advice drawn from these runs:
 
