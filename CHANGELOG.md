@@ -3,8 +3,42 @@
 All notable changes are listed here. Format: [Keep a Changelog](https://keepachangelog.com/), versions: [SemVer](https://semver.org/).
 
 ## [Unreleased]
+
+## [0.4.0] — 2026-12-22
+### Fixed
+- `net.eval()` and `net.train()` now reach the wrapped network. Before, dropout stayed active and
+  BatchNorm stayed in training mode at test time, and `module_at` returned modules in training mode.
+- BatchNorm and other modules with buffers work in training mode, with separate statistics per node.
+- `net.to(device)`, `.cuda()` and `.double()` also move buffers and the modules that `module_at` builds.
+- Gradient accumulation: calling `net.backward` several times per step no longer transforms the
+  earlier gradients again.
+- Parameters with `requires_grad=False` stay frozen at every node, and keep their value at every z.
+- LSTM, GRU and RNN bases work (the nodes run in a loop; see `vectorize`).
+- Parameter names that differ only by `.` against `__` no longer overwrite each other.
+- `state_dict()` includes the basis (nodes, γ, μ, weights) and λ. State dicts of 0.3 still load.
+- The projector is computed in double precision, whatever the dtype of the nodes; with μ = 0 it is
+  exactly the identity.
+- Calling the net under `torch.inference_mode()` before training no longer makes `backward` fail.
+- `KernelBasis.with_coupling` works for nodes in any unit. For very small ones (below about 1e-5 apart)
+  it returned a basis with the wrong coupling without a warning; coinciding nodes now raise an error.
+- Bases with `nn.Embedding(sparse=True)` train; the family uses dense gradients for them.
+- The wrapped module is copied, so training, moving or switching the net never changes it.
+### Added
+- `GroupAlgebraMLP`, `GroupAlgebraLinear` and `FiniteGroup`: nets over the group C\*-algebra of a
+  finite group (Hataya & Hashimoto 2023, Sec. 3.1.4).
+- `MatrixAlgebraMLP.shared_parameter_count()` and `.unshared()`, to tell interaction from architecture.
+- `module_at(z, center=True)`: tends to the mean network away from the nodes instead of to zero.
+- `HyperNet.backward` and `HyperNet.module_at_node`, for the same training loop as `CStarNet`.
+- `CStarNet(vectorize=False)` runs the nodes one after another.
+- Benchmarks: `implicit_bias.py`, `nc_sharing.py`, `medmnist_confirm.py`; two methods in
+  `medmnist_views.py` (coupled fine-tuning, explicit penalty).
+- Type checking (mypy) and a job with the oldest supported PyTorch in CI.
 ### Changed
-- GitHub Actions updated (checkout v7, setup-python v7, upload-artifact v7, download-artifact v8).
+- `init="independent"` warns about parameters it cannot re-initialise.
+- `per_node` tensors must have one entry per node; other shapes raise an error.
+### Corrected
+- `NC_CAPACITY.md`: that experiment used one hidden layer, where the sub-models share no parameter,
+  so it could not test interaction. `NC_SHARING.md` repeats it with three hidden layers and a control.
 
 ## [0.3.0] — 2026-12-22
 ### Added
