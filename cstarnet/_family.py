@@ -8,7 +8,7 @@ building a standalone module for one member.
 from __future__ import annotations
 
 import copy
-from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple, Union
+from typing import Any, Callable, Dict, FrozenSet, List, Optional, Sequence, Tuple, Union
 
 import torch
 from torch import nn
@@ -20,7 +20,11 @@ _SEP = "__"  # replaces "." in parameter names, which ParameterDict does not all
 
 
 class _MethodCaller(nn.Module):
-    """Lets functional_call reach a method other than ``forward``."""
+    """Lets functional_call reach any method of ``base``, and reports the buffers that the call replaced.
+
+    A buffer that is updated in place needs no report. One that is replaced (``self.buf = new``) would be
+    lost, because functional_call puts the old tensor back when it returns.
+    """
 
     def __init__(self, base: nn.Module, method: str) -> None:
         super().__init__()
@@ -28,7 +32,13 @@ class _MethodCaller(nn.Module):
         self.method = method
 
     def forward(self, *args, **kwargs):
-        return getattr(self.base, self.method)(*args, **kwargs)
+        before = dict(self.base.named_buffers())
+        run = self.base if self.method == "forward" else getattr(self.base, self.method)
+        out = run(*args, **kwargs)
+        after = dict(self.base.named_buffers())
+        replaced = {n: after[n].detach() for n, b in before.items()
+                    if n in after and after[n] is not b and after[n].shape == b.shape}
+        return out, replaced
 
 
 def safe_keys(names: Sequence[str]) -> Dict[str, str]:
@@ -79,6 +89,7 @@ class NetworkFamily(nn.Module):
         if vectorize is None:                    # torch.func.vmap has no batching rule for RNNs
             vectorize = not any(isinstance(m, nn.RNNBase) for m in base.modules())
         self.vectorize = vectorize
+        self._shared: FrozenSet[str] = frozenset()      # frozen parameters stored once for all nodes
         super().train(base.training)             # leaves the modes set inside the template alone
 
     # -------------------------------------------------------- to be implemented
@@ -157,27 +168,52 @@ class NetworkFamily(nn.Module):
         """
         if callable(method):
             method = method.__name__
-        target: nn.Module = self.template if method == "forward" else _MethodCaller(self.template, method)
-        prefix = "" if method == "forward" else "base."
-        params = {prefix + n: v for n, v in self.stacked_params().items()}
-        buffers = {prefix + n: b for n, b in self.stacked_buffers().items()}
         per_node = tuple(per_node)
+        self._check_per_node(per_node)
+        out, replaced = self._run(method, args, per_node, kwargs,
+                                  self.stacked_params(), self.stacked_buffers())
+        self._keep(replaced, slice(None))
+        return out
+
+    def _check_per_node(self, per_node: Tuple) -> None:
         for t in tree_flatten(per_node)[0]:
             if isinstance(t, torch.Tensor) and (t.dim() == 0 or t.shape[0] != self.size):
                 raise ValueError(f"per_node tensors need a leading dimension of {self.size} "
                                  f"(one entry per node), got shape {tuple(t.shape)}")
 
+    def _keep(self, replaced: Dict[str, torch.Tensor], nodes: slice) -> None:
+        """Store buffers that the base module replaced instead of updating them in place."""
+        with torch.no_grad():
+            for n, b in replaced.items():
+                getattr(self.node_buffers, self._buffer_keys[n])[nodes] = b
+
+    def _run(self, method: str, args: Tuple, per_node: Tuple, kwargs: Dict[str, Any],
+             params: Dict[str, torch.Tensor],
+             buffers: Dict[str, torch.Tensor]) -> Tuple[Any, Dict[str, torch.Tensor]]:
+        """Run some nodes, given by their stacked parameters and buffers: outputs and replaced buffers.
+
+        Parameters in ``self._shared`` have one value for all nodes, passed without the leading
+        dimension.
+        """
+        target = _MethodCaller(self.template, method)
+        params = {"base." + n: v[0] if n in self._shared else v for n, v in params.items()}
+        buffers = {"base." + n: b for n, b in buffers.items()}
+
         def one(p, b, node_args):
             return functional_call(target, (p, b), args + tuple(node_args), kwargs)
 
+        shared = {"base." + n for n in self._shared}
         if self.vectorize:
-            return vmap(one, randomness="different")(params, buffers, per_node)
-        return self._loop(one, params, buffers, per_node)
+            dims = ({n: None if n in shared else 0 for n in params}, 0, 0)
+            return vmap(one, in_dims=dims, randomness="different")(params, buffers, per_node)
+        return self._loop(one, params, buffers, per_node, shared)
 
-    def _loop(self, one: Callable, params, buffers, per_node: Tuple) -> Any:
+    def _loop(self, one: Callable, params, buffers, per_node: Tuple, shared) -> Any:
         leaves, spec = tree_flatten(per_node)
-        outs = [one({n: v[k] for n, v in params.items()}, {n: b[k] for n, b in buffers.items()},
-                    tree_unflatten([t[k] for t in leaves], spec)) for k in range(self.size)]
+        size = next(len(v) for n, v in params.items() if n not in shared)
+        outs = [one({n: v if n in shared else v[k] for n, v in params.items()},
+                    {n: b[k] for n, b in buffers.items()},
+                    tree_unflatten([t[k] for t in leaves], spec)) for k in range(size)]
         # Older PyTorch versions leave the last node's tensors in an RNN's private weight list.
         for m in self.template.modules():
             if isinstance(m, nn.RNNBase):

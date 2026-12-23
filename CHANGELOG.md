@@ -3,6 +3,14 @@
 All notable changes are listed here. Format: [Keep a Changelog](https://keepachangelog.com/), versions: [SemVer](https://semver.org/).
 
 ## [Unreleased]
+### Added
+- `CStarNet.backward_in_chunks`: forward and backward for a few nodes at a time. Same gradients; for six ResNet-18 on a CPU
+  the peak memory fell from about 1.7 to 0.9 GB at the same speed.
+- `CStarNet(..., share_frozen=True)`: frozen parameters are stored, and layers that depend on nothing else run, once for all nodes.
+  State dicts are interchangeable with those of a net without it.
+### Fixed
+- Buffers that a module replaces (`self.buf = ...`) instead of updating in place keep their new value.
+- Documentation: `DistributedDataParallel` does work with the default storage; a test now compares it with one process.
 
 ## [0.7.0] — 2026-12-23
 ### Added

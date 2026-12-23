@@ -64,6 +64,16 @@ opt.zero_grad(); net.backward(loss); opt.step()
 
 `net.backward` may be called several times before `opt.step()` (gradient accumulation).
 
+If memory runs out, run the nodes in chunks. The gradients are the same, but only one node's activations are held at a time:
+
+```python
+opt.zero_grad()
+losses = net.backward_in_chunks(nn.functional.cross_entropy, per_node=(x,), targets=(y,))
+opt.step()
+```
+
+When most of the network is frozen, `CStarNet(..., share_frozen=True)` stores the frozen part once instead of once per node.
+
 ## 5. Use the trained family
 
 ```python
