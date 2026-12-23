@@ -3,7 +3,8 @@
 Implements the commutative C*-algebra net of Hashimoto, Wang & Matsui,
 "C*-algebra Net: A New Approach Generalizing Neural Network Parameters to
 C*-algebra", ICML 2022 (PMLR 162:8523-8534), the noncommutative matrix-algebra
-and group-algebra nets of Hataya & Hashimoto (2023), and a hypernetwork baseline.
+and group-algebra nets of Hataya & Hashimoto (2023), the spectral truncation kernels of
+Hashimoto, Hafid, Ikeda & Kadri (JMLR 2026), and a hypernetwork baseline.
 """
 from .baselines import HyperNet
 from .basis import KernelBasis
@@ -37,4 +38,4 @@ __all__ = [
     "structure_mask",
     "truncated_product",
 ]
-__version__ = "0.5.0"
+__version__ = "0.6.0"

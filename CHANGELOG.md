@@ -3,6 +3,8 @@
 All notable changes are listed here. Format: [Keep a Changelog](https://keepachangelog.com/), versions: [SemVer](https://semver.org/).
 
 ## [Unreleased]
+
+## [0.6.0] — 2026-12-23
 ### Added
 - `CStarNet(..., layer_bases=...)`: a different coupling for the layers you name, and `CStarNet.basis_of`.
 - `SpectralTruncationKernel`, `FunctionalKernelRidge` and `truncated_product`: kernel ridge regression between functions

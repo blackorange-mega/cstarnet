@@ -18,9 +18,12 @@ networks are coupled through the matrix product.
 - **Measure, set and choose the coupling** between the members (`KernelBasis.coupling()`,
   `KernelBasis.with_coupling()`, `KernelBasis.equidistant()`), the quantity that decides whether the members
   interact at all. `choose_coupling` estimates it from the training data, without a validation set.
+  `layer_bases` gives chosen layers a coupling of their own.
 - **Noncommutative nets** over d × d matrices (full, block or diagonal structure) and over group
   C\*-algebras, which are permutation-equivariant for the symmetric group
   (Hataya & Hashimoto, [2023](https://arxiv.org/abs/2302.01191)).
+- **Kernels for function-valued data**: ridge regression between functions on a circle with spectral truncation
+  kernels (Hashimoto, Hafid, Ikeda & Kadri, [JMLR 2026](https://arxiv.org/abs/2405.17823)).
 - **Controls included**: a hypernetwork with the same interface, `unshared()` and
   `shared_parameter_count()` to tell interaction from architecture, and benchmark scripts with
   separate, pooled, shared-trunk, explicitly regularised and fine-tuned models.

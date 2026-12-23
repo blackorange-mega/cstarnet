@@ -11,7 +11,8 @@ element of a C\*-algebra:
 - over the **group C\*-algebra** of a finite group, layers are group convolutions and the network
   is equivariant (same paper).
 
-`cstarnet` implements all three, together with a hypernetwork baseline, a
+`cstarnet` implements all three and the spectral truncation kernels for function-valued data
+(Hashimoto, Hafid, Ikeda & Kadri, JMLR 2026), together with a hypernetwork baseline, a
 diagnostic of how strongly the nodes are coupled, and a helper that sets the coupling directly.
 
 ```bash

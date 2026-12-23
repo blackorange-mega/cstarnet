@@ -163,6 +163,6 @@ error = (model.predict(x[150:]) - y[150:]).abs().mean()
 ```
 
 The truncation `n` sets how far the output at z may look: `n=1` sees averages over the whole circle, `n=None` only the value
-at z. Choose `n`, `gamma` and `ridge` on validation data. Compare with an
-ordinary kernel on the whole function x as well: it is often as good. For an input that does not vary with z, such as one image
-given to a group, every `n` gives the same kernel, so these kernels do not replace the coupling of `CStarNet`.
+at z. Choose `n`, `gamma` and `ridge` on validation data, and compare with an ordinary
+kernel on the whole function x, which is often as good. For an input that does not vary with z, such as one image given
+to a group, every `n` gives the same kernel, so these kernels do not replace the coupling of `CStarNet`.
