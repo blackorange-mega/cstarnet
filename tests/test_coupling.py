@@ -66,3 +66,16 @@ def test_labels_gram_and_bad_input():
                 dict(targets=torch.zeros(30)), dict(couplings=[1.5])):
         with pytest.raises(ValueError):
             choose_coupling(**{**dict(features=flat, targets=labels, group=group), **bad})
+
+
+def test_unusable_data_give_a_clear_error():
+    y, g = torch.randint(0, 2, (20,)), torch.arange(2).repeat(10)
+    x = torch.randn(20, 3)
+    with pytest.raises(ValueError, match="constant"):
+        choose_coupling(torch.ones(20, 3), y, g)
+    with pytest.raises(ValueError, match="finite"):
+        choose_coupling(torch.full((20, 3), float("nan")), y, g)
+    with pytest.raises(ValueError, match="one group"):
+        choose_coupling(x, y, torch.zeros(20, dtype=torch.long))
+    with pytest.raises(ValueError, match="empty"):
+        choose_coupling(x, y, g, couplings=())

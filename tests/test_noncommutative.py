@@ -162,3 +162,23 @@ def test_two_hidden_layers_do_not():
         ((m(x)[0] - y) ** 2).mean().backward()
         opt.step()
     assert not torch.allclose(net(x)[0], control(x)[0])
+
+
+def test_unshared_control_keeps_the_offdiagonal_penalty():
+    """At equal weights the control has the penalty of the shared net, and the same gradients in total."""
+    torch.manual_seed(0)
+    net = MatrixAlgebraMLP([4, 6, 6, 2], 3).double()
+    control = net.unshared()
+    x = torch.randn(5, 3, 4, dtype=torch.float64)
+    (y, off), (y2, off2) = net(x), control(x)
+    assert off > 0 and torch.allclose(y, y2) and torch.allclose(off, off2)
+    (y.pow(2).sum() + off).backward()
+    (y2.pow(2).sum() + off2).backward()
+    for (name, p), *copies in zip(net.named_parameters(), *(c.parameters() for c in control.copies)):
+        assert torch.allclose(p.grad, sum(c.grad for c in copies)), name
+
+
+@pytest.mark.parametrize("blocks", [[4, -1], [3, 0]])
+def test_blocks_must_be_positive(blocks):
+    with pytest.raises(ValueError):
+        structure_mask(3, "block", blocks)

@@ -48,8 +48,8 @@ def structure_mask(d: int, structure: str = "full", blocks: Optional[Sequence[in
     if structure == "diagonal":
         return torch.eye(d)
     if structure == "block":
-        if blocks is None or sum(blocks) != d:
-            raise ValueError("blocks must be given and sum to d")
+        if blocks is None or sum(blocks) != d or min(blocks) < 1:
+            raise ValueError("blocks must be given, positive and sum to d")
         m = torch.zeros(d, d)
         start = 0
         for b in blocks:
@@ -145,6 +145,14 @@ class MatrixAlgebraMLP(nn.Module):
         offdiag = off.pow(2).sum(dim=(-2, -1)).mean() / max(n_off, 1)
         return diag.transpose(1, 2), offdiag
 
+    def _column(self, x: torch.Tensor, j: int) -> Tuple[torch.Tensor, torch.Tensor]:
+        """The predictions, and the part of the off-diagonal penalty that comes from column j."""
+        column = self.layers(self.embed(x))[..., j]           # (batch, n_out, d), entries (c, j)
+        off = torch.cat([column[..., :j], column[..., j + 1:]], -1)
+        y = column.new_zeros(len(x), self.d, column.shape[1])
+        y[:, j] = column[..., j]
+        return y, off.pow(2).sum(-1).mean() / max(self.d * (self.d - 1), 1)
+
     def parameter_count(self) -> int:
         """Trainable entries actually used (mask ones only)."""
         total = 0
@@ -193,6 +201,10 @@ class UnsharedMatrixAlgebraMLP(nn.Module):
     Each sub-model computes the same kind of function as in the shared net, with the same
     initial values, but no parameter is used by two sub-models. A gain of the shared net over this
     one is due to interaction; a gain of this one over separate models is due to architecture.
+
+    ``forward`` returns the predictions and the off-diagonal penalty, as the shared net does. Copy j is
+    penalised for column j alone, the part of the output that sub-model j produces, so that at equal
+    weights both nets have the same predictions, penalty and gradients per sub-model.
     """
 
     def __init__(self, net: MatrixAlgebraMLP) -> None:
@@ -201,6 +213,6 @@ class UnsharedMatrixAlgebraMLP(nn.Module):
         self.copies = nn.ModuleList([copy.deepcopy(net) for _ in range(net.d)])
 
     def forward(self, x: torch.Tensor) -> Tuple[torch.Tensor, torch.Tensor]:
-        outs = [c(x) for c in self.copies]
+        outs = [MatrixAlgebraMLP._column(c, x, j) for j, c in enumerate(self.copies)]    # type: ignore[arg-type]
         y = torch.stack([o[0][:, j] for j, o in enumerate(outs)], dim=1)
-        return y, x.new_zeros(())
+        return y, torch.stack([o[1] for o in outs]).sum()

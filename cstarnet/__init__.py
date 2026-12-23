@@ -7,8 +7,8 @@ and group-algebra nets of Hataya & Hashimoto (2023), the spectral truncation ker
 Hashimoto, Hafid, Ikeda & Kadri (JMLR 2026), and a hypernetwork baseline.
 """
 from .baselines import HyperNet
-from .basis import KernelBasis
-from .coupling import CouplingChoice, choose_coupling
+from .basis import KernelBasis, RelatednessBasis
+from .coupling import CouplingChoice, RelatednessEstimate, choose_coupling, estimate_relatedness
 from .functional import FunctionalKernelRidge, SpectralTruncationKernel, truncated_product
 from .group import FiniteGroup, GroupAlgebraLinear, GroupAlgebraMLP
 from .net import CStarNet
@@ -32,9 +32,12 @@ __all__ = [
     "KernelBasis",
     "MatrixAlgebraLinear",
     "MatrixAlgebraMLP",
+    "RelatednessBasis",
+    "RelatednessEstimate",
     "SpectralTruncationKernel",
     "UnsharedMatrixAlgebraMLP",
     "choose_coupling",
+    "estimate_relatedness",
     "structure_mask",
     "truncated_product",
 ]

@@ -90,8 +90,8 @@ class CStarNet(NetworkFamily):
                  layer_bases: Optional[Mapping[str, KernelBasis]] = None) -> None:
         if init not in ("copy", "independent"):
             raise ValueError("init must be 'copy' or 'independent'")
-        if lam < 0:
-            raise ValueError("lam must be non-negative")
+        if not 0 <= lam < float("inf"):
+            raise ValueError("lam must be non-negative and finite")
         if storage not in ("values", "coefficients"):
             raise ValueError("storage must be 'values' or 'coefficients'")
         super().__init__(base, basis.size, vectorize)
@@ -161,6 +161,10 @@ class CStarNet(NetworkFamily):
                 out[n] = c
                 continue
             v = self.basis_of(n).values_from_coefficients(c)
+            # Gradients captured for a step that was dropped (zero_grad without transform_grads) must not
+            # leak into the next one: they are void once the parameter itself has no gradient.
+            if n in self._captured and (c.grad is None or not c.grad.any()):
+                del self._captured[n]
             if v.requires_grad:
                 v.register_hook(self._capture(n))
             out[n] = v
@@ -299,7 +303,8 @@ class CStarNet(NetworkFamily):
         return self._buffer_keys[name] not in self.node_buffers._non_persistent_buffers_set
 
     def extra_repr(self) -> str:
-        return (f"base={type(self.template).__name__}, nodes={self.size}, gamma={self.basis.gamma:.4g}, "
+        width = "" if self.basis.gamma != self.basis.gamma else f"gamma={self.basis.gamma:.4g}, "
+        return (f"base={type(self.template).__name__}, nodes={self.size}, {width}"
                 f"mu={self.basis.mu:.4g}, coupling={self.basis.coupling():.3g}, lam={self.lam:.4g}, "
                 f"storage={self.storage!r}" + "".join(f", coupling[{k}]={b.coupling():.3g}"
                                                       for k, b in self.layer_bases.items()))

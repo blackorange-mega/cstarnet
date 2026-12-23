@@ -8,6 +8,7 @@ Per-seed results are in [`results/`](results/).
 | --- | --- | --- |
 | `implicit_bias.py` | What does the coupling do to the solution? | [`IMPLICIT_BIAS.md`](results/IMPLICIT_BIAS.md) |
 | `coupling_choice.py` | How strong should the coupling be, and can the training data tell? | [`COUPLING_CHOICE.md`](results/COUPLING_CHOICE.md) |
+| `relatedness_matrix.py` | One coupling for all pairs of groups, or a whole matrix estimated from the training data? | [`RELATEDNESS_MATRIX.md`](results/RELATEDNESS_MATRIX.md) |
 | `fed_isic.py` | A pretrained ResNet-18 on skin images from six medical centres, against federated-learning baselines (GPU) | [`FED_ISIC.md`](results/FED_ISIC.md) |
 | `relatedness.py` | Groups whose relatedness is set by hand: does the chosen coupling follow it, and does it pay? (GPU) | [`RELATEDNESS.md`](results/RELATEDNESS.md) |
 | `medmnist_confirm.py` | Abdominal CT from three planes, confirmatory: equal label budgets, settings fixed beforehand | [`MEDMNIST_CONFIRM.md`](results/MEDMNIST_CONFIRM.md) |

@@ -37,4 +37,20 @@ separate models except for skin with 25 images per centre (level), and beats poo
 100 images. In balanced accuracy pooling is better on skin with 50 or more images per centre: centres differ in their mix of
 diagnoses, and the likelihood of squared errors does not aim at rare classes.
 
+**Class means (added 2026-12-23).** The scores above come from centred one-hot labels, and the class means are not added back
+before the largest score is taken. This favours rare classes. With the means added (`kernel_real_mean_runs.csv`; same draws and
+couplings) accuracy on skin rises by 6 to 13 points, and the comparison changes:
+
+| data | n per group | accuracy, chosen | − separate | − pooled | balanced, chosen | − separate | − pooled |
+|---|---|---|---|---|---|---|---|
+| organ CT | 25 | 36.2 | +3.6 ± 0.9 | -0.3 ± 0.3 | 29.6 | +3.4 ± 0.9 | -0.6 ± 0.5 |
+| organ CT | 50 | 40.6 | +1.4 ± 0.8 | +0.1 ± 0.3 | 34.1 | +1.9 ± 1.0 | -0.1 ± 0.3 |
+| organ CT | 100 | 45.4 | +0.9 ± 0.6 | +0.9 ± 0.3 | 39.2 | +1.0 ± 0.6 | +0.5 ± 0.3 |
+| skin | 25 | 56.5 | +0.3 ± 0.2 | -0.1 ± 0.4 | 21.2 | +0.1 ± 0.2 | -0.0 ± 0.5 |
+| skin | 50 | 57.7 | +0.5 ± 0.2 | +0.5 ± 0.4 | 22.1 | +0.1 ± 0.2 | +0.7 ± 0.4 |
+| skin | 100 | 59.2 | +0.6 ± 0.2 | +1.3 ± 0.3 | 23.2 | +0.3 ± 0.2 | +1.4 ± 0.5 |
+| skin | 200 | 60.6 | +0.3 ± 0.2 | +1.6 ± 0.2 | 24.1 | +0.1 ± 0.2 | +1.3 ± 0.4 |
+
+The gains over separate models are smaller, and pooling is no longer better in balanced accuracy on skin.
+
 **Limits.** Kernel machines on small images, not trained networks; the seeds share the official test images.

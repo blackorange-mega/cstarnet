@@ -153,7 +153,9 @@ def ntk(a, b):
     return (u * th / np.pi + (u * th + np.sqrt(1 - u * u)) / np.pi) * na * nb
 
 
-def kernel_run(train, test, k, l, n, seed):
+def kernel_run(train, test, k, l, n, seed, add_mean=False):
+    """Labels are one-hot and centred. By default the class means are not added back to the scores, which
+    favours rare classes; add_mean=True adds them, as least squares with an intercept does."""
     r = np.random.default_rng(seed)
     (x, y, g), (xt, yt, gt) = train, test
     i = np.concatenate([r.choice(np.flatnonzero(g == c), n, replace=False) for c in range(l)])
@@ -165,7 +167,8 @@ def kernel_run(train, test, k, l, n, seed):
     kk, kt = ntk(a, a), ntk(b, a)
     scale = np.trace(kk) / len(kk)
     z = np.eye(k)[y[i]]
-    z, m, rows = z - z.mean(0), len(t), []
+    mean_z, m, rows = z.mean(0), len(t), []
+    z = z - mean_z
     for c in (0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.95, 0.99):
         p = corr(l, c)
         w, v = np.linalg.eigh(p[np.ix_(t, t)] * kk / scale)
@@ -173,7 +176,8 @@ def kernel_run(train, test, k, l, n, seed):
         for ridge in (1e-3, 1e-2, 1e-1, 1.0):
             e = w + ridge
             ll = -0.5 * k * (m * np.log((vz ** 2 / e[:, None]).sum() / (m * k)) + np.log(e).sum())
-            ok = ((p[np.ix_(tt, t)] * kt / scale) @ (v @ (vz / e[:, None]))).argmax(1) == truth
+            score = (p[np.ix_(tt, t)] * kt / scale) @ (v @ (vz / e[:, None]))
+            ok = (score + add_mean * mean_z).argmax(1) == truth
             acc = np.mean([ok[tt == q].mean() for q in range(l)])
             bal = np.mean([np.mean([ok[(tt == q) & (truth == h)].mean() for h in np.unique(truth[tt == q])])
                            for q in range(l)])
@@ -181,16 +185,16 @@ def kernel_run(train, test, k, l, n, seed):
     return rows
 
 
-def real(out, folder):
+def real(out, folder, add_mean=False):
     rows = []
     for name, load, ns in (("organ CT", load_ct, (25, 50, 100)), ("skin", load_skin, (25, 50, 100, 200))):
         d, k, l = load(folder)
         for n in ns:
             for seed in range(20):
                 rows += [dict(data=name, n=n, seed=seed, **r)
-                         for r in kernel_run(d["train"], d["test"], k, l, n, 7000 + seed)]
+                         for r in kernel_run(d["train"], d["test"], k, l, n, 7000 + seed, add_mean)]
     d = pd.DataFrame(rows)
-    d.to_csv(os.path.join(out, "kernel_real_runs.csv"), index=False)
+    d.to_csv(os.path.join(out, f"kernel_real{'_mean' if add_mean else ''}_runs.csv"), index=False)
     summarize_real(d)
 
 
@@ -216,3 +220,4 @@ if __name__ == "__main__":
     margin(folder)
     if len(sys.argv) > 2:
         real(folder, sys.argv[2])
+        real(folder, sys.argv[2], add_mean=True)
