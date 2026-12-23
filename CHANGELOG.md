@@ -3,6 +3,8 @@
 All notable changes are listed here. Format: [Keep a Changelog](https://keepachangelog.com/), versions: [SemVer](https://semver.org/).
 
 ## [Unreleased]
+
+## [0.7.0] — 2026-12-23
 ### Added
 - `KernelBasis.from_relatedness`: a basis whose projector is proportional to any positive definite matrix, for groups of which some
   are closer to each other than others. Negative entries are allowed.
