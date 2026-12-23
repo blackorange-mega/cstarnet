@@ -7,6 +7,7 @@ building a standalone module for one member.
 """
 from __future__ import annotations
 
+import contextlib
 import copy
 from typing import Any, Callable, Dict, FrozenSet, List, Optional, Sequence, Tuple, Union
 
@@ -16,6 +17,8 @@ from torch.func import functional_call, vmap
 from torch.nn.parameter import is_lazy
 from torch.utils._pytree import tree_flatten, tree_unflatten
 
+# PyTorch 2.1 and 2.2 cannot run the fast attention kernel for the CPU under vmap; the plain one works.
+_PLAIN_ATTENTION = torch.__version__.startswith(("2.1.", "2.2."))
 _SEP = "__"  # replaces "." in parameter names, which ParameterDict does not allow
 
 
@@ -205,7 +208,10 @@ class NetworkFamily(nn.Module):
         shared = {"base." + n for n in self._shared}
         if self.vectorize:
             dims = ({n: None if n in shared else 0 for n in params}, 0, 0)
-            return vmap(one, in_dims=dims, randomness="different")(params, buffers, per_node)
+            plain = (torch.backends.cuda.sdp_kernel(enable_flash=False, enable_mem_efficient=False)
+                     if _PLAIN_ATTENTION else contextlib.nullcontext())
+            with plain:
+                return vmap(one, in_dims=dims, randomness="different")(params, buffers, per_node)
         return self._loop(one, params, buffers, per_node, shared)
 
     def _loop(self, one: Callable, params, buffers, per_node: Tuple, shared) -> Any:

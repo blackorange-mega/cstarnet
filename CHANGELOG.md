@@ -24,7 +24,9 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
   `eigh` or returning 0.
 - `KernelBasis`, `CStarNet` and `structure_mask` reject NaN, infinite and negative settings that they used to accept.
 - Buffers that a module replaces (`self.buf = ...`) instead of updating in place keep their new value.
-- Documentation: `DistributedDataParallel` does work with the default storage; a test now compares it with one process.
+- `DistributedDataParallel`: gave wrong results with `storage="coefficients"`, because the gradients at the nodes were not averaged
+  over the processes. The default storage already worked, against what the README said. Both are now tested against one process.
+- Attention layers failed under PyTorch 2.1 and 2.2 on a CPU.
 ### Corrected
 - `COUPLING_CHOICE.md`: the class means were not added back to the scores of the kernel machine, which favours rare classes. The page now
   says so and gives the results with the means added; on skin the gain over separate models is then smaller.

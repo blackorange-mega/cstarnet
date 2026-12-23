@@ -20,14 +20,20 @@ from __future__ import annotations
 
 import copy
 import warnings
+import weakref
 from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence
 
 import torch
 from torch import nn
+from torch.nn.parallel import DistributedDataParallel
 from torch.utils._pytree import tree_map
 
 from ._family import NetworkFamily, safe_keys
 from .basis import KernelBasis
+
+# The DistributedDataParallel that ran a net's last forward pass. Kept outside the net, which must stay
+# picklable, and weakly, because a process group must not outlive its owner.
+_WRAPPERS: "weakref.WeakKeyDictionary[nn.Module, weakref.ref]" = weakref.WeakKeyDictionary()
 
 
 def _reinitialise(module: nn.Module) -> None:
@@ -185,6 +191,15 @@ class CStarNet(NetworkFamily):
             out[n] = v
         return out
 
+    def _run(self, *args, **kwargs):
+        if self.storage == "coefficients" and torch.is_grad_enabled():
+            ddp = getattr(DistributedDataParallel, "_active_ddp_module", None)
+            if ddp is None:
+                _WRAPPERS.pop(self, None)
+            else:
+                _WRAPPERS[self] = weakref.ref(ddp)
+        return super()._run(*args, **kwargs)
+
     def _capture(self, name: str):
         def hook(grad):
             prev = self._captured.get(name)
@@ -245,6 +260,9 @@ class CStarNet(NetworkFamily):
         and may be called any number of times per step. The loss must be the sum over nodes of
         the per-node losses L(theta)(z_k).
         """
+        wrapper = _WRAPPERS[self]() if self in _WRAPPERS else None
+        if self._captured and wrapper is not None:
+            self._average_captured(wrapper.process_group)
         for n, p in self.stored().items():
             if p.grad is None:
                 continue
@@ -263,6 +281,14 @@ class CStarNet(NetworkFamily):
                     target = target + self.lam * basis.integrate(basis.project(target)).unsqueeze(0)
                 p.grad.copy_(basis.ridge_solve(target))
         self._captured.clear()
+
+    def _average_captured(self, group) -> None:
+        """Mean over the processes. DistributedDataParallel takes it for the stored coefficients only."""
+        for n in self._names:                    # the same order in every process
+            if n in self._captured:
+                g = self._captured[n] / torch.distributed.get_world_size(group)
+                torch.distributed.all_reduce(g, group=group)
+                self._captured[n] = g
 
     def backward(self, per_node_loss: torch.Tensor, retain_graph: bool = False) -> torch.Tensor:
         """Sum per-node losses (shape (l,)), backpropagate and transform the new gradients.

@@ -1,6 +1,7 @@
 """share_frozen, backward_in_chunks, replaced buffers, DistributedDataParallel: same results."""
 import copy
 import io
+import os
 import sys
 
 import pytest
@@ -199,30 +200,36 @@ def _train(net, call, part):
         g = torch.Generator().manual_seed(step)
         x, y = (torch.randn(NODES, 8, n, generator=g)[:, part] for n in (3, 2))
         opt.zero_grad()
-        net.backward((call(per_node=(x,)) - y).pow(2).mean((1, 2)))
+        loss = (call(per_node=(x,)) - y).pow(2).mean((1, 2))
+        copy.deepcopy(net).module_at_node(0)                  # must not disturb the step
+        net.module_at_node(0)
+        net.backward(loss)
         opt.step()
     return torch.cat([p.detach().flatten() for p in net.parameters()])
 
 
-def _mlp():
+def _mlp(storage):
     torch.manual_seed(0)
     base = nn.Sequential(nn.Linear(3, 8), nn.Tanh(), nn.Linear(8, 2))
     base[0].requires_grad_(False)
-    return CStarNet(base, KernelBasis.equidistant(NODES, 0.4), lam=0.1, init="independent", share_frozen=True)
+    return CStarNet(base, KernelBasis.equidistant(NODES, 0.4), lam=0.1, init="independent", share_frozen=True,
+                    storage=storage)
 
 
-def _worker(rank, folder):
+def _worker(rank, folder, storage):
     torch.distributed.init_process_group("gloo", f"file://{folder}/store", rank=rank, world_size=2)
-    net = _mlp()
+    net = _mlp(storage)
     v = _train(net, nn.parallel.DistributedDataParallel(net), slice(4 * rank, 4 * rank + 4))
     torch.save(v, f"{folder}/{rank}.pt")
-    torch.distributed.destroy_process_group()
+    torch.distributed.barrier()
+    os._exit(0)                               # closing the group can hang in old PyTorch versions
 
 
 @pytest.mark.skipif(sys.platform != "linux", reason="gloo with spawned processes is tested on Linux only")
-def test_distributed_data_parallel_equals_one_process(tmp_path):
-    torch.multiprocessing.spawn(_worker, (str(tmp_path),), nprocs=2)
-    net = _mlp()
+@pytest.mark.parametrize("storage", ["values", "coefficients"])
+def test_distributed_data_parallel_equals_one_process(tmp_path, storage):
+    torch.multiprocessing.spawn(_worker, (str(tmp_path), storage), nprocs=2)
+    net = _mlp(storage)
     want = _train(net, net, slice(0, 8))
     for rank in (0, 1):
         assert torch.allclose(torch.load(tmp_path / f"{rank}.pt"), want, atol=1e-6)
