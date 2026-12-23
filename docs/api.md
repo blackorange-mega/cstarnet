@@ -30,6 +30,14 @@
 
 ::: cstarnet.FiniteGroup
 
+## Kernels for function-valued data
+
+::: cstarnet.SpectralTruncationKernel
+
+::: cstarnet.FunctionalKernelRidge
+
+::: cstarnet.truncated_product
+
 ## Baselines
 
 ::: cstarnet.HyperNet

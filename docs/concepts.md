@@ -108,6 +108,25 @@ net = CStarNet(torch.nn.Linear(8, 2), KernelBasis.equidistant(3, c))
 For networks this is a guide, not a theorem, and for classes of very different frequency the choice favours plain accuracy over
 balanced accuracy (see `COUPLING_CHOICE.md` in the benchmarks).
 
+## A different coupling per layer
+
+One basis couples every layer in the same way. `layer_bases` changes that for the parts you name; the longest matching
+name wins, and everything else keeps the main basis:
+
+```python
+import torch
+from cstarnet import CStarNet, KernelBasis
+
+base = torch.nn.Sequential(torch.nn.Linear(784, 64), torch.nn.ReLU(), torch.nn.Linear(64, 10))
+net = CStarNet(base, KernelBasis.equidistant(4, 0.99),                  # the body: nearly one network
+               layer_bases={"2": KernelBasis.equidistant(4, 0.0)})     # the last layer: one per group
+```
+
+With coupling 1 in the body and 0 in the last layer this is the familiar shared network with one output layer per group;
+other values lie between that and separate networks. Use it when the groups see similar inputs but need different outputs,
+for example when they number their classes differently. `choose_coupling` returns one value for the whole network and
+says nothing about single layers.
+
 ## Noncommutative nets
 
 Each sub-network's output depends only on its own input: left multiplication keeps the columns of
@@ -125,3 +144,25 @@ nonlinear one. To see whether a gain comes from interaction or from these, compa
 group and layers are group convolutions, equivariant to translations. With
 `FiniteGroup.symmetric(n)` and `GroupAlgebraMLP.orbit` it gives permutation-invariant predictions
 for sets of n items; n! group elements limit it to small n.
+
+## When the data, not the model, depend on z
+
+Everything above gives each group its own network. If instead each *sample* is a function on a circle (a day of
+measurements, a signal over one period) and the target is one too, use the kernels of
+[Hashimoto et al. (JMLR 2026)](https://arxiv.org/abs/2405.17823):
+
+```python
+import torch
+from cstarnet import FunctionalKernelRidge, SpectralTruncationKernel
+
+z = torch.arange(48) / 48 * 2 * torch.pi
+x = torch.randn(200, 1) * torch.sin(z) + torch.randn(200, 1)           # 200 functions at 48 points
+y = x.mean(1, keepdim=True) + x                                       # needs the average and the value at z
+model = FunctionalKernelRidge(SpectralTruncationKernel(n=4, gamma=0.1), ridge=1e-4).fit(x[:150], y[:150])
+error = (model.predict(x[150:]) - y[150:]).abs().mean()
+```
+
+The truncation `n` sets how far the output at z may look: `n=1` sees averages over the whole circle, `n=None` only the value
+at z. Choose `n`, `gamma` and `ridge` on validation data. Compare with an
+ordinary kernel on the whole function x as well: it is often as good. For an input that does not vary with z, such as one image
+given to a group, every `n` gives the same kernel, so these kernels do not replace the coupling of `CStarNet`.

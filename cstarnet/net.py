@@ -20,7 +20,7 @@ from __future__ import annotations
 
 import copy
 import warnings
-from typing import Any, Dict, Optional
+from typing import Any, Dict, Mapping, Optional
 
 import torch
 from torch import nn
@@ -74,10 +74,20 @@ class CStarNet(NetworkFamily):
             (False). Default: True unless base contains an RNN, LSTM or GRU, which vmap does not
             support. Use False if vmap reports a missing batching rule (spectral_norm, for example).
             The loop can also be faster for small networks on a CPU.
+        layer_bases: optional bases for parts of the network, so that some layers are shared between
+            the nodes more than others. Keys are names of submodules or parameters of ``base``, as in
+            ``base.named_parameters()``; a key covers everything below it, and the longest matching
+            key wins. Parameters that no key covers use ``basis``. All bases need the same nodes and
+            weights; they differ in gamma and mu, that is, in their coupling. Example, a shared body
+            with a separate last layer "head"::
+
+                CStarNet(net, KernelBasis.equidistant(4, 0.99),
+                         layer_bases={"head": KernelBasis.equidistant(4, 0.0)})
     """
 
     def __init__(self, base: nn.Module, basis: KernelBasis, lam: float = 0.0, init: str = "copy",
-                 init_noise: float = 0.0, storage: str = "values", vectorize: Optional[bool] = None) -> None:
+                 init_noise: float = 0.0, storage: str = "values", vectorize: Optional[bool] = None,
+                 layer_bases: Optional[Mapping[str, KernelBasis]] = None) -> None:
         if init not in ("copy", "independent"):
             raise ValueError("init must be 'copy' or 'independent'")
         if lam < 0:
@@ -85,11 +95,13 @@ class CStarNet(NetworkFamily):
         if storage not in ("values", "coefficients"):
             raise ValueError("storage must be 'values' or 'coefficients'")
         super().__init__(base, basis.size, vectorize)
-        if storage == "coefficients" and basis.coupling() > 0.5:
+        self.basis = basis
+        self.layer_bases = self._checked(basis, layer_bases or {})
+        used = {id(b): b for b in map(self.basis_of, self._names)}.values()
+        if storage == "coefficients" and any(b.coupling() > 0.5 for b in used):
             warnings.warn("storage='coefficients' with strong coupling: use plain SGD, or "
                           "storage='values' with Adam (see the docstring)", stacklevel=2)
         self.storage = storage
-        self.basis = basis
         self.lam = float(lam)
         self._captured: Dict[str, torch.Tensor] = {}
         self._keys = safe_keys(self._names)
@@ -107,7 +119,7 @@ class CStarNet(NetworkFamily):
             if init_noise > 0 and trainable:
                 stacked = stacked + init_noise * torch.randn_like(stacked)
             if self._in_coefficients(trainable):
-                stacked = basis.ridge_solve(stacked)       # c of P(theta_0)
+                stacked = self.basis_of(name).ridge_solve(stacked)       # c of P(theta_0)
             self.node_values[self._keys[name]] = nn.Parameter(stacked, requires_grad=trainable)
         self._frozen = frozenset(n for n in self._names if not states[0][n].requires_grad)
 
@@ -116,6 +128,23 @@ class CStarNet(NetworkFamily):
     def size(self) -> int:
         """Number of nodes l."""
         return self.basis.size
+
+    def _checked(self, basis: KernelBasis, layer_bases: Mapping[str, KernelBasis]) -> Dict[str, KernelBasis]:
+        for key, b in layer_bases.items():
+            if not any(n == key or n.startswith(key + ".") for n in self._names):
+                raise ValueError(f"layer_bases: {key!r} names no parameter or submodule with parameters")
+            if b._nodes.shape != basis._nodes.shape or not torch.allclose(b._nodes, basis._nodes):
+                raise ValueError(f"layer_bases: the basis of {key!r} must have the same nodes as basis")
+            if not torch.allclose(b._weights, basis._weights):
+                raise ValueError(f"layer_bases: the basis of {key!r} must have the same weights as basis")
+        return dict(layer_bases)
+
+    def basis_of(self, name: str) -> KernelBasis:
+        """The basis used for one parameter, given by its name in ``base.named_parameters()``."""
+        if name not in self._names:
+            raise ValueError(f"base has no parameter {name!r}")
+        keys = [k for k in self.layer_bases if name == k or name.startswith(k + ".")]
+        return self.layer_bases[max(keys, key=len)] if keys else self.basis
 
     def _in_coefficients(self, trainable: bool) -> bool:
         return self.storage == "coefficients" and trainable
@@ -131,7 +160,7 @@ class CStarNet(NetworkFamily):
             if not self._in_coefficients(n not in self._frozen):
                 out[n] = c
                 continue
-            v = self.basis.values_from_coefficients(c)
+            v = self.basis_of(n).values_from_coefficients(c)
             if v.requires_grad:
                 v.register_hook(self._capture(n))
             out[n] = v
@@ -165,15 +194,16 @@ class CStarNet(NetworkFamily):
             if n in self._frozen:
                 out[n] = s[0]
                 continue
-            v = self.basis.values_from_coefficients(s) if self.storage == "coefficients" else s
+            basis = self.basis_of(n)
+            v = basis.values_from_coefficients(s) if self.storage == "coefficients" else s
             if center:
                 mean = v.mean(0, keepdim=True)
-                r = self.basis.evaluate(v - mean, z)
+                r = basis.evaluate(v - mean, z)
                 out[n] = r + (mean[0] if r.dim() == v.dim() - 1 else mean)
             elif self.storage == "coefficients":
-                out[n] = self.basis.evaluate_coefficients(s, z)
+                out[n] = basis.evaluate_coefficients(s, z)
             else:
-                out[n] = self.basis.evaluate(v, z)
+                out[n] = basis.evaluate(v, z)
         return out
 
     def module_at(self, z: torch.Tensor, clamp: bool = False, center: bool = False) -> nn.Module:
@@ -199,10 +229,11 @@ class CStarNet(NetworkFamily):
         for n, p in self.stored().items():
             if p.grad is None:
                 continue
+            basis = self.basis_of(n)
             if self.storage == "values":
-                g = self.basis.project(p.grad)
+                g = basis.project(p.grad)
                 if self.lam > 0:
-                    g = g + self.lam * self.basis.integrate(g).unsqueeze(0)
+                    g = g + self.lam * basis.integrate(g).unsqueeze(0)
                 p.grad.copy_(g)
             else:
                 captured = self._captured.get(n)         # dL/d theta(z_k), (l, ...)
@@ -210,8 +241,8 @@ class CStarNet(NetworkFamily):
                     continue
                 target = captured
                 if self.lam > 0:
-                    target = target + self.lam * self.basis.integrate(self.basis.project(target)).unsqueeze(0)
-                p.grad.copy_(self.basis.ridge_solve(target))
+                    target = target + self.lam * basis.integrate(basis.project(target)).unsqueeze(0)
+                p.grad.copy_(basis.ridge_solve(target))
         self._captured.clear()
 
     def backward(self, per_node_loss: torch.Tensor, retain_graph: bool = False) -> torch.Tensor:
@@ -238,7 +269,8 @@ class CStarNet(NetworkFamily):
 
     # ------------------------------------------------------------------ saving
     def get_extra_state(self) -> Dict[str, Any]:
-        return {"basis": self.basis.state(), "lam": self.lam, "storage": self.storage}
+        return {"basis": self.basis.state(), "lam": self.lam, "storage": self.storage,
+                "layer_bases": {k: b.state() for k, b in self.layer_bases.items()}}
 
     def set_extra_state(self, state: Dict[str, Any]) -> None:
         if state["storage"] != self.storage:
@@ -246,7 +278,11 @@ class CStarNet(NetworkFamily):
         saved, own = tuple(state["basis"]["nodes"].shape), tuple(self.basis.nodes.shape)
         if saved != own:
             raise ValueError(f"the saved net has nodes of shape {saved}, this one {own}")
-        self.basis = KernelBasis.from_state(state["basis"])
+        basis = KernelBasis.from_state(state["basis"])
+        # State dicts written before version 0.6 have no layer_bases: one basis served every parameter.
+        self.layer_bases = self._checked(basis, {k: KernelBasis.from_state(b)
+                                                 for k, b in state.get("layer_bases", {}).items()})
+        self.basis = basis
         self.lam = float(state["lam"])
 
     def _load_from_state_dict(self, state_dict, prefix, *args, **kwargs) -> None:
@@ -265,4 +301,5 @@ class CStarNet(NetworkFamily):
     def extra_repr(self) -> str:
         return (f"base={type(self.template).__name__}, nodes={self.size}, gamma={self.basis.gamma:.4g}, "
                 f"mu={self.basis.mu:.4g}, coupling={self.basis.coupling():.3g}, lam={self.lam:.4g}, "
-                f"storage={self.storage!r}")
+                f"storage={self.storage!r}" + "".join(f", coupling[{k}]={b.coupling():.3g}"
+                                                      for k, b in self.layer_bases.items()))
