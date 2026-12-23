@@ -171,24 +171,33 @@ class NetworkFamily(nn.Module):
         """
         if callable(method):
             method = method.__name__
-        per_node = tuple(per_node)
-        self._check_per_node(per_node)
+        per_node = self._per_node(per_node, "per_node")
         out, replaced = self._run(method, args, per_node, kwargs,
                                   self.stacked_params(), self.stacked_buffers())
         self._keep(replaced, slice(None))
         return out
 
-    def _check_per_node(self, per_node: Tuple) -> None:
+    def _per_node(self, per_node: Sequence[Any], name: str) -> Tuple:
+        """Check a sequence of arguments with one entry per node in each."""
+        if isinstance(per_node, (torch.Tensor, dict)):
+            raise ValueError(f"{name} must be a tuple of arguments, for example {name}=(x,)")
+        per_node = tuple(per_node)
         for t in tree_flatten(per_node)[0]:
             if isinstance(t, torch.Tensor) and (t.dim() == 0 or t.shape[0] != self.size):
-                raise ValueError(f"per_node tensors need a leading dimension of {self.size} "
+                raise ValueError(f"{name} tensors need a leading dimension of {self.size} "
                                  f"(one entry per node), got shape {tuple(t.shape)}")
+        return per_node
 
     def _keep(self, replaced: Dict[str, torch.Tensor], nodes: slice) -> None:
-        """Store buffers that the base module replaced instead of updating them in place."""
-        with torch.no_grad():
+        """Store buffers that the base module replaced instead of updating them in place.
+
+        The old tensor is left as it is, because the backward pass may still need it.
+        """
+        with torch.inference_mode(False), torch.no_grad():
             for n, b in replaced.items():
-                getattr(self.node_buffers, self._buffer_keys[n])[nodes] = b
+                stored = getattr(self.node_buffers, self._buffer_keys[n]).clone()
+                stored[nodes] = b
+                setattr(self.node_buffers, self._buffer_keys[n], stored)
 
     def _run(self, method: str, args: Tuple, per_node: Tuple, kwargs: Dict[str, Any],
              params: Dict[str, torch.Tensor],

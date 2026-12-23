@@ -125,3 +125,25 @@ def test_estimate_checks_its_input():
         estimate_relatedness(x, y, torch.tensor([0, 2]).repeat(10))
     with pytest.raises(ValueError, match="strength"):
         estimate_relatedness(x, y, torch.tensor([0, 1]).repeat(10), strength=0)
+
+
+def test_labels_that_never_occur_do_not_matter():
+    torch.manual_seed(0)
+    x = torch.randn(60, 5)
+    group = torch.arange(3).repeat(20)
+    y = (x[:, 0] + 0.3 * torch.randn(60) > 0).long()
+    a, b = estimate_relatedness(x, y, group), estimate_relatedness(x, 9 * y, group)
+    assert torch.allclose(a.relatedness, b.relatedness) and abs(a.gain - b.gain) < 1e-9
+
+
+@pytest.mark.skipif(not torch.backends.mps.is_available(), reason="needs an Apple GPU")
+def test_apple_gpu():
+    torch.manual_seed(0)
+    x, group = torch.randn(40, 4, dtype=torch.float32), torch.arange(2).repeat(20)
+    y = (x[:, 0] > 0).long()
+    a = estimate_relatedness(x, y, group)
+    b = estimate_relatedness(x.to("mps"), y.to("mps"), group.to("mps"))
+    assert torch.allclose(a.relatedness, b.relatedness)
+    basis = KernelBasis.from_relatedness(b.relatedness)
+    net = CStarNet(nn.Linear(4, 2, dtype=torch.float32), basis).to("mps")
+    net.backward(net(x.to("mps")).pow(2).mean((1, 2)))

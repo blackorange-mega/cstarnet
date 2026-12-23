@@ -3,6 +3,8 @@
 Script: `benchmarks/relatedness_matrix.py`, run on 2026-12-23. Raw rows: `relatedness_matrix_sim_runs.csv`,
 `relatedness_matrix_real_runs.csv`. The strength of the prior in `estimate_relatedness` was set on other draws of the
 simulation; the settings and the comparison (matrix − single coupling, accuracy) were fixed before these runs.
+The runs on images were repeated after a correction: classes that occur in no training image are now left out of the
+likelihood. This changed 8 of 280 rows, by at most 0.26 points, and no number in the table below.
 
 ## Simulation
 
