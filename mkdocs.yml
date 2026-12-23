@@ -3,6 +3,11 @@ site_description: C*-algebra nets in PyTorch
 repo_url: https://github.com/blackorange-mega/cstarnet
 theme:
   name: material
+  logo: assets/logo.png
+  favicon: assets/favicon.png
+  palette:
+    primary: white
+    accent: blue
 nav:
   - Home: index.md
   - Tutorial: tutorial.md
@@ -20,6 +25,7 @@ plugins:
             docstring_style: google
 markdown_extensions:
   - admonition
+  - attr_list
   - pymdownx.snippets:
       base_path: ["."]
       check_paths: true

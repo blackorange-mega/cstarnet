@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/blackorange-mega/cstarnet/main/docs/assets/logo-dark.png">
+    <img src="https://raw.githubusercontent.com/blackorange-mega/cstarnet/main/docs/assets/logo.png" alt="cstarnet logo: a star with C* inside, in a network of nodes" width="200">
+  </picture>
+</p>
+
 # cstarnet
 
 [![tests](https://github.com/blackorange-mega/cstarnet/actions/workflows/tests.yml/badge.svg)](https://github.com/blackorange-mega/cstarnet/actions/workflows/tests.yml)
@@ -18,7 +25,8 @@ networks are coupled through the matrix product.
 - **Measure, set and choose the coupling** between the members (`KernelBasis.coupling()`,
   `KernelBasis.with_coupling()`, `KernelBasis.equidistant()`), the quantity that decides whether the members
   interact at all. `choose_coupling` estimates it from the training data, without a validation set;
-  `estimate_relatedness` estimates a whole matrix when some groups are closer than others. `layer_bases` gives chosen layers a coupling of their own.
+  `estimate_relatedness` estimates a whole matrix when some groups are closer than others. `layer_bases` gives
+  chosen layers a coupling of their own.
 - **Noncommutative nets** over d × d matrices (full, block or diagonal structure) and over group
   C\*-algebras, which are permutation-equivariant for the symmetric group
   (Hataya & Hashimoto, [2023](https://arxiv.org/abs/2302.01191)).
@@ -77,9 +85,10 @@ More: [`examples/quickstart.py`](examples/quickstart.py) (five groups with few s
 | Buffers, updated in place or replaced (`self.buf = ...`) | kept for every node, if the new value has the old shape |
 | `DistributedDataParallel` | works: every process holds all nodes and a part of the batch. Call `ddp(...)` for the forward pass and `net.backward` as usual; not with `no_sync` or `backward_in_chunks` |
 
-A net with l nodes is l trained models, by the definition in the paper, so memory and time grow with l. Two options make the memory smaller and leave the result
-as it is: `net.backward_in_chunks` holds the activations of one node at a time, and `CStarNet(..., share_frozen=True)`
-stores frozen parameters once. The trained parameters, their gradients and the optimizer's state still take one copy per node.
+A net with l nodes is l trained models, by the definition in the paper, so memory and time grow with l. Two
+options make the memory smaller and leave the result as it is: `net.backward_in_chunks` holds the activations of
+one node at a time, and `CStarNet(..., share_frozen=True)` stores frozen parameters once. The trained parameters,
+their gradients and the optimizer's state still take one copy per node.
 
 ## Documentation
 

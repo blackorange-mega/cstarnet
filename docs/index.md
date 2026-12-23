@@ -1,3 +1,5 @@
+![cstarnet logo: a star with C* inside, in a network of nodes](assets/logo.png){ width="180" align=right }
+
 # cstarnet
 
 C\*-algebra nets in PyTorch. A C\*-algebra net replaces each weight of a neural network by an
