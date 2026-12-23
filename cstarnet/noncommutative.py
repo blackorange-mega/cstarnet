@@ -29,7 +29,7 @@ The activation acts on the diagonal entries only, and the training loss should
 add ``offdiag_weight * offdiag`` (returned by the model), which pushes the
 off-diagonal entries of the output towards zero, as in the paper.
 
-Memory grows as d^2 per scalar parameter, which limits d.
+A parameter is a d x d matrix, by the definition in the paper, so memory grows as d^2.
 """
 from __future__ import annotations
 

@@ -11,6 +11,10 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 - `estimate_relatedness`: that matrix from the training data, a multi-task Gaussian process with a prior centred on the result of
   `choose_coupling`.
 - Benchmark `relatedness_matrix.py` (`RELATEDNESS_MATRIX.md`).
+- `CStarNet.backward_in_chunks`: forward and backward for a few nodes at a time. Same gradients; for six ResNet-18 on a CPU
+  the peak memory fell from about 1.7 to 0.9 GB at the same speed.
+- `CStarNet(..., share_frozen=True)`: frozen parameters are stored, and layers that depend on nothing else run, once for all nodes.
+  State dicts are interchangeable with those of a net without it.
 ### Fixed
 - `MatrixAlgebraMLP.unshared()` returned 0 as the off-diagonal penalty, so a control trained with the penalty was not penalised. It now
   returns the penalty of the shared net, column by column. The published benchmarks are not affected: `nc_sharing.py` uses no
@@ -19,6 +23,10 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 - `choose_coupling` gives a clear error for constant or non-finite features and for a single group, instead of failing inside
   `eigh` or returning 0.
 - `KernelBasis`, `CStarNet` and `structure_mask` reject NaN, infinite and negative settings that they used to accept.
+- Buffers that a module replaces (`self.buf = ...`) instead of updating in place keep their new value.
+- `DistributedDataParallel`: gave wrong results with `storage="coefficients"`, because the gradients at the nodes were not averaged
+  over the processes. The default storage already worked, against what the README said. Both are now tested against one process.
+- Attention layers failed under PyTorch 2.1 and 2.2 on a CPU.
 ### Corrected
 - `COUPLING_CHOICE.md`: the class means were not added back to the scores of the kernel machine, which favours rare classes. The page now
   says so and gives the results with the means added; on skin the gain over separate models is then smaller.

@@ -164,7 +164,7 @@ nonlinear one. To see whether a gain comes from interaction or from these, compa
 `GroupAlgebraMLP` works over the group C\*-algebra of a finite group: weights are functions on the
 group and layers are group convolutions, equivariant to translations. With
 `FiniteGroup.symmetric(n)` and `GroupAlgebraMLP.orbit` it gives permutation-invariant predictions
-for sets of n items; n! group elements limit it to small n.
+for sets of n items; the group algebra has n! dimensions, whatever the implementation, so n must be small.
 
 ## When the data, not the model, depend on z
 

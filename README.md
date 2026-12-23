@@ -72,12 +72,14 @@ More: [`examples/quickstart.py`](examples/quickstart.py) (five groups with few s
 | Module | Status |
 | --- | --- |
 | Linear, convolution, normalisation (LayerNorm, GroupNorm, BatchNorm), attention, dropout | works; BatchNorm keeps separate statistics for every node |
-| LSTM, GRU, RNN | works; nodes run one after another because `torch.func.vmap` has no rule for them |
+| LSTM, GRU, RNN | works; the nodes run one after another, because PyTorch's `vmap` does not support these modules |
 | Frozen (`requires_grad=False`) and tied parameters | stay frozen and tied |
-| Modules that *replace* a buffer (`self.buf = ...`) instead of updating it in place | the new value is lost |
-| `DistributedDataParallel` | not supported; the gradient transform needs all nodes in one process |
+| Buffers, updated in place or replaced (`self.buf = ...`) | kept for every node, if the new value has the old shape |
+| `DistributedDataParallel` | works: every process holds all nodes and a part of the batch. Call `ddp(...)` for the forward pass and `net.backward` as usual; not with `no_sync` or `backward_in_chunks` |
 
-Memory and time grow in proportion to the number of nodes.
+A net with l nodes is l trained models, by the definition in the paper, so memory and time grow with l. Two options make the memory smaller and leave the result
+as it is: `net.backward_in_chunks` holds the activations of one node at a time, and `CStarNet(..., share_frozen=True)`
+stores frozen parameters once. The trained parameters, their gradients and the optimizer's state still take one copy per node.
 
 ## Documentation
 

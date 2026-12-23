@@ -10,7 +10,8 @@ y(g h) (Remark 2 of arXiv v2). With G the symmetric group this gives permutation
 nets, and the mean over G of the output is an invariant. For the cyclic group Z/n the algebra is
 isomorphic to that of the n x n circulant matrices, and the layer is a circular convolution.
 
-Values are real here. Memory and time grow with |G| (n! for the symmetric group on n letters).
+Values are real here. The algebra has |G| dimensions (n! for the symmetric group on n letters),
+and memory and time grow with it in any implementation.
 """
 from __future__ import annotations
 

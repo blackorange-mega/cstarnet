@@ -20,13 +20,20 @@ from __future__ import annotations
 
 import copy
 import warnings
-from typing import Any, Dict, Mapping, Optional
+import weakref
+from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence
 
 import torch
 from torch import nn
+from torch.nn.parallel import DistributedDataParallel
+from torch.utils._pytree import tree_map
 
 from ._family import NetworkFamily, safe_keys
 from .basis import KernelBasis
+
+# The DistributedDataParallel that ran a net's last forward pass. Kept outside the net, which must stay
+# picklable, and weakly, because a process group must not outlive its owner.
+_WRAPPERS: "weakref.WeakKeyDictionary[nn.Module, weakref.ref]" = weakref.WeakKeyDictionary()
 
 
 def _reinitialise(module: nn.Module) -> None:
@@ -83,11 +90,17 @@ class CStarNet(NetworkFamily):
 
                 CStarNet(net, KernelBasis.equidistant(4, 0.99),
                          layer_bases={"head": KernelBasis.equidistant(4, 0.0)})
+        share_frozen: store parameters with ``requires_grad=False`` once instead of once per node, and
+            run layers that depend on nothing else once as well. The results are the same. Use it to
+            train a part of a large pretrained network. The stored tensor then has a leading dimension
+            of 1, and cannot be made trainable later. State dicts are interchangeable with those of a
+            net without it.
     """
 
     def __init__(self, base: nn.Module, basis: KernelBasis, lam: float = 0.0, init: str = "copy",
                  init_noise: float = 0.0, storage: str = "values", vectorize: Optional[bool] = None,
-                 layer_bases: Optional[Mapping[str, KernelBasis]] = None) -> None:
+                 layer_bases: Optional[Mapping[str, KernelBasis]] = None,
+                 share_frozen: bool = False) -> None:
         if init not in ("copy", "independent"):
             raise ValueError("init must be 'copy' or 'independent'")
         if not 0 <= lam < float("inf"):
@@ -112,16 +125,20 @@ class CStarNet(NetworkFamily):
             for c in copies:
                 _reinitialise(c)
         states = [dict(c.named_parameters()) for c in copies]
+        self._frozen = frozenset(n for n in self._names if not states[0][n].requires_grad)
+        if share_frozen and len(self._frozen) < len(self._names):
+            self._shared = self._frozen
         self.node_values = nn.ParameterDict()
         for name in self._names:
             trainable = states[0][name].requires_grad
-            stacked = torch.stack([s[name].detach().clone() for s in states])
+            stored = states[:1] if name in self._shared else states
+            stacked = torch.stack([s[name].detach().clone() for s in stored])
             if init_noise > 0 and trainable:
                 stacked = stacked + init_noise * torch.randn_like(stacked)
             if self._in_coefficients(trainable):
                 stacked = self.basis_of(name).ridge_solve(stacked)       # c of P(theta_0)
             self.node_values[self._keys[name]] = nn.Parameter(stacked, requires_grad=trainable)
-        self._frozen = frozenset(n for n in self._names if not states[0][n].requires_grad)
+        self._register_state_dict_hook(self._expand_shared)
 
     # ------------------------------------------------------------------ access
     @property
@@ -150,8 +167,12 @@ class CStarNet(NetworkFamily):
         return self.storage == "coefficients" and trainable
 
     def stored(self) -> Dict[str, torch.Tensor]:
-        """The stored tensors (node values or coefficients), by the base module's names."""
-        return {n: self.node_values[self._keys[n]] for n in self._names}
+        """The stored tensors (node values or coefficients), by the base module's names: (l, ...)."""
+        out: Dict[str, torch.Tensor] = {}
+        for n in self._names:
+            p = self.node_values[self._keys[n]]
+            out[n] = p.expand(self.size, *p.shape[1:]) if n in self._shared else p
+        return out
 
     def stacked_params(self) -> Dict[str, torch.Tensor]:
         """Node values theta(z_k) of every parameter, by the base module's names: (l, ...)."""
@@ -169,6 +190,15 @@ class CStarNet(NetworkFamily):
                 v.register_hook(self._capture(n))
             out[n] = v
         return out
+
+    def _run(self, *args, **kwargs):
+        if self.storage == "coefficients" and torch.is_grad_enabled():
+            ddp = getattr(DistributedDataParallel, "_active_ddp_module", None)
+            if ddp is None:
+                _WRAPPERS.pop(self, None)
+            else:
+                _WRAPPERS[self] = weakref.ref(ddp)
+        return super()._run(*args, **kwargs)
 
     def _capture(self, name: str):
         def hook(grad):
@@ -230,6 +260,9 @@ class CStarNet(NetworkFamily):
         and may be called any number of times per step. The loss must be the sum over nodes of
         the per-node losses L(theta)(z_k).
         """
+        wrapper = _WRAPPERS[self]() if self in _WRAPPERS else None
+        if self._captured and wrapper is not None:
+            self._average_captured(wrapper.process_group)
         for n, p in self.stored().items():
             if p.grad is None:
                 continue
@@ -249,6 +282,14 @@ class CStarNet(NetworkFamily):
                 p.grad.copy_(basis.ridge_solve(target))
         self._captured.clear()
 
+    def _average_captured(self, group) -> None:
+        """Mean over the processes. DistributedDataParallel takes it for the stored coefficients only."""
+        for n in self._names:                    # the same order in every process
+            if n in self._captured:
+                g = self._captured[n] / torch.distributed.get_world_size(group)
+                torch.distributed.all_reduce(g, group=group)
+                self._captured[n] = g
+
     def backward(self, per_node_loss: torch.Tensor, retain_graph: bool = False) -> torch.Tensor:
         """Sum per-node losses (shape (l,)), backpropagate and transform the new gradients.
 
@@ -256,20 +297,83 @@ class CStarNet(NetworkFamily):
         accumulation over several calls gives the transform of the summed gradient.
         """
         self._check_loss(per_node_loss)
+        total = per_node_loss.sum()
+        self._new_grads(lambda: total.backward(retain_graph=retain_graph))
+        return total.detach()
+
+    def _new_grads(self, fill: Callable[[], Any]) -> None:
+        """Let ``fill`` write the gradients of one backward pass, transform them, add the earlier ones."""
         params = list(self.node_values.values())
         earlier = [p.grad for p in params]
         for p in params:
             p.grad = None
         self._captured.clear()
-        total = per_node_loss.sum()
         try:
-            total.backward(retain_graph=retain_graph)
+            fill()
             self.transform_grads()
         finally:
             for p, g in zip(params, earlier):
                 if g is not None:
                     p.grad = g if p.grad is None else g + p.grad
-        return total.detach()
+
+    def backward_in_chunks(self, loss_fn: Callable[..., torch.Tensor], *args: Any,
+                           per_node: Sequence[Any] = (), targets: Sequence[Any] = (),
+                           chunk_size: int = 1, method: str = "forward", **kwargs: Any) -> torch.Tensor:
+        """Forward and backward for ``chunk_size`` nodes at a time, to save memory.
+
+        The gradients are those of ``net.backward(losses)`` after one forward pass, but only the activations
+        of one chunk are held at any time. Parameters, gradients and the optimizer's state still take l
+        copies. ``args``, ``per_node`` and ``kwargs`` are passed on as in ``net(...)``. For every node,
+        ``loss_fn(output, *targets)`` gets that node's output and its entries of ``targets`` (each with a
+        leading dimension l) and returns a scalar. Returns the l losses, detached. Example::
+
+            losses = net.backward_in_chunks(F.cross_entropy, per_node=(x,), targets=(y,))
+            opt.step()
+
+        May be called several times before a step, as ``backward``. Not for ``DistributedDataParallel``, which
+        does not see these backward passes.
+        """
+        if chunk_size < 1:
+            raise ValueError("chunk_size must be at least 1")
+        per_node, targets = tuple(per_node), tuple(targets)
+        self._check_per_node(per_node)
+        self._check_per_node(targets)
+
+        def part(tree, index):
+            return tree_map(lambda t: t[index] if isinstance(t, torch.Tensor) else t, tree)
+
+        values = {n: v.detach() for n, v in self.stacked_params().items()}
+        buffers = self.stacked_buffers()
+        grads: Dict[str, torch.Tensor] = {}
+        losses: List[torch.Tensor] = []
+        for start in range(0, self.size, chunk_size):
+            nodes = slice(start, min(start + chunk_size, self.size))
+            own = {n: v[nodes].detach().requires_grad_(n not in self._frozen) for n, v in values.items()}
+            out, replaced = self._run(method, args, part(per_node, nodes), kwargs, own,
+                                      {n: b[nodes] for n, b in buffers.items()})
+            self._keep(replaced, nodes)
+            loss = torch.stack([loss_fn(part(out, k - start), *part(targets, k))
+                                for k in range(nodes.start, nodes.stop)])
+            if loss.dim() != 1:
+                raise ValueError("loss_fn must return a scalar for one node, "
+                                 f"got shape {tuple(loss.shape[1:])}")
+            loss.sum().backward()
+            losses.append(loss.detach())
+            for n, v in own.items():
+                if v.grad is not None:
+                    if n not in grads:
+                        grads[n] = torch.zeros_like(values[n])
+                    grads[n][nodes] = v.grad
+
+        def fill():
+            for n, g in grads.items():
+                if self.storage == "coefficients":
+                    self._captured[n] = g
+                    g = torch.zeros_like(g)
+                self.node_values[self._keys[n]].grad = g
+
+        self._new_grads(fill)
+        return torch.cat(losses)
 
     # ------------------------------------------------------------------ saving
     def get_extra_state(self) -> Dict[str, Any]:
@@ -289,7 +393,20 @@ class CStarNet(NetworkFamily):
         self.basis = basis
         self.lam = float(state["lam"])
 
+    @staticmethod
+    def _expand_shared(net: "CStarNet", state_dict, prefix, _) -> None:
+        for n in net._shared:                    # views: torch.save writes the values once
+            key = f"{prefix}node_values.{net._keys[n]}"
+            state_dict[key] = state_dict[key].expand(net.size, *state_dict[key].shape[1:])
+
     def _load_from_state_dict(self, state_dict, prefix, *args, **kwargs) -> None:
+        for n in self._shared:
+            key = f"{prefix}node_values.{self._keys[n]}"
+            v = state_dict.get(key)
+            if v is not None and v.dim() > 0 and len(v) == self.size:
+                if not torch.equal(v, v[:1].expand_as(v)):
+                    raise ValueError(f"share_frozen: the saved values of {n!r} differ between the nodes")
+                state_dict[key] = v[:1]
         # State dicts written before version 0.4 hold neither basis nor buffers: keep the current ones.
         old = prefix + "_extra_state" not in state_dict
         if old and any(k.startswith(prefix + "node_values.") for k in state_dict):

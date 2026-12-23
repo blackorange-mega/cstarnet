@@ -44,6 +44,19 @@ jobs:
           pip install "numpy<2" -e ".[examples,test]"
       - run: pytest -q tests
 
+  macos-intel:                              # its own queue: Apple silicon runners are often not available
+    runs-on: macos-15-intel
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install PyTorch 2.2.2, the last version for Intel Macs, and the package
+        run: |
+          pip install "torch==2.2.2" --index-url https://download.pytorch.org/whl/cpu
+          pip install "numpy<2" -e ".[examples,test]"
+      - run: pytest -q tests
+
   test:
     runs-on: ${{ matrix.os }}
     strategy:
