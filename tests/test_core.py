@@ -311,3 +311,12 @@ def test_coefficients_forget_a_step_that_was_dropped():
             net.transform_grads()
             grads.append(net.stored()["weight"].grad.clone())
     assert all(torch.equal(g, grads[0]) for g in grads)
+
+
+def test_arguments_with_a_wrong_form_are_refused():
+    basis = KernelBasis.equidistant(3, 0.3)
+    net = CStarNet(torch.nn.Linear(3, 2), basis)
+    with pytest.raises(ValueError, match="tuple of arguments"):
+        net(per_node=torch.randn(3, 3, 3))
+    with pytest.raises(ValueError, match="init_noise"):
+        CStarNet(torch.nn.Linear(3, 2), basis, init_noise=-1.0)

@@ -105,6 +105,8 @@ class CStarNet(NetworkFamily):
             raise ValueError("init must be 'copy' or 'independent'")
         if not 0 <= lam < float("inf"):
             raise ValueError("lam must be non-negative and finite")
+        if not 0 <= init_noise < float("inf"):
+            raise ValueError("init_noise must be non-negative and finite")
         if storage not in ("values", "coefficients"):
             raise ValueError("storage must be 'values' or 'coefficients'")
         super().__init__(base, basis.size, vectorize)
@@ -335,9 +337,7 @@ class CStarNet(NetworkFamily):
         """
         if chunk_size < 1:
             raise ValueError("chunk_size must be at least 1")
-        per_node, targets = tuple(per_node), tuple(targets)
-        self._check_per_node(per_node)
-        self._check_per_node(targets)
+        per_node, targets = self._per_node(per_node, "per_node"), self._per_node(targets, "targets")
 
         def part(tree, index):
             return tree_map(lambda t: t[index] if isinstance(t, torch.Tensor) else t, tree)

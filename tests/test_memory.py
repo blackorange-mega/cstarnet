@@ -233,3 +233,35 @@ def test_distributed_data_parallel_equals_one_process(tmp_path, storage):
     want = _train(net, net, slice(0, 8))
     for rank in (0, 1):
         assert torch.allclose(torch.load(tmp_path / f"{rank}.pt"), want, atol=1e-6)
+
+
+class Memory(nn.Module):
+    """The new state depends on the old one through a trained layer: the backward pass needs the old state."""
+
+    def __init__(self):
+        super().__init__()
+        self.lin = nn.Linear(3, 3)
+        self.register_buffer("state", torch.ones(3))
+
+    def forward(self, x):
+        self.state = torch.tanh(self.lin(self.state) + x.mean(0))
+        return self.state
+
+
+@pytest.mark.parametrize("vectorize", [True, False])
+def test_replacing_a_buffer_that_the_backward_pass_needs(vectorize):
+    base = Memory()
+    net = CStarNet(base, KernelBasis.equidistant(NODES, 0.0), vectorize=vectorize)
+    x = torch.randn(NODES, 5, 3)
+    alone = [copy.deepcopy(base) for _ in range(NODES)]
+    for _ in range(2):
+        net.zero_grad()
+        net.backward(net(per_node=(x,)).sum(1))
+        for k, m in enumerate(alone):
+            m.zero_grad()
+            m(x[k]).sum().backward()
+            assert torch.allclose(net.node_values["lin__weight"].grad[k], m.lin.weight.grad, atol=1e-6)
+            m.state = m.state.detach()
+    grad = net.node_values["lin__weight"].grad.clone()
+    assert net.backward_in_chunks(lambda o: o.sum(), per_node=(x,)).shape == (NODES,)
+    assert not torch.equal(net.node_values["lin__weight"].grad, grad)

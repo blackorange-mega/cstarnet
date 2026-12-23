@@ -90,3 +90,8 @@ def test_orbit_gives_permutation_invariant_predictions():
 def test_bad_shape():
     with pytest.raises(ValueError):
         GroupAlgebraLinear(2, 2, FiniteGroup.cyclic(3))(torch.randn(4, 2, 5))
+
+
+def test_a_group_with_720_elements_needs_little_memory():
+    group = FiniteGroup.symmetric(6)                              # the check of associativity once took 6 GB
+    assert group.order == 720 and not group.is_abelian

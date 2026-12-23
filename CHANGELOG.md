@@ -27,6 +27,8 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 - `DistributedDataParallel`: gave wrong results with `storage="coefficients"`, because the gradients at the nodes were not averaged
   over the processes. The default storage already worked, against what the README said. Both are now tested against one process.
 - Attention layers failed under PyTorch 2.1 and 2.2 on a CPU.
+- `FiniteGroup` checks associativity with n² instead of n³ numbers: `FiniteGroup.symmetric(6)` took 6 GB.
+- A tensor given as `per_node` instead of a tuple is refused with a clear message, and so is a negative `init_noise`.
 ### Corrected
 - `COUPLING_CHOICE.md`: the class means were not added back to the scores of the kernel machine, which favours rare classes. The page now
   says so and gives the results with the means added; on skin the gain over separate models is then smaller.

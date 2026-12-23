@@ -32,7 +32,10 @@ class CouplingChoice(NamedTuple):
 def _prepare(features: Optional[torch.Tensor], targets: torch.Tensor, group: torch.Tensor,
              gram: Optional[torch.Tensor]) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
     """Checked and centred targets (N, q), the scaled kernel matrix and the matrix of equal groups."""
-    y = targets
+    if targets.device.type == "mps":                          # Apple GPUs have no double precision
+        features, gram = (None if t is None else t.cpu() for t in (features, gram))
+        targets = targets.cpu()
+    y, group = targets, group.to(targets.device)
     if not y.is_floating_point():
         if y.dim() != 1:
             raise ValueError("class labels must have shape (N,)")
@@ -56,6 +59,7 @@ def _prepare(features: Optional[torch.Tensor], targets: torch.Tensor, group: tor
         raise ValueError("features, gram and targets must be finite")
     if float(y.abs().max()) == 0:
         raise ValueError("targets are constant")
+    y = y[:, y.abs().amax(0) > 0]                # a class that never occurs carries no information
     if not float(k.diagonal().mean()) > 0:
         raise ValueError("the features are constant, so they say nothing about the groups")
     same = (group[:, None] == group[None]).to(k)
@@ -144,7 +148,7 @@ def estimate_relatedness(features: Optional[torch.Tensor], targets: torch.Tensor
     """
     single = choose_coupling(features, targets, group, gram)
     y, k, _ = _prepare(features, targets, group, gram)
-    g = group.long()
+    g = group.to(k.device).long()
     l = int(g.max()) + 1
     if int(g.min()) < 0 or not torch.equal(g.unique().cpu(), torch.arange(l)):
         raise ValueError("groups must be numbered 0, ..., l - 1, each with at least one example")

@@ -43,7 +43,7 @@ class FiniteGroup:
         ident = [e for e in range(n) if torch.equal(table[e], want) and torch.equal(table[:, e], want)]
         if not ident:
             raise ValueError("table has no identity element")
-        if not torch.equal(table[table], table[:, table]):          # (ab)c against a(bc)
+        if any(not torch.equal(table[row], row[table]) for row in table):       # (ab)c against a(bc)
             raise ValueError("table is not associative")
         self.table = table
         self.identity = ident[0]
