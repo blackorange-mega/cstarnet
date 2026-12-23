@@ -55,18 +55,18 @@ class KernelBasis:
             raise ValueError("nodes must have shape (l, dz) with l >= 1")
         if not torch.isfinite(nodes).all():
             raise ValueError("nodes must be finite")
-        if mu < 0:
-            raise ValueError("mu must be non-negative")
-        if gamma <= 0:
-            raise ValueError("gamma must be positive")
+        if not 0 <= mu < math.inf:
+            raise ValueError("mu must be non-negative and finite")
+        if not 0 < gamma < math.inf:
+            raise ValueError("gamma must be positive and finite")
         l = nodes.shape[0]
         if weights is None:
             weights = torch.full((l,), 1.0 / l)
         weights = torch.as_tensor(weights).detach().to("cpu", torch.float64)
         if weights.shape != (l,):
             raise ValueError("weights must have shape (l,)")
-        if torch.any(weights < 0) or weights.sum() <= 0:
-            raise ValueError("weights must be non-negative and not all zero")
+        if not torch.isfinite(weights).all() or torch.any(weights < 0) or weights.sum() <= 0:
+            raise ValueError("weights must be finite, non-negative and not all zero")
         self.gamma = float(gamma)
         self.mu = float(mu)
         self._nodes = nodes
@@ -234,10 +234,23 @@ class KernelBasis:
 
         The nodes are the ``size`` unit vectors, so P is a multiple of the matrix with ones on the
         diagonal and ``coupling`` elsewhere. Coupling 0 gives separate networks (mu = 0). See
-        ``choose_coupling`` for a way to find the value.
+        ``choose_coupling`` for a way to find the value, and ``from_relatedness`` for groups of which
+        some are closer to each other than others.
         """
         nodes = torch.eye(size, dtype=torch.float64)
         return cls(nodes, mu=0.0) if coupling == 0 else cls.with_coupling(nodes, coupling, mu)
+
+    @classmethod
+    def from_relatedness(cls, relatedness: torch.Tensor, mu: float = 0.1) -> "RelatednessBasis":
+        """A basis whose projector P is proportional to a given matrix, one row per group.
+
+        For linear models the best P is proportional to the covariance of the parameters that the groups
+        need, so ``relatedness`` can be any symmetric positive definite matrix: a guess, a correlation
+        known from elsewhere, or the result of ``estimate_relatedness``. Unlike a Gaussian kernel on nodes
+        it can hold several clusters of groups, and negative entries. With ones on the diagonal and c
+        elsewhere the result is ``equidistant(l, c)``.
+        """
+        return RelatednessBasis(relatedness, mu)
 
     def coupling(self) -> float:
         """How much the projector mixes nodes: max_{i != j} |P_ij| / min_i P_ii.
@@ -262,6 +275,8 @@ class KernelBasis:
     @classmethod
     def from_state(cls, state: Dict[str, Any]) -> KernelBasis:
         """Rebuild a basis from ``state()``."""
+        if "relatedness" in state:
+            return RelatednessBasis(state["relatedness"], mu=state["mu"], weights=state["weights"])
         return cls(state["nodes"], gamma=state["gamma"], mu=state["mu"], weights=state["weights"])
 
     def __getstate__(self) -> Dict[str, Any]:
@@ -270,3 +285,74 @@ class KernelBasis:
     def __repr__(self) -> str:
         return (f"KernelBasis(l={self.size}, dz={self._nodes.shape[1]}, gamma={self.gamma:.4g}, "
                 f"mu={self.mu:.4g}, coupling={self.coupling():.3g})")
+
+
+class RelatednessBasis(KernelBasis):
+    """A basis given by a relatedness matrix instead of a kernel width; see ``KernelBasis.from_relatedness``.
+
+    Here Z is the finite set of groups, on which any positive definite matrix is a kernel. The Gram matrix
+    is G = mu s R (I - s R)^{-1}, for which P = G (G + mu I)^{-1} = s R; the scale s is the one that gives G
+    a mean diagonal of 1, as a Gaussian kernel has. The nodes are the unit vectors. There is nothing between
+    two groups, so theta(z) exists at the nodes only.
+
+    Attributes:
+        relatedness: the matrix R, (l, l).
+    """
+
+    def __init__(self, relatedness: torch.Tensor, mu: float = 0.1,
+                 weights: Optional[torch.Tensor] = None) -> None:
+        r = torch.as_tensor(relatedness).detach().to("cpu", torch.float64)
+        if r.dim() != 2 or r.shape[0] != r.shape[1] or r.shape[0] == 0:
+            raise ValueError("relatedness must be a square matrix")
+        size = float(r.abs().max())
+        if not torch.isfinite(r).all() or not torch.allclose(r, r.T, rtol=1e-6, atol=1e-6 * size):
+            raise ValueError("relatedness must be finite and symmetric")
+        if not mu > 0:
+            raise ValueError("mu must be > 0 for the nodes to couple")
+        r = (r + r.T) / 2
+        e, v = torch.linalg.eigh(r)
+        if e[0] <= 1e-10 * e[-1] or e[-1] <= 0:
+            raise ValueError("relatedness must be positive definite; mix it with a little of the identity, "
+                             "for example 0.99 * R + 0.01 * torch.eye(len(R))")
+        self._relatedness = r                                  # read by _kernel in the next line
+        super().__init__(torch.eye(len(r), dtype=torch.float64), mu=mu, weights=weights)
+        # p = s e / e_max are the eigenvalues of P; the mean diagonal of G grows from 0 to infinity with s.
+        e = e / e[-1]
+        lo, hi = 0.0, 1.0
+        for _ in range(200):
+            s = (lo + hi) / 2
+            if float((mu * s * e / (1 - s * e)).mean()) < 1:
+                lo = s
+            else:
+                hi = s
+        p = lo * e
+        self.gamma = math.nan                                  # there is no kernel width
+        self._gram = (v * (mu * p / (1 - p))) @ v.T
+        self._ridge_inv = (v * ((1 - p) / mu)) @ v.T
+        self._projector = (v * p) @ v.T
+
+    @property
+    def relatedness(self) -> torch.Tensor:
+        return self._relatedness.to(torch.get_default_dtype())
+
+    def _index(self, a: torch.Tensor) -> torch.Tensor:
+        """The group number of each point, which must be a node."""
+        d = (a[:, None] - self._nodes[None]).abs().amax(-1)
+        near, k = d.min(1)
+        if not (near < 1e-6).all():
+            raise ValueError("a basis made from a relatedness matrix has no points between its nodes; use "
+                             "module_at_node(k), or KernelBasis(nodes, ...) if the groups lie in a space")
+        return k
+
+    def _kernel(self, a: torch.Tensor, b: torch.Tensor) -> torch.Tensor:
+        gram = getattr(self, "_gram", self._relatedness)       # R itself while the base class is set up
+        return gram[self._index(a)][:, self._index(b)]
+
+    def smoothing_weights(self, z: Any) -> torch.Tensor:
+        return torch.eye(self.size, dtype=torch.float64)[self._index(self.point(z)[None])[0]]
+
+    def state(self) -> Dict[str, Any]:
+        return {**super().state(), "relatedness": self._relatedness}
+
+    def __repr__(self) -> str:
+        return f"RelatednessBasis(l={self.size}, mu={self.mu:.4g}, coupling={self.coupling():.3g})"

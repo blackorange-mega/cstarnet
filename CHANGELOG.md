@@ -4,6 +4,25 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 
 ## [Unreleased]
 
+## [0.7.0] — 2026-12-23
+### Added
+- `KernelBasis.from_relatedness`: a basis whose projector is proportional to any positive definite matrix, for groups of which some
+  are closer to each other than others. Negative entries are allowed.
+- `estimate_relatedness`: that matrix from the training data, a multi-task Gaussian process with a prior centred on the result of
+  `choose_coupling`.
+- Benchmark `relatedness_matrix.py` (`RELATEDNESS_MATRIX.md`).
+### Fixed
+- `MatrixAlgebraMLP.unshared()` returned 0 as the off-diagonal penalty, so a control trained with the penalty was not penalised. It now
+  returns the penalty of the shared net, column by column. The published benchmarks are not affected: `nc_sharing.py` uses no
+  penalty and `nc_rates.py` has its own implementation, which penalises the control.
+- `storage="coefficients"`: gradients of a step that was dropped with `zero_grad()` before `transform_grads()` leaked into the next step.
+- `choose_coupling` gives a clear error for constant or non-finite features and for a single group, instead of failing inside
+  `eigh` or returning 0.
+- `KernelBasis`, `CStarNet` and `structure_mask` reject NaN, infinite and negative settings that they used to accept.
+### Corrected
+- `COUPLING_CHOICE.md`: the class means were not added back to the scores of the kernel machine, which favours rare classes. The page now
+  says so and gives the results with the means added; on skin the gain over separate models is then smaller.
+
 ## [0.6.0] — 2026-12-23
 ### Added
 - `CStarNet(..., layer_bases=...)`: a different coupling for the layers you name, and `CStarNet.basis_of`.

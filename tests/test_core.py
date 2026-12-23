@@ -1,4 +1,6 @@
 
+import warnings
+
 import pytest
 import torch
 from torch import nn
@@ -281,3 +283,31 @@ def test_module_at_clamp_extrapolates_by_boundary():
     far = net.params_at(torch.tensor([50.0]))
     assert all(v.abs().max() < 1e-6 for v in far.values())      # unclamped: decays to zero
 
+
+
+@pytest.mark.parametrize("kwargs", [{"gamma": float("nan")}, {"mu": float("nan")}, {"mu": float("inf")},
+                                    {"weights": torch.tensor([1.0, float("nan"), 1.0])}])
+def test_basis_rejects_values_that_are_not_finite(kwargs):
+    with pytest.raises(ValueError):
+        KernelBasis(torch.arange(3.0), **kwargs)
+
+
+def test_coefficients_forget_a_step_that_was_dropped():
+    """backward() followed by zero_grad() must leave nothing behind for the next step."""
+    torch.manual_seed(0)
+    x = torch.randn(5, 2)
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        basis = KernelBasis.with_coupling(torch.arange(3.0), 0.4)
+        net = CStarNet(nn.Linear(2, 1), basis, storage="coefficients")
+    grads = []
+    for dropped in (False, True):
+        for set_to_none in (True, False):
+            net.zero_grad()
+            if dropped:
+                net(x).pow(2).sum().backward()
+                net.zero_grad(set_to_none=set_to_none)
+            net(x).pow(2).sum().backward()
+            net.transform_grads()
+            grads.append(net.stored()["weight"].grad.clone())
+    assert all(torch.equal(g, grads[0]) for g in grads)

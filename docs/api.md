@@ -10,6 +10,12 @@
 
 ::: cstarnet.CouplingChoice
 
+::: cstarnet.estimate_relatedness
+
+::: cstarnet.RelatednessEstimate
+
+::: cstarnet.RelatednessBasis
+
 ## Noncommutative nets over matrices
 
 ::: cstarnet.MatrixAlgebraMLP

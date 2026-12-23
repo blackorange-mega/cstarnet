@@ -108,6 +108,27 @@ net = CStarNet(torch.nn.Linear(8, 2), KernelBasis.equidistant(3, c))
 For networks this is a guide, not a theorem, and for classes of very different frequency the choice favours plain accuracy over
 balanced accuracy (see `COUPLING_CHOICE.md` in the benchmarks).
 
+## Groups that are not equally related
+
+One coupling treats all pairs of groups alike. Often some hospitals are close to each other and one is not. The statement above
+holds for any positive definite covariance B, so P can be a whole matrix:
+
+```python
+import torch
+from cstarnet import CStarNet, KernelBasis, estimate_relatedness
+
+features, y = torch.randn(90, 8), torch.randint(0, 2, (90,))
+group = torch.arange(3).repeat_interleave(30)
+found = estimate_relatedness(features, y, group)
+print(found.relatedness, found.gain)                   # the matrix, and its gain in log-likelihood over one coupling
+net = CStarNet(torch.nn.Linear(8, 2), KernelBasis.from_relatedness(found.relatedness))
+```
+
+The estimate is a multi-task Gaussian process with a prior centred on the single coupling, so with little data it stays close to
+`choose_coupling`. Use it when `gain` is well above the number of extra parameters, *l(l + 1)/2 − 2*. If the groups really are equally
+related, a matrix costs a few per cent of the risk (`RELATEDNESS_MATRIX.md` in the benchmarks). `from_relatedness` also accepts a matrix you
+know or assume, negative entries included, which no Gaussian kernel can give. Such a net exists at the groups only: there is no θ(z) in between.
+
 ## A different coupling per layer
 
 One basis couples every layer in the same way. `layer_bases` changes that for the parts you name; the longest matching
