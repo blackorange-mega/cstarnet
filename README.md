@@ -102,8 +102,8 @@ Scripts and per-seed results are in [`benchmarks/`](benchmarks/). In short:
 | Benchmark | Finding |
 | --- | --- |
 | What the coupling does | It leaves the optima of separate training unchanged and biases training towards weights that vary smoothly with z |
-| Best coupling | For linear models it is the correlation between the groups, and the training data can tell it |
-| One coupling or a whole matrix | On six skin centres a matrix estimated from the training data adds 0.7 to 1.3 points over the best single coupling (kernel machine, 50 to 200 images per centre); no gain when all groups are equally related |
+| Best coupling | For linear models it is the correlation between the groups (targets without noise, or weight decay matched to it), and the training data can tell it |
+| One coupling or a whole matrix | On six skin centres a matrix estimated from the training data adds 0.6 to 1.4 points over the best single coupling (kernel machine, 50 to 200 images per centre); no gain when all groups are equally related |
 | Pretrained ResNet-18 on six medical centres (Fed-ISIC2019) | Better than separate networks; level with one pooled network and with a shared trunk |
 | Groups with a known relatedness (CIFAR-10, PathMNIST) | The coupling chosen from the training data follows it; level with pooling on identical tasks and with separate networks on unrelated ones; a shared trunk is better when label maps differ much |
 | Organ CT from three planes (MedMNIST), equal label budgets | Better than separate networks in every setting (+0.5 to +2.6 points); level with a tuned explicit penalty for an MLP with 50 or 100 images per plane; pooled training better for a CNN with 25 |

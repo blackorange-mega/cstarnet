@@ -2,7 +2,7 @@
 import pytest
 import torch
 
-from cstarnet import KernelBasis, choose_coupling
+from cstarnet import KernelBasis, choose_coupling, estimate_relatedness
 
 torch.set_default_dtype(torch.float64)
 
@@ -79,3 +79,54 @@ def test_unusable_data_give_a_clear_error():
         choose_coupling(x, y, torch.zeros(20, dtype=torch.long))
     with pytest.raises(ValueError, match="empty"):
         choose_coupling(x, y, g, couplings=())
+
+
+@pytest.mark.parametrize("classes", [2, 4])
+def test_the_last_class_is_not_counted_as_an_output(classes):
+    """q classes hold q - 1 outputs: any q - 1 orthonormal contrasts have the same likelihood."""
+    x, group = torch.randn(60, 6), torch.arange(3).repeat_interleave(20)
+    y = torch.arange(60) % classes
+    onehot = torch.nn.functional.one_hot(y).double()
+    q = torch.linalg.qr(torch.cat([torch.ones(classes, 1), torch.randn(classes, classes - 1)], 1).double())[0]
+    want = choose_coupling(x, onehot @ q[:, 1:], group).log_likelihood
+    for targets in (y, onehot):
+        got = choose_coupling(x, targets, group).log_likelihood
+        assert all(abs(got[k] - want[k]) < 1e-6 for k in want)
+
+
+def test_two_classes_give_the_gain_of_one_real_output():
+    x, group = torch.randn(60, 6), torch.arange(3).repeat_interleave(20)
+    y = (x[:, 0] * (group - 1) + 0.1 * torch.randn(60) > 0).long()
+    labels, real = (estimate_relatedness(x, t, group).gain for t in (y, y.double()))
+    assert labels == pytest.approx(real, abs=1e-3)
+
+
+def test_many_real_outputs_are_all_counted():
+    """More outputs than examples are linearly dependent too, but each is a draw of its own."""
+    x, group = torch.randn(12, 4), torch.arange(2).repeat_interleave(6)
+    y = torch.randn(12, 30)
+    one, two = (choose_coupling(x, t, group).log_likelihood for t in (y, torch.cat([y, y], 1)))
+    a, b = (0.5, 1.0), (0.0, 1.0)
+    assert two[a] - two[b] == pytest.approx(2 * (one[a] - one[b]))
+
+
+def test_noise_lowers_the_best_coupling_of_an_interpolating_model():
+    """The best coupling is the correlation without noise, or with a matching ridge; else it is smaller."""
+    rho, l, n, p, sd = 0.8, 5, 20, 100, 1.0
+    r = torch.Generator().manual_seed(0)
+    root = torch.linalg.cholesky(rho + (1 - rho) * torch.eye(l, dtype=torch.float64))
+    g, values = torch.arange(l).repeat_interleave(n), (0.2, 0.3, 0.5, 0.8, 0.9)
+    settings = (0.0, 0.0), (sd, 0.0), (sd, p * sd ** 2)                      # noise, ridge
+    risk = {s: torch.zeros(len(values)) for s in settings}
+    for _ in range(40):
+        theta = root @ torch.randn(l, p, generator=r, dtype=torch.float64) / p ** 0.5
+        x = torch.randn(l * n, p, generator=r, dtype=torch.float64)
+        clean, e = (x * theta[g]).sum(1), torch.randn(l * n, generator=r, dtype=torch.float64)
+        for (noise, ridge), total in risk.items():
+            for i, c in enumerate(values):
+                q = c + (1 - c) * torch.eye(l, dtype=torch.float64)
+                k = q[g][:, g] * (x @ x.T) + (ridge + 1e-9) * torch.eye(l * n)
+                a = torch.linalg.solve(k, clean + noise * e)
+                total[i] += float(((q[:, g] * a) @ x - theta).pow(2).sum())
+    best = {k: values[int(v.argmin())] for k, v in risk.items()}
+    assert best[0.0, 0.0] == rho and best[sd, p * sd ** 2] == rho and best[sd, 0.0] < 0.6

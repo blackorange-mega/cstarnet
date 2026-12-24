@@ -9,9 +9,10 @@ A masked autoregressive flow (MAF) is trained on 100 samples of a 2-D dataset
     ours     : the same nine flows as a C*-algebra net       (l = 9, mu = 0.1, lam = 0.3)
 
 The density of the nine-flow methods is the average of the nine node densities.
-The paper does not give its data scaling, flow size or batch size, so the
-numbers here are not expected to match its Fig. 4; the comparison between the
-three methods is the point.
+Here ``lam`` is the paper's lambda divided by the learning rate (see CStarNet), so its 0.3 is
+lam = 300 at rate 0.001; results/ABLATION.md has both. The paper does not give its data scaling,
+flow size or batch size, so the numbers here are not expected to match its Fig. 4; the comparison
+between the three methods is the point.
 """
 from __future__ import annotations
 

@@ -1,11 +1,12 @@
 """Choosing the coupling from the training data.
 
-For linear models trained by gradient descent, a C(Z)-net whose projector P is proportional to the
-covariance of the groups' parameters makes the best linear predictions (see the documentation,
-"How strong should the coupling be?"). For equidistant nodes, the natural choice for groups without
-an order such as hospitals, this says: the best coupling is the correlation between the groups'
-parameters. That correlation can be estimated from the training data alone, by the marginal likelihood
-of the Gaussian model behind the statement. No validation set and no training run is needed.
+For linear models trained by gradient descent on targets without noise, a C(Z)-net whose projector P is
+proportional to the covariance of the groups' parameters makes the best linear predictions (see the
+documentation, "How strong should the coupling be?", also for what changes with noise). For equidistant
+nodes, the natural choice for groups without an order such as hospitals, this says: the best coupling is
+the correlation between the groups' parameters. That correlation can be estimated from the training data
+alone, by the marginal likelihood of the Gaussian model behind the statement. No validation set
+and no training run is needed.
 
 ``choose_coupling`` estimates one correlation for all pairs. ``estimate_relatedness`` estimates the whole
 matrix, for groups of which some are closer to each other than others.
@@ -60,12 +61,27 @@ def _prepare(features: Optional[torch.Tensor], targets: torch.Tensor, group: tor
     if float(y.abs().max()) == 0:
         raise ValueError("targets are constant")
     y = y[:, y.abs().amax(0) > 0]                # a class that never occurs carries no information
+    y = _independent_outputs(y)
     if not float(k.diagonal().mean()) > 0:
         raise ValueError("the features are constant, so they say nothing about the groups")
     same = (group[:, None] == group[None]).to(k)
     if bool(same.all()):
         raise ValueError("all examples belong to one group; a coupling needs at least two")
     return y, k / k.diagonal().mean(), same
+
+
+def _independent_outputs(y: torch.Tensor) -> torch.Tensor:
+    """One column less if the outputs of every example have the same sum, as one-hot labels do.
+
+    The last class then follows from the others. Counting it as one more output would multiply the
+    log-likelihood of q classes by q / (q - 1): by 2 for two classes. The columns are replaced by their
+    coordinates in an orthonormal basis of the vectors with sum zero, which keeps all sums of squares.
+    """
+    q = y.shape[1]
+    if q < 2 or float(y.sum(1).abs().max()) > 1e-9 * float(y.abs().max()):
+        return y
+    basis = torch.linalg.qr(torch.cat([torch.ones(q, 1), torch.eye(q)[:, :-1]], 1).to(y))[0]
+    return y @ basis[:, 1:]
 
 
 def choose_coupling(features: Optional[torch.Tensor], targets: torch.Tensor, group: torch.Tensor,
@@ -82,7 +98,8 @@ def choose_coupling(features: Optional[torch.Tensor], targets: torch.Tensor, gro
         features: (N, p), all groups' training examples stacked; None if ``gram`` is given. They are
             centred, and a constant feature is added.
         targets: (N,) class labels (an integer tensor) or (N,) / (N, q) real targets. Labels are
-            one-hot encoded. Each output is centred.
+            one-hot encoded. Each output is centred. q classes count as q - 1 outputs, because the last one
+            follows from the others.
         group: (N,) group index of every example.
         gram: optional (N, N) kernel matrix between the examples, used as it is.
         couplings: values to try, in [0, 1].

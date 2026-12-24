@@ -5,6 +5,10 @@ Script: `benchmarks/relatedness_matrix.py`, run on 2026-12-23. Raw rows: `relate
 simulation; the settings and the comparison (matrix − single coupling, accuracy) were fixed before these runs.
 The runs on images were repeated after a correction: classes that occur in no training image are now left out of the
 likelihood. This changed 8 of 280 rows, by at most 0.26 points, and no number in the table below.
+They were repeated again on 2026-12-24 after a second correction: up to version 0.7.0, q classes counted as q outputs instead of
+q − 1, which multiplied the log-likelihood, and `gain`, by about q/(q − 1) and made the prior weaker by the same factor. The single
+coupling was the same in all 140 draws; the accuracy of the matrix changed by at most 0.31 points in a draw and 0.04 points on
+average over the draws of a row. The simulation has one real output and is not affected.
 
 ## Simulation
 
@@ -42,26 +46,26 @@ The kernel machine and the 20 draws of [`COUPLING_CHOICE.md`](COUPLING_CHOICE.md
 
 | data | n per group | accuracy, matrix | − single | − separate | − pooled | balanced, matrix | − single |
 |---|---|---|---|---|---|---|---|
-| organ CT | 25 | 35.0 | −0.4 ± 0.8 | +2.4 ± 0.9 | −1.5 ± 0.4 | 27.9 | −0.6 ± 1.1 |
-| organ CT | 50 | 39.9 | −0.8 ± 0.4 | +0.6 ± 1.0 | −0.7 ± 0.4 | 33.1 | −1.0 ± 0.3 |
-| organ CT | 100 | 46.0 | +0.6 ± 0.4 | +1.5 ± 0.6 | +1.4 ± 0.5 | 39.9 | +0.7 ± 0.4 |
+| organ CT | 25 | 35.1 | −0.3 ± 0.8 | +2.5 ± 0.9 | −1.5 ± 0.4 | 27.9 | −0.6 ± 1.1 |
+| organ CT | 50 | 39.8 | −0.8 ± 0.4 | +0.6 ± 1.0 | −0.7 ± 0.4 | 33.0 | −1.0 ± 0.3 |
+| organ CT | 100 | 45.9 | +0.5 ± 0.5 | +1.4 ± 0.6 | +1.4 ± 0.6 | 39.9 | +0.6 ± 0.4 |
 | skin | 25 | 56.7 | +0.0 ± 0.4 | +0.5 ± 0.3 | +0.1 ± 0.5 | 21.4 | +0.8 ± 0.3 |
-| skin | 50 | 58.3 | +0.7 ± 0.4 | +1.1 ± 0.4 | +1.1 ± 0.6 | 23.2 | +1.4 ± 0.4 |
+| skin | 50 | 58.2 | +0.6 ± 0.3 | +1.0 ± 0.4 | +1.0 ± 0.6 | 23.1 | +1.3 ± 0.4 |
 | skin | 100 | 60.4 | +1.2 ± 0.4 | +1.8 ± 0.4 | +2.5 ± 0.4 | 25.3 | +2.1 ± 0.5 |
-| skin | 200 | 61.9 | +1.3 ± 0.2 | +1.6 ± 0.3 | +2.9 ± 0.3 | 26.5 | +2.4 ± 0.3 |
+| skin | 200 | 62.0 | +1.4 ± 0.2 | +1.6 ± 0.3 | +2.9 ± 0.3 | 26.5 | +2.4 ± 0.3 |
 
 Mean estimated correlations between the six skin centres at n = 200 (centres numbered as in the data set):
 
 | | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|
-| **0** | 0.13 | 0.69 | 0.62 | 0.25 | 0.46 |
-| **1** | | 0.12 | 0.01 | −0.04 | 0.38 |
+| **0** | 0.13 | 0.69 | 0.62 | 0.26 | 0.45 |
+| **1** | | 0.12 | 0.02 | −0.03 | 0.38 |
 | **2** | | | 0.72 | 0.41 | 0.42 |
-| **3** | | | | 0.42 | 0.30 |
-| **4** | | | | | −0.05 |
+| **3** | | | | 0.43 | 0.30 |
+| **4** | | | | | −0.03 |
 
-**Reading.** The six centres are not equally related: 0, 2 and 3 belong together and 1 stands almost alone. Using that is worth 0.7 to
-1.3 points of accuracy over the best single coupling from 50 images per centre on. For three planes of one CT collection there is little
+**Reading.** The six centres are not equally related: 0, 2 and 3 belong together and 1 stands almost alone. Using that is worth 0.6 to
+1.4 points of accuracy over the best single coupling from 50 images per centre on. For three planes of one CT collection there is little
 structure to find, and with 50 images per plane the matrix was worse.
 
 **Limits.** Kernel machines on 28 × 28 images, not trained networks; seeds share the official test images; the matrix also lets groups
