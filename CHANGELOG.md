@@ -2,7 +2,7 @@
 
 All notable changes are listed here. Format: [Keep a Changelog](https://keepachangelog.com/), versions: [SemVer](https://semver.org/).
 
-## [Unreleased]
+## [0.7.1] — 2026-12-24
 ### Fixed
 - `choose_coupling` and `estimate_relatedness` counted q classes as q outputs, although the last one follows from the others. The
   log-likelihood was q/(q − 1) times too large: twice for two classes. The chosen coupling is unaffected; `gain` was too large by that
