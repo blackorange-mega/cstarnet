@@ -6,7 +6,8 @@ Script: `benchmarks/coupling_choice.py`, run on 2026-12-22. Raw rows: `coupling_
 ![Choosing the coupling](coupling_choice.png)
 
 - **(a)** For equidistant linear tasks the lowest test risk is at coupling = correlation of the tasks, for every correlation
-  tried (0, 0.3, 0.5, 0.7, 0.9; 200 draws).
+  tried (0, 0.3, 0.5, 0.7, 0.9; 200 draws). The targets have no noise; with noise and no weight decay the best coupling is
+  smaller (see Concepts in the documentation).
 - **(b)** `choose_coupling` finds that value from the training data. With 10 samples per task it is noisy. For correlations up to
   0.9 the mean risk was at most 2.6 % above the best coupling in hindsight; for identical tasks at most 6.4 %.
 - **Cross-entropy.** Coupled gradient descent converged to the coupled maximum-margin direction (1 − cos below 1e-5 after 100,000

@@ -98,6 +98,9 @@ def test_likelihood_is_that_of_the_gaussian_model():
     k = k / k.diagonal().mean()
     t = nn.functional.one_hot(y).double()
     t = t - t.mean(0)
+    # Three classes hold two outputs, because each row sums to zero: their coordinates in the plane
+    plane = torch.tensor([[1.0, -1.0, 0.0], [1.0, 1.0, -2.0]], dtype=torch.float64)
+    t = t @ (plane / plane.norm(dim=1, keepdim=True)).T
     offsets = []
     for (c, ridge), value in result.log_likelihood.items():
         mix = torch.where(group[:, None] == group[None], 1.0, c)

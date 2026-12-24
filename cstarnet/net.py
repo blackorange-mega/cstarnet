@@ -10,10 +10,10 @@ are replaced by
 
     g' = P(g) + lam * integral_Z P(g)(z) dD(z)
 
-which is the A-valued gradient of L_reg = L + lam * (integral L dz) 1_A, passed through the
-projection P onto V. Any torch optimizer then takes the step, which gives the SGD and Adam
-variants of Remark 4.5. As printed, Eq. (4) does not multiply the integral by the learning rate eta;
-here it is multiplied, as the gradient of L_reg requires, so lam is the paper's lambda / eta.
+as in Eq. (4): the A-valued gradient of L_reg = L + lam * (integral L dz) 1_A, with every gradient of L
+in it replaced by its projection P onto V. Any torch optimizer then takes the step, which gives the
+SGD and Adam variants of Remark 4.5. As printed, Eq. (4) does not multiply the integral by the learning
+rate eta; here it is multiplied, as the gradient of L_reg requires, so lam is the paper's lambda / eta.
 With mu = 0 and lam = 0 the models train independently (the "Discrete" ensemble of Sec. 5.1.3).
 """
 from __future__ import annotations
@@ -63,7 +63,9 @@ class CStarNet(NetworkFamily):
             BatchNorm running statistics) are kept separately for every node.
         basis: the ``KernelBasis`` that fixes the nodes, the kernel, mu and D.
         lam: weight of the integral regularisation term. Eq. (4) as printed does not multiply that term
-            by the learning rate; lam is its lambda divided by the learning rate.
+            by the learning rate; lam is its lambda divided by the learning rate. A net warns if lam is so
+            large for its basis that a node's own gradient would raise its own loss; that needs negative
+            entries in P together with unequal weights or a ``from_relatedness`` matrix.
         init: how the l copies start. "copy": all nodes start from base's current values (theta
             is then a constant function). "independent": each node is re-initialised with
             reset_parameters().
@@ -118,6 +120,7 @@ class CStarNet(NetworkFamily):
                           "storage='values' with Adam (see the docstring)", stacklevel=2)
         self.storage = storage
         self.lam = float(lam)
+        self._check_lam(used)
         self._captured: Dict[str, torch.Tensor] = {}
         self._keys = safe_keys(self._names)
 
@@ -157,6 +160,24 @@ class CStarNet(NetworkFamily):
             if not torch.allclose(b._weights, basis._weights):
                 raise ValueError(f"layer_bases: the basis of {key!r} must have the same weights as basis")
         return dict(layer_bases)
+
+    def _check_lam(self, bases) -> None:
+        """Warn if the integral term turns the step of a node against that node's own gradient.
+
+        The values move by -eta M g with M = (I + lam 1 w^T) P, or P (I + lam 1 w^T P) for coefficient
+        storage. If M_kk <= 0, node k climbs its own loss, and training can diverge at any learning rate.
+        """
+        for b in bases:
+            p, w = b._projector, b._weights
+            pull = w @ p                                       # what node k's gradient adds to every node
+            if self.storage == "coefficients":
+                pull = pull * p.sum(1)
+            bad = (p.diagonal() + self.lam * pull <= 0).nonzero().flatten().tolist()
+            if bad:
+                limit = float((p.diagonal() / -pull)[pull < 0].min())
+                warnings.warn(f"lam={self.lam:g} is too large for {b}: the gradients of nodes {bad} would "
+                              f"raise their own losses, and training can diverge. Use lam below {limit:.3g}.",
+                              stacklevel=3)
 
     def basis_of(self, name: str) -> KernelBasis:
         """The basis used for one parameter, given by its name in ``base.named_parameters()``."""

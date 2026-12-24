@@ -193,9 +193,10 @@ class KernelBasis:
                       weights: Optional[torch.Tensor] = None, tol: float = 1e-6) -> "KernelBasis":
         """A basis whose kernel width gamma is chosen so that ``coupling()`` equals ``coupling``.
 
-        Coupling falls as gamma grows (narrower kernels overlap less), from 1 (gamma -> 0, all
-        nodes alike) to 0 (gamma -> inf, independent nodes), so gamma is found by bisection on
-        log gamma. Useful because a sensible gamma depends on the node spacing: the paper's
+        Coupling goes from 1 (gamma -> 0, all nodes alike) to 0 (gamma -> inf, independent nodes), so
+        gamma is found by bisection on log gamma. In between it can first rise above 1 (see
+        ``coupling``), and for a few irregular layouts more than one gamma gives the target; one of
+        them is returned. Useful because a sensible gamma depends on the node spacing: the paper's
         gamma = 10 gives coupling ~ 0 for nodes 2 apart.
 
         Args:
@@ -256,7 +257,10 @@ class KernelBasis:
         """How much the projector mixes nodes: max_{i != j} |P_ij| / min_i P_ii.
 
         For equidistant nodes this is the correlation between any two rows of theta that the net
-        favours. For nodes on a line it describes neighbours; nodes further apart interact less.
+        favours, a number from 0 to 1. For other layouts it is not a correlation: it divides by the
+        smallest diagonal entry, so it can exceed 1 when nodes differ in how many close neighbours they
+        have (up to 1.66 for six nodes in a row). On a line it describes neighbours; nodes further apart
+        interact less.
         0 means P is diagonal, so the nodes interact only through the integral term
         (lambda). Values below about 1e-6 mean ``gamma`` is too large (the kernel too
         narrow) for the node spacing to couple anything.

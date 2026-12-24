@@ -14,8 +14,10 @@ The members interact through the kernel-ridge projector *P = G (G + μI)⁻¹*, 
 matrix of the nodes. For small kernel overlaps its off-diagonal entries are about
 *μ k(z_i, z_j) / (1 + μ)²*, so the coupling depends on the kernel width *relative to the node
 spacing* and on *μ*. `KernelBasis.coupling()` reports
-*max_{i≠j} |P_ij| / min_i P_ii*: 0 means the nodes train independently, values near 1 mean they are
-almost forced to agree. `KernelBasis.with_coupling(nodes, c)` picks the kernel width for a target *c*.
+*max_{i≠j} |P_ij| / min_i P_ii*: 0 means the nodes train independently. For equidistant nodes it is a
+correlation, and values near 1 mean that they are almost forced to agree. For other layouts it can exceed 1, because
+the smallest diagonal entry may belong to another node than the largest interaction, and below 1 it is not a correlation
+either: for three nodes on a line, coupling 0.7 means a correlation of 0.54 between neighbours. `KernelBasis.with_coupling(nodes, c)` picks the kernel width for a target *c*.
 
 ## How it maps to the paper
 
@@ -31,8 +33,9 @@ almost forced to agree. `KernelBasis.with_coupling(nodes, c)` picks the kernel w
 | x ≡ x (data as constant functions) | ordinary inputs to `forward`; per-node inputs via `per_node=` |
 
 `transform_grads` replaces the per-node gradients g by
-`P(g) + lam * ∫ P(g) dD`, which is the A-valued gradient of
-`L_reg = L + lam · (∫ L dD) · 1_A` passed through P. With `mu = 0` and
+`P(g) + lam * ∫ P(g) dD`, as Eq. (4) does: the A-valued gradient of
+`L_reg = L + lam · (∫ L dD) · 1_A` with P applied to every gradient of L in it. (P applied to the whole
+gradient would give ∫ g dD · P(1) for the second term instead, which is not a constant function.) With `mu = 0` and
 `lam = 0` the nodes train independently (the "discrete" ensemble).
 
 Two details differ from Eq. (4) as it is printed. The equation does not multiply the integral term by the learning
@@ -65,7 +68,9 @@ Write P for the projector on the nodes, G for the Gram matrix and g for the per-
 invertible maps, so the transformed gradient is zero exactly when every node's own gradient is
 zero. The C\*-net therefore has the same stationary points as separate models. If each node's loss
 is strictly convex, training to convergence gives the separate solutions, whatever the coupling
-and λ. Neither P nor λ is a penalty.
+and λ. Neither P nor λ is a penalty. This is a statement about where training can stop, not that it always
+gets there: with a large λ and negative entries in P (a `from_relatedness` matrix, or unequal weights) a node's own gradient can
+raise its own loss. `CStarNet` warns in that case.
 
 **It chooses among optima.** When a node has more parameters than data, many solutions fit
 perfectly. For linear models trained with gradient descent and λ = 0, the C\*-net converges to the one
@@ -86,10 +91,16 @@ gradient descent. Adam rescales every coordinate, so with Adam they are a guide,
 ## How strong should the coupling be?
 
 Suppose the parameters that the groups need, minus the common start, are random with covariance B between
-groups. For linear models trained by gradient descent, the net whose projector P is proportional to B then
+groups, and that the targets carry no noise. For linear models trained by gradient descent, the net whose projector P is proportional to B then
 has the smallest expected test error among all choices of P. For groups without an order, such as hospitals, put the nodes at
 equal distances with `KernelBasis.equidistant(l, coupling)`. P then has one value on the diagonal and one off it, and the statement
 becomes: **the best coupling is the correlation between the groups' parameters.**
+
+**With noisy targets** this changes if training goes on until the data are fitted perfectly. The best coupling is then smaller,
+because coupled groups also share their noise: for five linear tasks with correlation 0.5 (20 examples and 100 features each,
+signal of variance 1) it falls to about 0.45, 0.35 and 0.25 at a noise standard deviation of 0.3, 0.6 and 1, and at 1 a coupling
+of 0.5 is worse than separate models. With weight decay matched to the noise, the correlation is the best value again. So with noisy labels use weight decay or early stopping, or go
+below the value that `choose_coupling` returns.
 
 `choose_coupling` estimates that correlation from the training data by maximum likelihood, without validation data and without a
 training run:

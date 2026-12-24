@@ -4,6 +4,7 @@ Test negative log-likelihood per sample (lower is better), mean ± standard devi
 over 5 seeds, 100 training and 900 test points, from `benchmarks/density_estimation.py`
 (MAF with 5 MADE layers of 2 × 32 hidden units, Adam lr 1e-3 with polynomial decay
 power 0.5, full-batch, 3000 epochs; nine nodes as in Sec. 5.1.3; mu = 0.1, lam = 0.3).
+Here `lam` is the paper's λ divided by the learning rate; see "Units of λ" in `ABLATION.md` for the term at the paper's strength.
 
 | dataset | method | 2000 epochs | 2500 epochs | 3000 epochs |
 | --- | --- | --- | --- | --- |

@@ -3,6 +3,19 @@
 All notable changes are listed here. Format: [Keep a Changelog](https://keepachangelog.com/), versions: [SemVer](https://semver.org/).
 
 ## [Unreleased]
+### Fixed
+- `choose_coupling` and `estimate_relatedness` counted q classes as q outputs, although the last one follows from the others. The
+  log-likelihood was q/(q − 1) times too large: twice for two classes. The chosen coupling is unaffected; `gain` was too large by that
+  factor, which matters because it is compared with a number of parameters, and the prior of `estimate_relatedness` was too weak by
+  it. The images in `RELATEDNESS_MATRIX.md` were run again: averages moved by at most 0.04 points.
+- `CStarNet` warns when `lam` is so large for its basis that a node's own gradient raises its own loss. Training could diverge
+  without a message. It needs negative entries in P together with unequal weights or a `from_relatedness` matrix.
+### Corrected
+- "The best coupling is the correlation between the groups" holds for targets without noise, or with weight decay matched to the
+  noise. With noise and training to a perfect fit the best coupling is smaller. The documentation now says so.
+- `coupling()` was described as a number between 0 and 1. That is true for equidistant nodes; for others it can exceed 1.
+- `ABLATION.md` and `DENSITY.md` called λ = 0.3 the paper's setting. In the units of `lam` the paper's value is 300; that run is added, and
+  is worse.
 
 ## [0.7.0] — 2026-12-23
 ### Added

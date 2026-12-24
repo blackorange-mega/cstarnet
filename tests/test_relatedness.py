@@ -2,6 +2,7 @@
 import copy
 import io
 import math
+import warnings
 
 import pytest
 import torch
@@ -147,3 +148,50 @@ def test_apple_gpu():
     basis = KernelBasis.from_relatedness(b.relatedness)
     net = CStarNet(nn.Linear(4, 2, dtype=torch.float32), basis).to("mps")
     net.backward(net(x.to("mps")).pow(2).mean((1, 2)))
+
+
+def _grow(net, lr=0.02, steps=3000):
+    """Largest loss of a linear task whose second group has much larger inputs than the others."""
+    torch.manual_seed(0)
+    scale = torch.tensor([0.1, 1.0, 0.1])[:, None, None]
+    x = torch.randn(3, 30, 3) * scale
+    y = x @ torch.randn(3, 3, 1) / scale
+    opt = torch.optim.SGD(net.parameters(), lr=lr)
+    for _ in range(steps):
+        loss = ((net(per_node=(x,)) - y) ** 2).mean((1, 2))
+        if not loss.max() < 1e6:
+            break
+        opt.zero_grad()
+        net.backward(loss)
+        opt.step()
+    return float(loss.detach().max())
+
+
+def test_a_lam_that_makes_training_diverge_gives_a_warning():
+    basis = KernelBasis.from_relatedness(torch.tensor([[4.0, -1.5, 0.0], [-1.5, 1.0, 0.0], [0.0, 0.0, 1.0]]))
+    base = nn.Linear(3, 1, bias=False)
+    with pytest.warns(UserWarning, match="nodes \\[1\\].*Use lam below 6"):
+        bad = CStarNet(base, basis, lam=30.0)
+    assert not _grow(bad) < 1e6
+    assert _grow(CStarNet(base, basis, lam=3.0)) < 10
+
+
+@pytest.mark.parametrize("storage", ["values", "coefficients"])
+def test_the_lam_warning_follows_the_map_from_gradients_to_steps(storage):
+    basis = KernelBasis.with_coupling(torch.arange(5.0), 0.7, weights=torch.tensor([1.0, 0, 0, 0, 0]))
+    p = basis._projector
+    one = torch.ones(5, 1, dtype=p.dtype) if storage == "values" else p.sum(1, keepdim=True)
+    for lam in (1.0, 30.0):
+        step = p + lam * one @ (basis._weights @ p)[None]
+        with warnings.catch_warnings(record=True) as seen:
+            warnings.simplefilter("always")
+            CStarNet(nn.Linear(3, 1), basis, lam=lam, storage=storage)
+        told = any("is too large" in str(w.message) for w in seen)
+        assert told == bool((step.diagonal() < 0).any()) == (lam == 30.0)
+
+
+@pytest.mark.parametrize("storage", ["values", "coefficients"])
+def test_the_papers_lam_gives_no_warning(storage):
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        CStarNet(nn.Linear(3, 1), KernelBasis(3 * torch.arange(6.0), gamma=0.1), lam=300.0, storage=storage)
