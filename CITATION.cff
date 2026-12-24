@@ -7,7 +7,6 @@ license: MIT
 authors:
   - family-names: Ghasedi
     given-names: Aria
-    affiliation: "Faculty of Mathematics and Computer Science, Amirkabir University of Technology (Tehran Polytechnic), Tehran, Iran; Shahid Beheshti University of Medical Sciences, Tehran, Iran"
 repository-code: "https://github.com/blackorange-mega/cstarnet"
 doi: 10.5281/zenodo.25507828
 url: "https://blackorange-mega.github.io/cstarnet/"

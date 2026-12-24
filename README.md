@@ -149,6 +149,25 @@ Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md) and the
 [code of conduct](CODE_OF_CONDUCT.md). Report bugs and ideas in
 [issues](https://github.com/blackorange-mega/cstarnet/issues).
 
+## Supporting the project
+
+cstarnet is free, MIT-licensed and maintained by [Aria Ghasedi](https://ariaghasedi.ir). Ways to help:
+
+- **Results**: try it on data from several groups (hospitals, scanners, sites) and report what you find,
+  good or bad, in an [issue](https://github.com/blackorange-mega/cstarnet/issues).
+- **Research collaboration, data or computing time**: write to
+  [drariaghasedi@gmail.com](mailto:drariaghasedi@gmail.com).
+- **Donations**: send only the listed coin, on the listed network.
+
+| Coin | Network | Address |
+| --- | --- | --- |
+| Bitcoin (BTC) | Bitcoin | `bc1qfsxcmsw34lfxsesm3ugp7sz2purey8aydnsrm4` |
+| USDT | TRON (TRC20) | `TSwrRaT8gedZ53kJDGtpfmYCncfHNRqUij` |
+| TRX | TRON | `TSwrRaT8gedZ53kJDGtpfmYCncfHNRqUij` |
+| Gram (GRAM, formerly Toncoin) | TON | `UQA6pYq2nZhTwDcgkmhuC-X5kLpj1YeNARYw5vLnm2-lJw2x` |
+
+Support does not influence which results are reported.
+
 ## License
 
 MIT © 2026 Aria Ghasedi. This is an independent implementation, not the original authors' code.
