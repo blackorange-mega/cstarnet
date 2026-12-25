@@ -1,0 +1,4921 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="C*-algebra nets in PyTorch">
+      
+      
+      
+      
+        <link rel="prev" href="../concepts/">
+      
+      
+        <link rel="next" href="../results/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>API reference - cstarnet</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#api-reference" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="cstarnet" class="md-header__button md-logo" aria-label="cstarnet" data-md-component="logo">
+      
+  <img src="../assets/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            cstarnet
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              API reference
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/blackorange-mega/cstarnet" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="cstarnet" class="md-nav__button md-logo" aria-label="cstarnet" data-md-component="logo">
+      
+  <img src="../assets/logo.png" alt="logo">
+
+    </a>
+    cstarnet
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/blackorange-mega/cstarnet" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../concepts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concepts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API reference
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#commutative-nets-over-cz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Commutative nets over C(Z)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.KernelBasis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        KernelBasis
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.KernelBasis.size" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        size
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.KernelBasis.clamp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        clamp
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.KernelBasis.coefficients" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        coefficients
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.KernelBasis.coupling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        coupling
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.KernelBasis.equidistant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        equidistant
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.KernelBasis.evaluate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        evaluate
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.KernelBasis.evaluate_coefficients" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        evaluate_coefficients
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.KernelBasis.from_relatedness" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        from_relatedness
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.KernelBasis.from_state" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        from_state
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.KernelBasis.integrate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        integrate
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.KernelBasis.kernel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kernel
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.KernelBasis.point" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        point
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.KernelBasis.project" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        project
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.KernelBasis.ridge_solve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ridge_solve
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.KernelBasis.smoothing_weights" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        smoothing_weights
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.KernelBasis.state" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        state
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.KernelBasis.values_from_coefficients" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        values_from_coefficients
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.KernelBasis.with_coupling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        with_coupling
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.CStarNet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CStarNet
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.CStarNet.size" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        size
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.CStarNet.backward" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        backward
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.CStarNet.backward_in_chunks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        backward_in_chunks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.CStarNet.basis_of" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        basis_of
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.CStarNet.module_at" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        module_at
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.CStarNet.params_at" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        params_at
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.CStarNet.stacked_params" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stacked_params
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.CStarNet.stored" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stored
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.CStarNet.transform_grads" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        transform_grads
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.choose_coupling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        choose_coupling
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.CouplingChoice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CouplingChoice
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.estimate_relatedness" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        estimate_relatedness
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.RelatednessEstimate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RelatednessEstimate
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.RelatednessBasis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RelatednessBasis
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#noncommutative-nets-over-matrices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Noncommutative nets over matrices
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.MatrixAlgebraMLP" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MatrixAlgebraMLP
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.MatrixAlgebraMLP.embed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        embed
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.MatrixAlgebraMLP.parameter_count" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        parameter_count
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.MatrixAlgebraMLP.shared_parameter_count" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        shared_parameter_count
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.MatrixAlgebraMLP.unshared" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        unshared
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.MatrixAlgebraLinear" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MatrixAlgebraLinear
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.UnsharedMatrixAlgebraMLP" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        UnsharedMatrixAlgebraMLP
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.DiagonalActivation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DiagonalActivation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.structure_mask" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        structure_mask
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nets-over-a-group-c-algebra" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nets over a group C*-algebra
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.GroupAlgebraMLP" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GroupAlgebraMLP
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.GroupAlgebraMLP.orbit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        orbit
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.GroupAlgebraLinear" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GroupAlgebraLinear
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.FiniteGroup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FiniteGroup
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.FiniteGroup.fourier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        fourier
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.FiniteGroup.cyclic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        cyclic
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.FiniteGroup.symmetric" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        symmetric
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kernels-for-function-valued-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kernels for function-valued data
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.SpectralTruncationKernel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SpectralTruncationKernel
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.SpectralTruncationKernel.__call__" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        __call__
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.SpectralTruncationKernel.prepare" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        prepare
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.FunctionalKernelRidge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FunctionalKernelRidge
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.FunctionalKernelRidge.fit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        fit
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.FunctionalKernelRidge.predict" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        predict
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.truncated_product" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        truncated_product
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#baselines" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Baselines
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.HyperNet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HyperNet
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.HyperNet.size" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        size
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.HyperNet.backward" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        backward
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.HyperNet.module_at" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        module_at
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.HyperNet.params_at" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        params_at
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.HyperNet.stacked_params" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stacked_params
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Benchmarks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#commutative-nets-over-cz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Commutative nets over C(Z)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.KernelBasis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        KernelBasis
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.KernelBasis.size" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        size
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.KernelBasis.clamp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        clamp
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.KernelBasis.coefficients" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        coefficients
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.KernelBasis.coupling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        coupling
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.KernelBasis.equidistant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        equidistant
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.KernelBasis.evaluate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        evaluate
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.KernelBasis.evaluate_coefficients" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        evaluate_coefficients
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.KernelBasis.from_relatedness" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        from_relatedness
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.KernelBasis.from_state" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        from_state
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.KernelBasis.integrate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        integrate
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.KernelBasis.kernel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kernel
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.KernelBasis.point" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        point
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.KernelBasis.project" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        project
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.KernelBasis.ridge_solve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ridge_solve
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.KernelBasis.smoothing_weights" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        smoothing_weights
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.KernelBasis.state" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        state
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.KernelBasis.values_from_coefficients" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        values_from_coefficients
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.KernelBasis.with_coupling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        with_coupling
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.CStarNet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CStarNet
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.CStarNet.size" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        size
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.CStarNet.backward" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        backward
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.CStarNet.backward_in_chunks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        backward_in_chunks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.CStarNet.basis_of" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        basis_of
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.CStarNet.module_at" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        module_at
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.CStarNet.params_at" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        params_at
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.CStarNet.stacked_params" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stacked_params
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.CStarNet.stored" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stored
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.CStarNet.transform_grads" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        transform_grads
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.choose_coupling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        choose_coupling
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.CouplingChoice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CouplingChoice
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.estimate_relatedness" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        estimate_relatedness
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.RelatednessEstimate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RelatednessEstimate
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.RelatednessBasis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RelatednessBasis
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#noncommutative-nets-over-matrices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Noncommutative nets over matrices
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.MatrixAlgebraMLP" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MatrixAlgebraMLP
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.MatrixAlgebraMLP.embed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        embed
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.MatrixAlgebraMLP.parameter_count" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        parameter_count
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.MatrixAlgebraMLP.shared_parameter_count" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        shared_parameter_count
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.MatrixAlgebraMLP.unshared" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        unshared
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.MatrixAlgebraLinear" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MatrixAlgebraLinear
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.UnsharedMatrixAlgebraMLP" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        UnsharedMatrixAlgebraMLP
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.DiagonalActivation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DiagonalActivation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.structure_mask" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        structure_mask
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nets-over-a-group-c-algebra" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nets over a group C*-algebra
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.GroupAlgebraMLP" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GroupAlgebraMLP
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.GroupAlgebraMLP.orbit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        orbit
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.GroupAlgebraLinear" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GroupAlgebraLinear
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.FiniteGroup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FiniteGroup
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.FiniteGroup.fourier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        fourier
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.FiniteGroup.cyclic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        cyclic
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.FiniteGroup.symmetric" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        symmetric
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kernels-for-function-valued-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kernels for function-valued data
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.SpectralTruncationKernel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SpectralTruncationKernel
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.SpectralTruncationKernel.__call__" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        __call__
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.SpectralTruncationKernel.prepare" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        prepare
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.FunctionalKernelRidge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FunctionalKernelRidge
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.FunctionalKernelRidge.fit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        fit
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.FunctionalKernelRidge.predict" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        predict
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.truncated_product" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        truncated_product
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#baselines" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Baselines
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.HyperNet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HyperNet
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.HyperNet.size" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        size
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.HyperNet.backward" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        backward
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.HyperNet.module_at" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        module_at
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.HyperNet.params_at" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        params_at
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cstarnet.HyperNet.stacked_params" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stacked_params
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="api-reference">API reference</h1>
+<h2 id="commutative-nets-over-cz">Commutative nets over C(Z)</h2>
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<a id="cstarnet.KernelBasis"></a>
+    <div class="doc doc-contents first">
+
+
+
+        <p>Gaussian kernel basis on Z, with the kernel-ridge projector P.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>nodes</code>
+            </td>
+            <td>
+                  <code><span title="torch.Tensor">Tensor</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>tensor of shape (l, dz): the points z_1..z_l in Z (dz = dim of Z).</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>gamma</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>kernel width parameter, k(a, b) = exp(-gamma * ||a - b||^2).
+The paper uses gamma = 10.</p>
+              </div>
+            </td>
+            <td>
+                  <code>10.0</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>mu</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>ridge parameter of the regression. mu = 0 means exact interpolation
+(P is the identity on the nodes, so the nodes never interact).</p>
+              </div>
+            </td>
+            <td>
+                  <code>0.1</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>weights</code>
+            </td>
+            <td>
+                  <code><span title="typing.Optional">Optional</span>[<span title="torch.Tensor">Tensor</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>quadrature weights of the probability measure D on Z, shape (l,),
+used for the integral term. Default: uniform 1/l, which matches the
+paper's choice of D uniform on small discs around the nodes.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+        <p>The matrices are computed in double precision, whatever the dtype of <code>nodes</code>, because G is
+badly conditioned when the coupling is strong; results come back in the dtype and on the
+device of the values they are applied to.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="cstarnet.KernelBasis.nodes">nodes</span></code></td>
+            <td>
+                  <code><span title="torch.Tensor">Tensor</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>(l, dz), in the default dtype.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="cstarnet.KernelBasis.gram">gram</span></code></td>
+            <td>
+                  <code><span title="torch.Tensor">Tensor</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>the Gram matrix G, (l, l).</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="cstarnet.KernelBasis.projector">projector</span></code></td>
+            <td>
+                  <code><span title="torch.Tensor">Tensor</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>P restricted to the nodes, G (G + mu I)^{-1}, (l, l).</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="cstarnet.KernelBasis.weights">weights</span></code></td>
+            <td>
+                  <code><span title="torch.Tensor">Tensor</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>the normalised quadrature weights, (l,).</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="cstarnet.KernelBasis.size" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">size</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Number of basis functions l.</p>
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="cstarnet.KernelBasis.clamp" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">clamp</span><span class="p">(</span><span class="n">z</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>z with each coordinate clipped to the range the nodes cover.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="cstarnet.KernelBasis.coefficients" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">coefficients</span><span class="p">(</span><span class="n">values</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Ridge coefficients c with P(f) = sum_i c_i v_i, from node values.</p>
+<p><code>values</code> has shape (l, ...); the result has the same shape.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="cstarnet.KernelBasis.coupling" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">coupling</span><span class="p">()</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>How much the projector mixes nodes: max_{i != j} |P_ij| / min_i P_ii.</p>
+<p>For equidistant nodes this is the correlation between any two rows of theta that the net
+favours, a number from 0 to 1. For other layouts it is not a correlation: it divides by the
+smallest diagonal entry, so it can exceed 1 when nodes differ in how many close neighbours they
+have (up to 1.66 for six nodes in a row). On a line it describes neighbours; nodes further apart
+interact less.
+0 means P is diagonal, so the nodes interact only through the integral term
+(lambda). Values below about 1e-6 mean <code>gamma</code> is too large (the kernel too
+narrow) for the node spacing to couple anything.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="cstarnet.KernelBasis.equidistant" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">equidistant</span><span class="p">(</span><span class="n">size</span><span class="p">,</span> <span class="n">coupling</span><span class="p">,</span> <span class="n">mu</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-classmethod"><code>classmethod</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Nodes with the same distance between any two, for groups that have no order.</p>
+<p>The nodes are the <code>size</code> unit vectors, so P is a multiple of the matrix with ones on the
+diagonal and <code>coupling</code> elsewhere. Coupling 0 gives separate networks (mu = 0). See
+<code>choose_coupling</code> for a way to find the value, and <code>from_relatedness</code> for groups of which
+some are closer to each other than others.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="cstarnet.KernelBasis.evaluate" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">evaluate</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">z</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Evaluate P(f) at arbitrary points z, given f's node values.</p>
+<p><code>values</code>: (l, ...); <code>z</code>: (m, dz) or (dz,). Returns (m, ...) or (...).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="cstarnet.KernelBasis.evaluate_coefficients" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">evaluate_coefficients</span><span class="p">(</span><span class="n">coeffs</span><span class="p">,</span> <span class="n">z</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Evaluate sum_i c_i v_i at points z: (l, ...) -&gt; (m, ...) or (...) for one point.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="cstarnet.KernelBasis.from_relatedness" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">from_relatedness</span><span class="p">(</span><span class="n">relatedness</span><span class="p">,</span> <span class="n">mu</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-classmethod"><code>classmethod</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>A basis whose projector P is proportional to a given matrix, one row per group.</p>
+<p>For linear models the best P is proportional to the covariance of the parameters that the groups
+need, so <code>relatedness</code> can be any symmetric positive definite matrix: a guess, a correlation
+known from elsewhere, or the result of <code>estimate_relatedness</code>. Unlike a Gaussian kernel on nodes
+it can hold several clusters of groups, and negative entries. With ones on the diagonal and c
+elsewhere the result is <code>equidistant(l, c)</code>.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="cstarnet.KernelBasis.from_state" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">from_state</span><span class="p">(</span><span class="n">state</span><span class="p">)</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-classmethod"><code>classmethod</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Rebuild a basis from <code>state()</code>.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="cstarnet.KernelBasis.integrate" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">integrate</span><span class="p">(</span><span class="n">values</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Integral over Z w.r.t. D, by quadrature at the nodes: (l, ...) -&gt; (...).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="cstarnet.KernelBasis.kernel" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">kernel</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>k(a_i, b_j) for all pairs: shape (len(a), len(b)).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="cstarnet.KernelBasis.point" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">point</span><span class="p">(</span><span class="n">z</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Check that z is one point of Z and return it with shape (dz,).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="cstarnet.KernelBasis.project" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">project</span><span class="p">(</span><span class="n">values</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Apply P and evaluate the result at the nodes: (l, ...) -&gt; (l, ...).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="cstarnet.KernelBasis.ridge_solve" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">ridge_solve</span><span class="p">(</span><span class="n">values</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>(G + mu I)^{-1} applied along the node axis: (l, ...) -&gt; (l, ...).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="cstarnet.KernelBasis.smoothing_weights" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">smoothing_weights</span><span class="p">(</span><span class="n">z</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Weights k(z, z_i) / sum_j k(z, z_j), shape (l,): non-negative, summing to 1 even far
+from the nodes. Used to interpolate buffers, which P could make negative.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="cstarnet.KernelBasis.state" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">state</span><span class="p">()</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Everything needed to rebuild the basis, as tensors and floats.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="cstarnet.KernelBasis.values_from_coefficients" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">values_from_coefficients</span><span class="p">(</span><span class="n">coeffs</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Node values G c of the function sum_i c_i v_i: (l, ...) -&gt; (l, ...).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="cstarnet.KernelBasis.with_coupling" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">with_coupling</span><span class="p">(</span><span class="n">nodes</span><span class="p">,</span> <span class="n">coupling</span><span class="p">,</span> <span class="n">mu</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span> <span class="n">weights</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">tol</span><span class="o">=</span><span class="mf">1e-06</span><span class="p">)</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-classmethod"><code>classmethod</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>A basis whose kernel width gamma is chosen so that <code>coupling()</code> equals <code>coupling</code>.</p>
+<p>Coupling goes from 1 (gamma -&gt; 0, all nodes alike) to 0 (gamma -&gt; inf, independent nodes), so
+gamma is found by bisection on log gamma. In between it can first rise above 1 (see
+<code>coupling</code>), and for a few irregular layouts more than one gamma gives the target; one of
+them is returned. Useful because a sensible gamma depends on the node spacing: the paper's
+gamma = 10 gives coupling ~ 0 for nodes 2 apart.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>nodes</code>
+            </td>
+            <td>
+                  <code><span title="torch.Tensor">Tensor</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>as in the constructor.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>coupling</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>target in (0, 1).</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>mu</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>as in the constructor, but must be &gt; 0 (mu = 0 never couples).</p>
+              </div>
+            </td>
+            <td>
+                  <code>0.1</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>weights</code>
+            </td>
+            <td>
+                  <code><span title="typing.Optional">Optional</span>[<span title="torch.Tensor">Tensor</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>as in the constructor.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>tol</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>tolerance on the coupling.</p>
+              </div>
+            </td>
+            <td>
+                  <code>1e-06</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<a id="cstarnet.CStarNet"></a>
+    <div class="doc doc-contents first">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="cstarnet._family.NetworkFamily">NetworkFamily</span></code></p>
+
+
+
+        <p>A neural network whose parameters live in C(Z).</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>base</code>
+            </td>
+            <td>
+                  <code><span title="torch.nn.Module">Module</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>the ordinary network f^theta. Its architecture is shared by all nodes; its
+parameter values are used for initialisation. It is copied, never modified.
+Parameters with <code>requires_grad=False</code> stay frozen at every node. Buffers (such as
+BatchNorm running statistics) are kept separately for every node.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>basis</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="cstarnet.basis.KernelBasis" href="#cstarnet.KernelBasis">KernelBasis</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>the <code>KernelBasis</code> that fixes the nodes, the kernel, mu and D.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>lam</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>weight of the integral regularisation term. Eq. (4) as printed does not multiply that term
+by the learning rate; lam is its lambda divided by the learning rate. A net warns if lam is so
+large for its basis that a node's own gradient would raise its own loss; that needs negative
+entries in P together with unequal weights or a <code>from_relatedness</code> matrix.</p>
+              </div>
+            </td>
+            <td>
+                  <code>0.0</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>init</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>how the l copies start. "copy": all nodes start from base's current values (theta
+is then a constant function). "independent": each node is re-initialised with
+reset_parameters().</p>
+              </div>
+            </td>
+            <td>
+                  <code>&#39;copy&#39;</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>init_noise</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>standard deviation of Gaussian noise added to each node's initial values.</p>
+              </div>
+            </td>
+            <td>
+                  <code>0.0</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>storage</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>"values" (default) stores each parameter by its values at the nodes, i.e. the l
+trained models. "coefficients" stores the coefficients c of theta = sum_i c_i v_i, so
+theta stays exactly in V as in the paper; the initial values are then projected by P,
+and each step updates c by (G + mu I)^{-1} (g + lam * integral P(g) 1). With
+plain SGD this is Eq. (4), except that the constant function 1 is replaced by its
+projection, because it does not lie in V. With adaptive optimizers (Adam, RMSprop)
+the per-coordinate scaling acts on c, not on the node values, so the update is no
+longer Eq. (4); with strong coupling (<code>basis.coupling()</code> near 1) training can then
+fail. Use "values" storage with adaptive optimizers.</p>
+              </div>
+            </td>
+            <td>
+                  <code>&#39;values&#39;</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>vectorize</code>
+            </td>
+            <td>
+                  <code><span title="typing.Optional">Optional</span>[<span title="bool">bool</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>run the nodes in one <code>torch.func.vmap</code> call (True) or one after another
+(False). Default: True unless base contains an RNN, LSTM or GRU, which vmap does not
+support. Use False if vmap reports a missing batching rule (spectral_norm, for example).
+The loop can also be faster for small networks on a CPU.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>layer_bases</code>
+            </td>
+            <td>
+                  <code><span title="typing.Optional">Optional</span>[<span title="typing.Mapping">Mapping</span>[<span title="str">str</span>, <a class="autorefs autorefs-internal" title="cstarnet.basis.KernelBasis" href="#cstarnet.KernelBasis">KernelBasis</a>]]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>optional bases for parts of the network, so that some layers are shared between
+the nodes more than others. Keys are names of submodules or parameters of <code>base</code>, as in
+<code>base.named_parameters()</code>; a key covers everything below it, and the longest matching
+key wins. Parameters that no key covers use <code>basis</code>. All bases need the same nodes and
+weights; they differ in gamma and mu, that is, in their coupling. Example, a shared body
+with a separate last layer "head"::</p>
+<pre><code>CStarNet(net, KernelBasis.equidistant(4, 0.99),
+         layer_bases={"head": KernelBasis.equidistant(4, 0.0)})
+</code></pre>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>share_frozen</code>
+            </td>
+            <td>
+                  <code><span title="bool">bool</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>store parameters with <code>requires_grad=False</code> once instead of once per node, and
+run layers that depend on nothing else once as well. The results are the same. Use it to
+train a part of a large pretrained network. The stored tensor then has a leading dimension
+of 1, and cannot be made trainable later. State dicts are interchangeable with those of a
+net without it.</p>
+              </div>
+            </td>
+            <td>
+                  <code>False</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="cstarnet.CStarNet.size" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">size</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Number of nodes l.</p>
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="cstarnet.CStarNet.backward" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">backward</span><span class="p">(</span><span class="n">per_node_loss</span><span class="p">,</span> <span class="n">retain_graph</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Sum per-node losses (shape (l,)), backpropagate and transform the new gradients.</p>
+<p>Gradients already present are kept and added to, as with <code>Tensor.backward</code>, so gradient
+accumulation over several calls gives the transform of the summed gradient.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="cstarnet.CStarNet.backward_in_chunks" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">backward_in_chunks</span><span class="p">(</span><span class="n">loss_fn</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="n">per_node</span><span class="o">=</span><span class="p">(),</span> <span class="n">targets</span><span class="o">=</span><span class="p">(),</span> <span class="n">chunk_size</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">'forward'</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Forward and backward for <code>chunk_size</code> nodes at a time, to save memory.</p>
+<p>The gradients are those of <code>net.backward(losses)</code> after one forward pass, but only the activations
+of one chunk are held at any time. Parameters, gradients and the optimizer's state still take l
+copies. <code>args</code>, <code>per_node</code> and <code>kwargs</code> are passed on as in <code>net(...)</code>. For every node,
+<code>loss_fn(output, *targets)</code> gets that node's output and its entries of <code>targets</code> (each with a
+leading dimension l) and returns a scalar. Returns the l losses, detached. Example::</p>
+<pre><code>losses = net.backward_in_chunks(F.cross_entropy, per_node=(x,), targets=(y,))
+opt.step()
+</code></pre>
+<p>May be called several times before a step, as <code>backward</code>. Not for <code>DistributedDataParallel</code>, which
+does not see these backward passes.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="cstarnet.CStarNet.basis_of" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">basis_of</span><span class="p">(</span><span class="n">name</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>The basis used for one parameter, given by its name in <code>base.named_parameters()</code>.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="cstarnet.CStarNet.module_at" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">module_at</span><span class="p">(</span><span class="n">z</span><span class="p">,</span> <span class="n">clamp</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">center</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>A standalone copy of the base module with parameters theta(z) (see <code>params_at</code>).</p>
+<p><code>z</code> is a single point. The module is in the same mode (train or eval) as this one.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="cstarnet.CStarNet.params_at" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">params_at</span><span class="p">(</span><span class="n">z</span><span class="p">,</span> <span class="n">clamp</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">center</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Parameters theta(z) at one point z of Z.</p>
+<p>Gaussian basis functions decay away from the nodes, so theta(z) shrinks towards zero
+outside the region the nodes cover and the network degrades there. Two remedies:
+<code>clamp=True</code> clips each coordinate of z to the nodes' range first (extrapolation by the
+boundary); <code>center=True</code> applies the regression to theta minus its mean over the nodes
+and adds the mean back, so theta(z) tends to the average network instead of to zero.
+Frozen parameters keep their value at the nodes, whichever option is chosen.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="cstarnet.CStarNet.stacked_params" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">stacked_params</span><span class="p">()</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Node values theta(z_k) of every parameter, by the base module's names: (l, ...).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="cstarnet.CStarNet.stored" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">stored</span><span class="p">()</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>The stored tensors (node values or coefficients), by the base module's names: (l, ...).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="cstarnet.CStarNet.transform_grads" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">transform_grads</span><span class="p">()</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Replace per-node gradients g by P(g) + lam * integral P(g).</p>
+<p>Call once between <code>loss.backward()</code> and <code>optimizer.step()</code>; after several backward
+passes (gradient accumulation) call it once, at the end. <code>backward</code> does this for you
+and may be called any number of times per step. The loss must be the sum over nodes of
+the per-node losses L(theta)(z_k).</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+
+<a id="cstarnet.choose_coupling"></a>
+    <div class="doc doc-contents first">
+
+        <p>Coupling between equidistant nodes with the highest marginal likelihood.</p>
+<p>The model is linear: target = <features, theta_group> + noise, with Gaussian theta whose
+correlation between any two groups is the coupling. For a neural network, use features that
+describe the network at the start of training: the last hidden layer of a pretrained network, or
+a neural tangent kernel passed as <code>gram</code>. The choice is then a guide, not a theorem.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>features</code>
+            </td>
+            <td>
+                  <code><span title="typing.Optional">Optional</span>[<span title="torch.Tensor">Tensor</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>(N, p), all groups' training examples stacked; None if <code>gram</code> is given. They are
+centred, and a constant feature is added.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>targets</code>
+            </td>
+            <td>
+                  <code><span title="torch.Tensor">Tensor</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>(N,) class labels (an integer tensor) or (N,) / (N, q) real targets. Labels are
+one-hot encoded. Each output is centred. q classes count as q - 1 outputs, because the last one
+follows from the others.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>group</code>
+            </td>
+            <td>
+                  <code><span title="torch.Tensor">Tensor</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>(N,) group index of every example.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>gram</code>
+            </td>
+            <td>
+                  <code><span title="typing.Optional">Optional</span>[<span title="torch.Tensor">Tensor</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>optional (N, N) kernel matrix between the examples, used as it is.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>couplings</code>
+            </td>
+            <td>
+                  <code><span title="typing.Sequence">Sequence</span>[<span title="float">float</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>values to try, in [0, 1].</p>
+              </div>
+            </td>
+            <td>
+                  <code><span title="cstarnet.coupling.COUPLINGS">COUPLINGS</span></code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>ridges</code>
+            </td>
+            <td>
+                  <code><span title="typing.Sequence">Sequence</span>[<span title="float">float</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>values to try, positive. A ridge is relative to the mean diagonal of the kernel
+matrix and stands for the noise.</p>
+              </div>
+            </td>
+            <td>
+                  <code><span title="cstarnet.coupling.RIDGES">RIDGES</span></code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+        <p>The cost is one eigendecomposition of an N x N matrix per coupling, so subsample beyond a few
+thousand examples. Use the result as <code>KernelBasis.equidistant(l, coupling)</code>.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<a id="cstarnet.CouplingChoice"></a>
+    <div class="doc doc-contents first">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="typing.NamedTuple">NamedTuple</span></code></p>
+
+
+
+        <p>Result of <code>choose_coupling</code>.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+
+<a id="cstarnet.estimate_relatedness"></a>
+    <div class="doc doc-contents first">
+
+        <p>The matrix of relatedness between groups, estimated from the training data.</p>
+<p>The model is that of <code>choose_coupling</code> with any covariance B between the groups in place of one
+correlation: a multi-task Gaussian process (Bonilla, Chai &amp; Williams, 2007). A whole matrix is hard to
+estimate from little data, so B gets a prior centred on the single coupling S that <code>choose_coupling</code>
+finds: the estimate maximises log-likelihood(B) - strength / 2 * (log det B + tr(S B^{-1})). It stays
+near S unless the data speak against it.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>features</code>
+            </td>
+            <td>
+                  <code><span title="typing.Optional">Optional</span>[<span title="torch.Tensor">Tensor</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>as in <code>choose_coupling</code>.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>targets</code>
+            </td>
+            <td>
+                  <code><span title="torch.Tensor">Tensor</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>as in <code>choose_coupling</code>.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>group</code>
+            </td>
+            <td>
+                  <code><span title="torch.Tensor">Tensor</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>as in <code>choose_coupling</code>; the groups must be numbered 0, ..., l - 1.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>gram</code>
+            </td>
+            <td>
+                  <code><span title="typing.Optional">Optional</span>[<span title="torch.Tensor">Tensor</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>as in <code>choose_coupling</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>strength</code>
+            </td>
+            <td>
+                  <code><span title="typing.Optional">Optional</span>[<span title="float">float</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>weight of the prior, positive. Default: l + 1. Larger values keep B closer to S.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>steps</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>iterations of the optimiser (L-BFGS); each factorises N x N matrices a few times.</p>
+              </div>
+            </td>
+            <td>
+                  <code>100</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="cstarnet.coupling.RelatednessEstimate" href="#cstarnet.RelatednessEstimate">RelatednessEstimate</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>relatedness</code>, an (l, l) positive definite matrix with mean diagonal 1, for</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="cstarnet.coupling.RelatednessEstimate" href="#cstarnet.RelatednessEstimate">RelatednessEstimate</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>KernelBasis.from_relatedness</code>; <code>ridge</code>, the noise in the units of <code>choose_coupling</code>; <code>gain</code>,</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="cstarnet.coupling.RelatednessEstimate" href="#cstarnet.RelatednessEstimate">RelatednessEstimate</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>the log-likelihood of the matrix minus that of the single coupling (compare it with the number of</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="cstarnet.coupling.RelatednessEstimate" href="#cstarnet.RelatednessEstimate">RelatednessEstimate</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>extra parameters, l (l + 1) / 2 - 2, before reading much into the matrix); and <code>single</code>, the result</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="cstarnet.coupling.RelatednessEstimate" href="#cstarnet.RelatednessEstimate">RelatednessEstimate</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>of <code>choose_coupling</code> on the same data.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<a id="cstarnet.RelatednessEstimate"></a>
+    <div class="doc doc-contents first">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="typing.NamedTuple">NamedTuple</span></code></p>
+
+
+
+        <p>Result of <code>estimate_relatedness</code>.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<a id="cstarnet.RelatednessBasis"></a>
+    <div class="doc doc-contents first">
+            <p class="doc doc-class-bases">
+              Bases: <code><a class="autorefs autorefs-internal" title="cstarnet.basis.KernelBasis" href="#cstarnet.KernelBasis">KernelBasis</a></code></p>
+
+
+
+        <p>A basis given by a relatedness matrix instead of a kernel width; see <code>KernelBasis.from_relatedness</code>.</p>
+<p>Here Z is the finite set of groups, on which any positive definite matrix is a kernel. The Gram matrix
+is G = mu s R (I - s R)^{-1}, for which P = G (G + mu I)^{-1} = s R; the scale s is the one that gives G
+a mean diagonal of 1, as a Gaussian kernel has. The nodes are the unit vectors. There is nothing between
+two groups, so theta(z) exists at the nodes only.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="cstarnet.RelatednessBasis.relatedness">relatedness</span></code></td>
+            <td>
+                  <code><span title="torch.Tensor">Tensor</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>the matrix R, (l, l).</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div><h2 id="noncommutative-nets-over-matrices">Noncommutative nets over matrices</h2>
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<a id="cstarnet.MatrixAlgebraMLP"></a>
+    <div class="doc doc-contents first">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="torch.nn.Module">Module</span></code></p>
+
+
+
+        <p>d sub-models as one MLP over the d x d matrix algebra.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>sizes</code>
+            </td>
+            <td>
+                  <code><span title="typing.Sequence">Sequence</span>[<span title="int">int</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>layer widths, e.g. [784, 128, 128, 10].</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>d</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>number of sub-models.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>structure</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>"full", "block" or "diagonal".</p>
+              </div>
+            </td>
+            <td>
+                  <code>&#39;full&#39;</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>blocks</code>
+            </td>
+            <td>
+                  <code><span title="typing.Optional">Optional</span>[<span title="typing.Sequence">Sequence</span>[<span title="int">int</span>]]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>group sizes for "block" (summing to d).</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>act</code>
+            </td>
+            <td>
+                  <code><span title="typing.Callable">Callable</span>[[<span title="torch.Tensor">Tensor</span>], <span title="torch.Tensor">Tensor</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>activation for the diagonal entries.</p>
+              </div>
+            </td>
+            <td>
+                  <code><span title="torch.nn.functional.leaky_relu">leaky_relu</span></code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>offdiag_scale</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>relative scale of the initial off-diagonal weights.</p>
+              </div>
+            </td>
+            <td>
+                  <code>1.0</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+        <p><code>forward(x)</code> takes x of shape (batch, d, n_in), where x[:, j] is
+sub-model j's input, and returns (y, offdiag): y of shape (batch, d, n_out)
+with sub-model j's output in y[:, j], and the mean square of the output's
+off-diagonal entries, to be added to the loss.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="cstarnet.MatrixAlgebraMLP.embed" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">embed</span><span class="p">(</span><span class="n">x</span><span class="p">)</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-staticmethod"><code>staticmethod</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>(batch, d, n) -&gt; (batch, n, d, d), sub-model j's input on (j, j).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="cstarnet.MatrixAlgebraMLP.parameter_count" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">parameter_count</span><span class="p">()</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Trainable entries actually used (mask ones only).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="cstarnet.MatrixAlgebraMLP.shared_parameter_count" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">shared_parameter_count</span><span class="p">()</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Number of trainable entries that influence the predictions of two or more sub-models.</p>
+<p>0 means the sub-models cannot interact through the network: always so for the diagonal
+structure and for nets with a single hidden layer. (The off-diagonal penalty, if used,
+still ties them.)</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="cstarnet.MatrixAlgebraMLP.unshared" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">unshared</span><span class="p">()</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>The control for interaction: d copies of this net, sub-model j read from copy j.</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<a id="cstarnet.MatrixAlgebraLinear"></a>
+    <div class="doc doc-contents first">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="torch.nn.Module">Module</span></code></p>
+
+
+
+        <p>Affine map A^{n_in} -&gt; A^{n_out} with A = d x d matrices.</p>
+<p>Input and output have shape (batch, n, d, d).</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<a id="cstarnet.UnsharedMatrixAlgebraMLP"></a>
+    <div class="doc doc-contents first">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="torch.nn.Module">Module</span></code></p>
+
+
+
+        <p>d separate copies of a <code>MatrixAlgebraMLP</code>; prediction j comes from copy j alone.</p>
+<p>Each sub-model computes the same kind of function as in the shared net, with the same
+initial values, but no parameter is used by two sub-models. A gain of the shared net over this
+one is due to interaction; a gain of this one over separate models is due to architecture.</p>
+<p><code>forward</code> returns the predictions and the off-diagonal penalty, as the shared net does. Copy j is
+penalised for column j alone, the part of the output that sub-model j produces, so that at equal
+weights both nets have the same predictions, penalty and gradients per sub-model.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<a id="cstarnet.DiagonalActivation"></a>
+    <div class="doc doc-contents first">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="torch.nn.Module">Module</span></code></p>
+
+
+
+        <p>Apply an elementwise activation to the diagonal entries only.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+
+<a id="cstarnet.structure_mask"></a>
+    <div class="doc doc-contents first">
+
+        <p>0/1 mask of shape (d, d) for the chosen structure.</p>
+
+
+    </div>
+
+</div><h2 id="nets-over-a-group-c-algebra">Nets over a group C*-algebra</h2>
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<a id="cstarnet.GroupAlgebraMLP"></a>
+    <div class="doc doc-contents first">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="torch.nn.Module">Module</span></code></p>
+
+
+
+        <p>An MLP over C*(G).</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>sizes</code>
+            </td>
+            <td>
+                  <code><span title="typing.Sequence">Sequence</span>[<span title="int">int</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>layer widths, e.g. [32, 32, 32, 10].</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>group</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="cstarnet.group.FiniteGroup" href="#cstarnet.FiniteGroup">FiniteGroup</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>the finite group G.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>act</code>
+            </td>
+            <td>
+                  <code><span title="typing.Callable">Callable</span>[[<span title="torch.Tensor">Tensor</span>], <span title="torch.Tensor">Tensor</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>activation, applied to every value separately.</p>
+              </div>
+            </td>
+            <td>
+                  <code><span title="torch.nn.functional.leaky_relu">leaky_relu</span></code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>free_bias</code>
+            </td>
+            <td>
+                  <code><span title="bool">bool</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>see <code>GroupAlgebraLinear</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code>False</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>fourier</code>
+            </td>
+            <td>
+                  <code><span title="typing.Optional">Optional</span>[<span title="bool">bool</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>see <code>GroupAlgebraLinear</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+        <p><code>forward</code> maps (batch, n_in, |G|) to (batch, n_out, |G|). Take <code>.mean(-1)</code> of the output
+for a prediction that is invariant to right translations.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="cstarnet.GroupAlgebraMLP.orbit" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">orbit</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">group</span><span class="p">)</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-staticmethod"><code>staticmethod</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>All reorderings of a set, as a function on the symmetric group.</p>
+<p><code>x</code>: (batch, n, features), a set of n items per row; <code>group</code>: <code>FiniteGroup.symmetric(n)</code>.
+Returns (batch, n * features, n!), whose value at g is the action g . x, item i of which is
+item g^{-1}(i) of x. Reordering the items of x translates this function from the right, so
+<code>net(orbit(x, group)).mean(-1)</code> does not depend on the order of the items.</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<a id="cstarnet.GroupAlgebraLinear"></a>
+    <div class="doc doc-contents first">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="torch.nn.Module">Module</span></code></p>
+
+
+
+        <p>Affine map C<em>(G)^{n_in} -&gt; C</em>(G)^{n_out}.</p>
+<p>Input and output have shape (batch, n, |G|). By default the bias is a multiple of the constant
+function on G, which keeps the layer equivariant; <code>free_bias=True</code> gives it one value per
+group element, as in the reference listing of the paper, and gives up exact equivariance.</p>
+<p><code>fourier</code> chooses how the product is computed, not what it is: parameters, gradients and state
+dicts are the same. <code>None</code> takes the Fourier transform for groups with more than 24 elements.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<a id="cstarnet.FiniteGroup"></a>
+    <div class="doc doc-contents first">
+
+
+
+        <p>A finite group, given by its multiplication table.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>table</code>
+            </td>
+            <td>
+                  <code><span title="torch.Tensor">Tensor</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>(n, n) integer tensor with table[a, b] = index of the product a b.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>elements</code>
+            </td>
+            <td>
+                  <code><span title="typing.Optional">Optional</span>[<span title="typing.Sequence">Sequence</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>optional descriptions of the elements, in the order of the table.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="cstarnet.FiniteGroup.fourier" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">fourier</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>The Fourier transform of the group, computed at first use and kept.</p>
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="cstarnet.FiniteGroup.cyclic" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">cyclic</span><span class="p">(</span><span class="n">n</span><span class="p">)</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-classmethod"><code>classmethod</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>The integers modulo n under addition.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="cstarnet.FiniteGroup.symmetric" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">symmetric</span><span class="p">(</span><span class="n">n</span><span class="p">)</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-classmethod"><code>classmethod</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>All permutations of n letters; (a b)(i) = a(b(i)). <code>elements</code> lists them as tuples.</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div><h2 id="kernels-for-function-valued-data">Kernels for function-valued data</h2>
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<a id="cstarnet.SpectralTruncationKernel"></a>
+    <div class="doc doc-contents first">
+
+
+
+        <p>The kernel k_n(x, y) = S_n(R_n(g) R_n(g)) + beta * mean(g)^2, with g(z) = exp(-gamma |x(z) - y(z)|^2).</p>
+<p>This is the kernel "k-hat prod, q = 1" of the paper with a Gaussian g and Haar measure of total mass 1.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>n</code>
+            </td>
+            <td>
+                  <code><span title="typing.Optional">Optional</span>[<span title="int">int</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>truncation; small is global, large is local, None is the pointwise kernel g(z)^2.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>gamma</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>width of the Gaussian, for inputs of unit scale.</p>
+              </div>
+            </td>
+            <td>
+                  <code>1.0</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>beta</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>weight of the global term, which keeps the kernel positive definite. beta &gt;= n^2 always
+suffices (Remark 16 of the paper); far smaller values usually do. Ignored for n = 1 and None,
+where the kernel is positive definite without it.</p>
+              </div>
+            </td>
+            <td>
+                  <code>1.0</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="cstarnet.SpectralTruncationKernel.__call__" class="doc doc-heading">
+            <code class="highlight language-python"><span class="fm">__call__</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>k(x_i, y_j)(z) for all pairs: (N, d, m) and (M, d, m) to (N, M, m).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="cstarnet.SpectralTruncationKernel.prepare" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">prepare</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>A function that returns the (N, M) kernel matrix at grid point number i.</p>
+<p>It keeps n numbers per pair of samples instead of m, so large problems fit in memory.</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<a id="cstarnet.FunctionalKernelRidge"></a>
+    <div class="doc doc-contents first">
+
+
+
+        <p>Kernel ridge regression from functions to functions, with a C(circle)-valued kernel.</p>
+<p>The prediction is f(x)(z) = sum_i k(x, x_i)(z) c_i(z) with c(z) = (G(z) + ridge I)^{-1} y(z): one linear
+system of the size of the training set per point z.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>kernel</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="cstarnet.functional.SpectralTruncationKernel" href="#cstarnet.SpectralTruncationKernel">SpectralTruncationKernel</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>a <code>SpectralTruncationKernel</code>.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>ridge</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>regularisation, positive (N lambda in the paper).</p>
+              </div>
+            </td>
+            <td>
+                  <code>0.001</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="cstarnet.FunctionalKernelRidge.fit" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">fit</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>x: (N, m) or (N, d, m); y: (N, m) or (N, q, m), on the same m points.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="cstarnet.FunctionalKernelRidge.predict" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">predict</span><span class="p">(</span><span class="n">x</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Predicted functions for new inputs, in double precision, shaped like y in <code>fit</code>.</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+
+<a id="cstarnet.truncated_product"></a>
+    <div class="doc doc-contents first">
+
+        <p>S_n(R_n(a) R_n(b)): a product of functions on the circle in which values at different z interact.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>a</code>
+            </td>
+            <td>
+                  <code><span title="torch.Tensor">Tensor</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>real tensor (..., m), values at m equally spaced points.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>b</code>
+            </td>
+            <td>
+                  <code><span title="torch.Tensor">Tensor</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>like a; the leading dimensions broadcast.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>n</code>
+            </td>
+            <td>
+                  <code><span title="typing.Optional">Optional</span>[<span title="int">int</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>size of the Toeplitz matrices, with 2 (n - 1) &lt; m. None is the limit, a * b.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div><h2 id="baselines">Baselines</h2>
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<a id="cstarnet.HyperNet"></a>
+    <div class="doc doc-contents first">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="cstarnet._family.NetworkFamily">NetworkFamily</span></code></p>
+
+
+
+        <p>Weights theta(z) = theta_0 + g_phi(z), with g_phi a small MLP.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>base</code>
+            </td>
+            <td>
+                  <code><span title="torch.nn.Module">Module</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>the network whose weights are generated; its current values are theta_0. It is
+copied, never modified. Parameters with <code>requires_grad=False</code> stay at theta_0.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>nodes</code>
+            </td>
+            <td>
+                  <code><span title="torch.Tensor">Tensor</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>(l, dz) points at which <code>forward</code> evaluates the family.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>hidden</code>
+            </td>
+            <td>
+                  <code><span title="typing.Sequence">Sequence</span>[<span title="int">int</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>hidden widths of g_phi.</p>
+              </div>
+            </td>
+            <td>
+                  <code>(64,)</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>init_scale</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>scale of g_phi's last layer at initialisation, so that at the start every
+theta(z) is close to theta_0.</p>
+              </div>
+            </td>
+            <td>
+                  <code>0.01</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>vectorize</code>
+            </td>
+            <td>
+                  <code><span title="typing.Optional">Optional</span>[<span title="bool">bool</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>as in <code>CStarNet</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="cstarnet.HyperNet.size" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">size</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Number of nodes l.</p>
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="cstarnet.HyperNet.backward" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">backward</span><span class="p">(</span><span class="n">per_node_loss</span><span class="p">,</span> <span class="n">retain_graph</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Sum per-node losses (shape (l,)) and backpropagate; the counterpart of <code>CStarNet.backward</code>.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="cstarnet.HyperNet.module_at" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">module_at</span><span class="p">(</span><span class="n">z</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>A standalone copy of the base module with parameters theta(z), for one point z.</p>
+<p>Buffers such as BatchNorm statistics come from the nearest node.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="cstarnet.HyperNet.params_at" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">params_at</span><span class="p">(</span><span class="n">z</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Parameters at points z of shape (m, dz) (or (dz,) for one): each with a leading m.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="cstarnet.HyperNet.stacked_params" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">stacked_params</span><span class="p">()</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Weights at every node, by the base module's names: (l, ...).</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
