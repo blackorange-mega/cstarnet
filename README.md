@@ -29,7 +29,8 @@ networks are coupled through the matrix product.
   chosen layers a coupling of their own.
 - **Noncommutative nets** over d × d matrices (full, block or diagonal structure) and over group
   C\*-algebras, which are permutation-equivariant for the symmetric group
-  (Hataya & Hashimoto, [2023](https://arxiv.org/abs/2302.01191)).
+  (Hataya & Hashimoto, [2023](https://arxiv.org/abs/2302.01191)); larger groups are computed through the
+  group Fourier transform.
 - **Kernels for function-valued data**: ridge regression between functions on a circle with spectral truncation
   kernels (Hashimoto, Hafid, Ikeda & Kadri, [JMLR 2026](https://arxiv.org/abs/2405.17823)).
 - **Controls included**: a hypernetwork with the same interface, `unshared()` and

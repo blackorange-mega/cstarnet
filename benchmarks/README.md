@@ -16,6 +16,7 @@ Per-seed results are in [`results/`](results/).
 | `nc_sharing.py` | Is the noncommutative net's gain interaction or architecture? | [`NC_SHARING.md`](results/NC_SHARING.md) |
 | `nc_rates.py`, `nc_forty.py` | The same with up to 40 sub-networks on images, and the role of the learning rate (GPU) | [`NC_FORTY.md`](results/NC_FORTY.md) |
 | `nc_capacity.py` | An earlier version with one hidden layer, which cannot answer that question | [`NC_CAPACITY.md`](results/NC_CAPACITY.md) |
+| `group_fourier.py` | Speed of layers over a group C\*-algebra: direct product against the group Fourier transform | [`GROUP_FOURIER.md`](results/GROUP_FOURIER.md) |
 | `continuous_z.py` | A continuous z (noise level) and networks for unseen z | [`CONTINUOUS_Z.md`](results/CONTINUOUS_Z.md) |
 | `density_estimation.py` | Does the C\*-net beat independent flows on density estimation? Ablation of P, λ, γ, storage, and a hypernetwork | [`DENSITY.md`](results/DENSITY.md), [`ABLATION.md`](results/ABLATION.md) |
 

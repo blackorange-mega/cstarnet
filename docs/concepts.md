@@ -177,6 +177,11 @@ group and layers are group convolutions, equivariant to translations. With
 `FiniteGroup.symmetric(n)` and `GroupAlgebraMLP.orbit` it gives permutation-invariant predictions
 for sets of n items; the group algebra has n! dimensions, whatever the implementation, so n must be small.
 
+C\*(G) is isomorphic to a direct sum of matrix algebras, one for each irreducible representation of G, and the group Fourier
+transform is that isomorphism. For groups with more than 24 elements the layers use it to replace the convolution by products of small
+matrices (`GroupAlgebraLinear(..., fourier=...)`). Parameters and results stay the same; five items (120 permutations) become
+about 20 times faster and need about 1/100 of the working memory at batch size 32 with 32 channels (`GROUP_FOURIER.md` in the benchmarks).
+
 ## When the data, not the model, depend on z
 
 Everything above gives each group its own network. If instead each *sample* is a function on a circle (a day of
