@@ -218,7 +218,8 @@ class GroupAlgebraMLP(nn.Module):
         sizes: layer widths, e.g. [32, 32, 32, 10].
         group: the finite group G.
         act: activation, applied to every value separately.
-        free_bias, fourier: see ``GroupAlgebraLinear``.
+        free_bias: see ``GroupAlgebraLinear``.
+        fourier: see ``GroupAlgebraLinear``.
 
     ``forward`` maps (batch, n_in, |G|) to (batch, n_out, |G|). Take ``.mean(-1)`` of the output
     for a prediction that is invariant to right translations.
