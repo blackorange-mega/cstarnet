@@ -2,7 +2,7 @@
 
 All notable changes are listed here. Format: [Keep a Changelog](https://keepachangelog.com/), versions: [SemVer](https://semver.org/).
 
-## [Unreleased]
+## [0.8.0] — 2026-12-25
 ### Added
 - Layers over a group C\*-algebra can use the group Fourier transform (`GroupAlgebraLinear(..., fourier=True)`, the default for
   groups with more than 24 elements; `FiniteGroup.fourier` holds the basis, found for any finite group). It computes the same
@@ -10,6 +10,9 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
   times faster; on six, with batch size 32 and 32 channels, the peak memory of the process fell from 4.7 to 0.6 GB. For very
   small groups the direct product is faster and stays the default.
 - Benchmark `group_fourier.py` (`GROUP_FOURIER.md`).
+### Changed
+- For groups with more than 24 elements, results can differ from 0.7.1 in the last digits, and `GroupAlgebraLinear` no longer has the
+  buffer `quotient`. `fourier=False` gives the earlier computation. Saved models load as before.
 
 ## [0.7.1] — 2026-12-24
 ### Fixed
